@@ -1,158 +1,700 @@
+/* VARIABLES GLOBALES (tema claro por defecto) */
+:root {
+    --bg: #f4f4f4;
+    --text: #03123a;
+    --header-bg: #03123a;
+    --header-text: #ffffff;
+    --panel-bg: #ececed;
+    --card-bg: #ffffff;
+    --card-border: #03123a;
+    --posicion-bg: rgba(255,255,255,0.8);
+    --shadow: 0 3px 10px rgba(0,0,0,0.25);
+    --accent: #0a1a50;
+}
+
+/* MODO OSCURO: sobreescribe variables en el body */
+body.modo-oscuro {
+    --bg: #071033;
+    --text: #e6eefb;
+    --header-bg: #000a33;
+    --header-text: #e6eefb;
+    --panel-bg: #0b234a;
+    --card-bg: #07122a;
+    --card-border: #24406f;
+    --posicion-bg: rgba(255,255,255,0.06);
+    --shadow: 0 6px 20px rgba(0,0,0,0.6);
+    --accent: #24406f;
+}
+
+/* BODY usa variables */
 body {
+    margin-top: 79px; /* Ajuste para navbar fija */
     font-family: 'Franklin Gothic Medium Cond', sans-serif;
-    background: #f4f4f4;
-    color: #03123a;
+    background: var(--bg);
+    color: var(--text);
+    transition: background 0.3s, color 0.3s;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+/* NAVBAR usa variables */
+.navbar {
+    background: var(--header-bg);
+    color: var(--header-text);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.9em 2em;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
+
+/* enlaces del menú en header */
+.menu a {
+    color: var(--header-text);
+    text-decoration: none;
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+/* botones/iconos en header */
+.btn-icon {
+    color: var(--header-text);
+}
+
+/* contenedor filtros usa variable (se adapta) */
+#Filtros {
+    background: var(--header-bg);
+    padding: 1em 0;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    box-sizing: border-box;
+}
+
+/* Mundiales panel adaptable */
+#Mundiales {
+    background-color: var(--bg);
+    padding: 30px 0;
+    padding-bottom: 30px;
+    padding-top: 3%;
+    text-align: center;
+}
+
+/* perfil */
+.perfil-icon {
+    box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+    border: 2px solid var(--card-border);
+}
+
+/* ===== NAVBAR SUPERIOR ===== */
+/*oliver (el body tmb)*/
+.navbar {
+    
+    background: #03123a;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.9em 2em;
+    position: fixed;      /* Hace el header fijo */
+    top: 0;               /* q este ahi arriba */
+    left: 0;
+    width: 100%;          /* q traiga el ancho d la pantalla */
+    z-index: 1000;        /* encima de todo */
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12); /* Sombra */
+}
+/*oliver*/
+.Titulo-span {
+    font-size:large; /* Escala el texto del logo */
+    margin-left: -3px;
+    font-weight: 900;
+    vertical-align: middle; 
+}
+/*oliver*/
+.header-menu {
+    display: flex;
+    gap: 25px;
+    list-style: none;
     margin: 0;
     padding: 0;
 }
-
-#Leyendas {
-    margin-top: 30px;
-    padding: 0 2.5%;
+/*oliver*/
+.header-menu .dropdown {
+    display: none;
+    position: absolute;
+    background: #03123a;
+    list-style: none;
+    margin: 0;
+    padding: 10px 0;
+    min-width: 160px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    z-index: 10;
 }
 
-.buscador-leyendas {
+.header-menu .submenu {
+    position: relative;
+}
+
+.header-menu .dropdown li a {
+    color: white;
+    padding: 8px 20px;
+    display: block;
+    text-decoration: none;
+    font-size: 1rem;
+}
+
+.header-menu .dropdown li a:hover {
+    background: #0a1a50;
+}
+/*oliver hasta aqui*/
+
+
+.logo img {
+    height: 50px;
+    vertical-align: middle;
+    
+}
+/*oliver*/
+.logo span {
+    font-size: 2.3rem; /* Escala el texto del logo */
+    margin-left: -3px;
+    font-weight: 900;
+    vertical-align: middle; 
+    
+}
+
+.menu ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+    margin: 0;
+}
+/*oliver*/
+.menu a {
+    color: white;
+    text-decoration: none;
+    font-size: 1.3rem; /* Escala los enlaces del menú */
+    font-weight: 600;
+}
+
+.menu a:hover {
+    text-decoration: none;
+}
+/*oliver*/
+.acciones {
     display: flex;
     align-items: center;
-    gap: 20px;
-    margin-bottom: 20px;
-    margin-left: 2.5%;
+    gap: 15px;
+    padding-right: 50px; /* Espacio a la derecha para que se vea el icono d perfil */
 }
 
-.buscador-leyendas input {
-    font-size: 1.2em;
-    padding: 8px 16px;
-    border-radius: 8px;
-    border: 2px solid #03123a;
-    width: 350px;
-}
 
-.buscador-leyendas button {
-    background: #ececed;
-    color: #03123a;
-    font-size: 1.2em;
-    font-weight: bold;
+.btn-icon {
+    background: none;
     border: none;
-    border-radius: 8px;
-    padding: 8px 24px;
+    color: white;
+    font-size: 1.3em;
     cursor: pointer;
-    transition: background 0.2s;
+    transition: transform 0.2s;
 }
 
-.buscador-leyendas button:hover {
-    background: #03123a;
-    color: #fff;
+.btn-icon:hover {
+    transform: scale(1.2);
+}
+/*oliver*/
+.login {
+    display: flex;
+    align-items: center;
+    gap: 8px; /* Espacio entre texto e icono */
+    color: white;
+    font-size: 1.1rem; /* Escala el texto de inicio de sesión */
+    text-decoration: none;
 }
 
-.categoria-leyendas {
-    margin-top: 40px;
-    margin-bottom: 40px;
+.login:hover {
+    text-decoration: underline;
 }
 
-.titulo-categoria {
-    background: var(--panel-bg);
-    border-radius: 15px;
-    padding: 12px 0;
-    text-align: center;
-    font-size: 2em;
-    font-weight: 600;
-    margin-bottom: 25px;
-    border: 2px solid var(--card-border);
-    color: var(--text);
-}
+/* ===== FILTROS ===== */
+/*oliver*/
 
-.top-leyendas {
+#Filtros {
+    background: #0a1a50;
+    padding: 1em 0; /* Solo padding arriba y abajo */
     display: flex;
     justify-content: center;
-    align-items: flex-end;
-    gap: 40px;
+    gap: 10px;
+    width: 100vw; /* Ocupa todo el ancho de la ventana */
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    box-sizing: border-box;
 }
 
-.leyenda-card {
-    background: var(--card-bg);
-    border-radius: 15px;
-    box-shadow: var(--shadow);
+#Filtros form select, 
+#Filtros button {
+    padding: 0.5em;
+    border-radius: 5px;
+    border: none;
+}
+
+#Buscar_boton {
+    background: #fff;
+    color: #0a1a50;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* ==== SECCIÓN MUNDIALES ==== */
+#Mundiales {
+    background-color: white;
+    padding: 30px 0;
+    padding-bottom: 30px; /* antes 30px */
+    padding-top: 3%;
     text-align: center;
-    width: 220px;
-    height: 220px;
-    position: relative;
-    border: 2px solid var(--card-border);
+
+}
+
+#Mundiales ul {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    list-style: none;
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 0;
+
+}
+
+/* Cada tarjeta (li) sin marco blanco */
+#Mundiales li {
+    background: none; /* sin fondo blanco */
+    border: none;     /* sin borde */
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+#Mundiales li:hover {
+    transform: scale(1.05);
+}
+
+/* Imágenes con tamaño uniforme */
+#Mundiales img {
+    width: 320px;
+    height: 200px;
+    object-fit: cover; /* mantiene proporción y llena el espacio */
+    border-radius: 15px;
+    display: block;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.25); /* sutil sombra */
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* efecto al pasar el mouse */
+#Mundiales img:hover {
+    box-shadow: 0 6px 15px rgba(0,0,0,0.35);
+}
+
+/* Enlace sin subrayado ni color diferente */
+#Mundiales a {
+    text-decoration: none;
+    color: #0a1a50;
+    font-weight: bold;
+    display: block;
+    margin-top: 8px;
+    margin-bottom: -10%;
+}
+
+
+/* ===== LO ÚLTIMO ===== */
+
+#titulo_1 {
+    font-size: 3em;
+    margin-bottom: 20px;
+    color: var(--text);      /* usa la variable para cambiar con modo oscuro */
+    font-weight: 500;
+    margin-left: 2.5%; /* separa del borde izquierdo */
+    transition: color 0.25s ease; /* transición suave al cambiar tema */
+}
+
+#Noticias_contenedor {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 30px;
+    margin-top: 30px;
+    /* 🔹 Nuevo: limita el ancho y centra el contenido */
+    max-width: 95%;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0 30px; /* margen interno a los lados */
+}
+
+/* Artículo principal */
+#Articulo_principal {
+    width: 100%;
+    flex: 2;
+    background: #050f31;
+    padding: 30px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: stretch; /* 🔹 estira los elementos hijos a la misma altura */
+    gap: 20px;
+    color: white;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.25);
+}
+
+/* Texto dentro del artículo principal */
+.texto_noticia {
+    
+    width: 50%;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: flex-end;
-    padding: 0;
-    overflow: hidden;
-    cursor: pointer;
-    transition: box-shadow 0.25s, transform 0.25s;
-    text-decoration: none;
-    will-change: transform;
+
+    gap: 30px;
 }
 
-.leyenda-card:hover {
-    box-shadow: 0 8px 24px rgba(0,0,0,0.30);
-    z-index: 2;
-    transform: translateY(-6px) scale(1.05) !important;
+
+
+
+#Articulo_principal h3 {
+    margin: 0;
+    font-size: 3.0em;
 }
 
-.leyenda-card img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 13px;
-    margin-bottom: 0;
-    border: none;
-    flex: 1 1 auto;
-    display: block;
-}
-
-.posicion {
-    position: absolute;
-    bottom: 10px;
-    left: 50%;
-    transform: translateX(-50%);
+#Articulo_principal p {
+    margin: 0;
     font-size: 1.5em;
-    font-weight: bold;
-    color: var(--text);
-    background: var(--posicion-bg);
-    padding: 2px 12px;
+}
+
+#Articulo_principal img {
+
+    width: 60%;
+
+    border-radius: 30px;
+    object-fit: cover;
+    margin-right: 10px;
+    
+}
+
+/* Botón dentro del artículo principal */
+#Articulo_principal button {
+    margin-top: auto; /* empuja el botón hacia abajo */
+    width: 60%;
+    height: 25%;
+    background: #ececed;
+    color: black;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    align-self: center; /* centra horizontalmente */
+
+}
+
+
+#Articulo_principal button:hover {
+
+    transform: scale(1.03); /* 🔹 efecto visual al pasar el mouse */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.25);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* Noticias secundarias (columna lateral) */
+.noticias_secundarias {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.Articulo_secundario {
+    width: 50%;
+    height: 40%;
+    background: white;
+    padding: 15px;
     border-radius: 10px;
-    margin-top: 0;
+    color: #111;
+
 }
 
-/* Keyframes */
-@keyframes aparecer-izq-der {
-    from { opacity: 0; transform: translateX(-60px) scale(0.95); }
-    to   { opacity: 1; transform: translateX(0) scale(1); }
-}
-@keyframes aparecer-der-izq {
-    from { opacity: 0; transform: translateX(60px) scale(0.95); }
-    to   { opacity: 1; transform: translateX(0) scale(1); }
+.Articulo_secundario h4 {
+    margin-top: 0%;
+    font-size: 1.3em;
+    margin-bottom: 10px;
 }
 
-/* Animación para Máximos anotadores (desde la izquierda) */
-.categorias > .categoria-leyendas:first-child .top-leyendas > a.leyenda-card {
-    animation-name: aparecer-izq-der;
-    animation-duration: 800ms;
-    animation-timing-function: cubic-bezier(.2,.9,.2,1);
-    animation-fill-mode: both;
+.Articulo_secundario p {
+    font-size: 1em;
+    margin-bottom: 10px;
 }
-.categorias > .categoria-leyendas:first-child .top-leyendas > a.leyenda-card:nth-of-type(1) { animation-delay: 120ms; }
-.categorias > .categoria-leyendas:first-child .top-leyendas > a.leyenda-card:nth-of-type(2) { animation-delay: 340ms; }
-.categorias > .categoria-leyendas:first-child .top-leyendas > a.leyenda-card:nth-of-type(3) { animation-delay: 560ms; }
 
-/* Animación para Máximos asistentes (desde la derecha) */
-.categorias > .categoria-leyendas:nth-child(2) .top-leyendas > a.leyenda-card {
-    animation-name: aparecer-der-izq;
-    animation-duration: 800ms;
-    animation-timing-function: cubic-bezier(.2,.9,.2,1);
-    animation-fill-mode: both;
+.noticia_secundaria_img {
+    width: 100%;
+    height: 50%;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 10px;
 }
-.categorias > .categoria-leyendas:nth-child(2) .top-leyendas > a.leyenda-card:nth-of-type(1) { animation-delay: 200ms; }
-.categorias > .categoria-leyendas:nth-child(2) .top-leyendas > a.leyenda-card:nth-of-type(2) { animation-delay: 420ms; }
-.categorias > .categoria-leyendas:nth-child(2) .top-leyendas > a.leyenda-card:nth-of-type(3) { animation-delay: 640ms; }
 
-/* si modo-oscuro, imágenes pueden ajustarse ligeramente */
-body.modo-oscuro .leyenda-card img {
-    filter: brightness(0.95) contrast(1.02);
+
+
+.imagen_noticia_1 img {
+    width: 200px;
+    height: 120px;
+    object-fit: contain;
+    border-radius: 20px;
+    display: block;
+    margin: 0 auto; /* centrar horizontalmente */
+}
+
+
+
+.enlace_articulo {
+    text-decoration: none;  /* sin subrayado */
+    color: inherit;         /* mantiene el color del texto original */
+    display: block;         /* permite que el enlace ocupe toda la tarjeta */
+}
+
+.enlace_articulo:hover .Articulo_secundario {
+    transform: scale(1.03); /* 🔹 efecto visual al pasar el mouse */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.25);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+
+
+
+
+/* ===== FOOTER ===== */
+footer {
+    background: #757576;
+    color: white;
+    text-align: center;
+    padding: 1em;
+    margin-top: 20px;
+}
+
+
+.separador {
+    /* ancho adaptable y centrado, visible en claro y oscuro */
+    width: min(1100px, calc(100% - 60px));
+    height: 2px;
+    margin: 30px auto;
+    border: none;
+    background: linear-gradient(90deg, transparent, rgba(0,0,0,0.12), transparent);
+    display: block;
+    transition: background-color .2s, opacity .2s;
+}
+
+/* adaptar separador en modo oscuro */
+body.modo-oscuro .separador {
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent);
+}
+
+/* Si #Lo_ultimo sigue inmediatamente al <hr class="separador">, quitar su padding-top para evitar espacio */
+.separador + #Lo_ultimo {
+    padding-top: 0;
+}
+
+/*oliver*/
+.perfil-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    margin-left: 8px;
+    vertical-align: middle;
+    object-fit: cover;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+    border: 2px solid #03123a; /* Agrega un borde oscuro */
+}
+
+
+
+
+/* ===== MODO OSCURO ===== */
+body.modo-oscuro {
+    background: #000000;
+    color: #eee;
+}
+
+body.modo-oscuro header,
+body.modo-oscuro footer {
+    background: #000a33;
+}
+
+body.modo-oscuro #Mundiales  {
+    background: #000000;
+}
+body.modo-oscuro #Filtros {
+    background: #01124b;
+}
+
+/* ===== Responsive header: mantener microinteracciones, reducir altura en pantallas pequeñas ===== */
+
+/* Ajustes generales para tablets/pequeñas pantallas */
+@media (max-width: 900px) {
+    .navbar {
+        padding: 0.45em 1rem;            /* menor altura del header */
+        box-shadow: 0 1px 6px rgba(0,0,0,0.08);
+    }
+
+    .logo img {
+        height: 42px;                   /* logo más pequeño */
+    }
+
+    .logo span {
+        font-size: 1.3rem;              /* texto del logo reducido */
+    }
+
+    .header-menu {
+        gap: 12px;                      /* menos separación entre enlaces */
+    }
+
+    .menu a {
+        font-size: 1rem;                /* enlaces más compactos */
+    }
+
+    .acciones {
+        gap: 8px;
+        padding-right: 12px;            /* menos espacio a la derecha */
+    }
+
+    .btn-icon {
+        font-size: 1.05em;              /* iconos más pequeños */
+        padding: 6px;
+    }
+
+    .perfil-icon {
+        width: 26px;
+        height: 26px;
+        border-width: 1.5px;
+    }
+
+    /* Conserva las microinteracciones (hover/scale) ya definidas */
+}
+
+/* Ajustes para móviles pequeños: priorizar iconos, permitir scroll horizontal del menú */
+@media (max-width: 600px) {
+    .navbar {
+        padding: 0.35em 0.75rem;
+    }
+
+    /* Ocultar el texto del logo para ahorrar espacio, mostrar solo imagen */
+    .logo span { display: none; }
+
+    /* Permitir que el menú ocupe el espacio disponible y pueda scrollear si hace falta */
+    .menu {
+        flex: 1 1 auto;
+        min-width: 0;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    .header-menu {
+        gap: 10px;
+        white-space: nowrap;            /* mantener items en una línea para scroll */
+        padding-bottom: 6px;
+    }
+
+    .header-menu li { display: inline-block; } /* evitar salto de línea inesperado */
+
+    /* Reducir texto en acciones para que quepan los iconos */
+    .login { font-size: 0.92rem; }
+    .btn-icon { font-size: 0.98em; }
+
+    /* Mantener accesibilidad: añadir espacio para tocar elementos */
+    .btn-icon, .login { padding: 6px 8px; }
+
+    /* Si se desea: mostrar solo icono en .login (texto permanece pero ocupa menos) */
+    .login { gap: 6px; }
+}
+
+/* Transición suave al cambiar tamaños (evita saltos visuales al redimensionar) */
+.navbar, .logo img, .logo span, .menu a, .btn-icon, .perfil-icon {
+    transition: all 0.18s ease;
+}
+
+/* HAMBURGER: oculto en desktop, visible en móviles */
+.hamburger{
+    display:none;
+    background:none;
+    border:none;
+    padding:6px;
+    width:44px;
+    height:44px;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+}
+.hamburger-box{ display:inline-block; width:28px; height:18px; position:relative; }
+.hamburger-inner,
+.hamburger-inner::before,
+.hamburger-inner::after{
+    content:"";
+    display:block;
+    background: var(--header-text);
+    height:2px;
+    width:100%;
+    border-radius:2px;
+    position:absolute;
+    left:0;
+    transition: transform .25s ease, opacity .2s ease;
+}
+.hamburger-inner{ top:50%; transform: translateY(-50%); }
+.hamburger-inner::before{ top:-7px; }
+.hamburger-inner::after{ top:7px; }
+
+/* Estado activo -> cruz */
+.hamburger.active .hamburger-inner{ background: transparent; }
+.hamburger.active .hamburger-inner::before{ transform: translateY(7px) rotate(45deg); }
+.hamburger.active .hamburger-inner::after{ transform: translateY(-7px) rotate(-45deg); }
+
+/* Menú móvil: oculto por defecto, abierto solo con .mobile-open (uso !important para sobreescribir) */
+@media (max-width: 900px) {
+    .hamburger { display: flex; }
+
+    /* fuerza estado cerrado por defecto */
+    .header-menu {
+        display: none !important;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--header-bg);
+        flex-direction: column;
+        gap: 8px;
+        padding: 10px 16px;
+        z-index: 1100;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    }
+
+    /* mostrar solo cuando se añade la clase mobile-open */
+    .header-menu.mobile-open {
+        display: flex !important;
+    }
+
+    .header-menu li { width: 100%; }
+    .header-menu a { display: block; padding: 10px 8px; color: var(--header-text); }
+
+    /* submenús controlados por clase .open */
+    .header-menu .dropdown { display: none !important; position: static; background: transparent; box-shadow: none; padding: 0; }
+    .header-menu .submenu.open > .dropdown { display: block !important; padding-left: 12px; }
+    .menu { flex: 1 1 auto; }
+    .acciones { padding-right: 12px; }
 }
