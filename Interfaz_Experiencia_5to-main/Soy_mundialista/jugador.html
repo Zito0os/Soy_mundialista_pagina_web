@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Jugador | Soy Mundialista</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link href="css/estilo.css" rel="stylesheet">
+    <link href="css/jugador.css" rel="stylesheet">
+</head>
+<body>
+    <!-- HEADER (idéntico a pagina.html) -->
+    <header class="navbar">
+        <div class="logo">
+            <img src="imagenes/logo_1.png" alt="logo">
+            <span>Soy Mundialista</span>
+        </div>
+
+        <!-- HAMBURGER (visible solo en pantallas pequeñas) -->
+        <button class="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="headerMenu">
+            <span class="hamburger-box">
+                <span class="hamburger-inner"></span>
+            </span>
+        </button>
+
+        <nav class="menu">
+            <ul class="header-menu" id="headerMenu">
+                <li class="submenu">
+                    <a href="#">Mundiales <span class="arrow">&#9662;</span></a>
+                    <ul class="dropdown">
+                        <li><a href="#">Qatar 2022</a></li>
+                        <li><a href="#">Rusia 2018</a></li>
+                        <li><a href="#">Brasil 2014</a></li>
+                    </ul>
+                </li>
+                <li class="submenu">
+                    <a href="#">Publicaciones <span class="arrow">&#9662;</span></a>
+                    <ul class="dropdown">
+                        <li><a href="#">Noticias</a></li>
+                        <li><a href="#">Opiniones</a></li>
+                    </ul>
+                </li>
+                <li class="submenu">
+                    <a href="#">Leyendas <span class="arrow">&#9662;</span></a>
+                    <ul class="dropdown">
+                        <li><a href="leyendas.html">Ver Leyendas</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="acciones">
+            <button class="btn-icon" title="Buscar">🔍</button>
+            <button class="btn-icon" title="Idioma">🌐</button>
+            <button class="btn-icon" id="modo-btn" title="Modo claro/oscuro">🌙</button>
+            <a href="iniciar.html" class="login">
+                Inicio sesión / Registrarse
+                <img src="imagenes/icono_perfil.png" alt="icono perfil" class="perfil-icon">
+            </a>
+        </div>
+    </header>
+
+    <!-- CONTENIDO JUGADOR -->
+    <main id="Jugador" class="page-container">
+        <section class="player-hero">
+            <div class="player-photo animate">
+                <img src="imagenes/Miroslav_Klose.png" alt="Foto del jugador">
+            </div>
+
+            <div class="player-meta animate">
+                <h1 class="player-name">Miroslav Klose</h1>
+                <ul class="player-info">
+                    <li><strong>Posición:</strong> Delantero</li>
+                    <li><strong>Edad:</strong> 43</li>
+                    <li><strong>Nacionalidad:</strong> Alemania</li>
+                </ul>
+
+                <div class="player-bio">
+                    <h3>Biografía</h3>
+                    <p>"Miroslav Klose es uno de los máximos goleadores en la historia de los mundiales...
+                    Su técnica y posicionamiento le dieron fama internacional."</p>
+                </div>
+            </div>
+
+            <aside class="player-shield animate">
+                <div class="shield-box">
+                    <img src="imagenes/bander_alemania.png" alt="Escudo" />
+                </div>
+            </aside>
+        </section>
+
+        <hr class="separador">
+
+        <section class="player-stats-awards">
+            <div class="stats-panel animate">
+                <h2>Estadísticas</h2>
+                <ul class="stats-list">
+                    <li class="stat-item"><span class="stat-icon">⚽</span><span class="stat-label">Goles</span><span class="stat-value">71</span></li>
+                    <li class="stat-item"><span class="stat-icon">🎯</span><span class="stat-label">Asistencias</span><span class="stat-value">34</span></li>
+                    <li class="stat-item"><span class="stat-icon">🟨</span><span class="stat-label">Tarjetas Amarillas</span><span class="stat-value">12</span></li>
+                    <li class="stat-item"><span class="stat-icon">🟥</span><span class="stat-label">Tarjetas Rojas</span><span class="stat-value">1</span></li>
+                </ul>
+            </div>
+
+            <div class="awards-panel animate">
+                <h2>Premios individuales</h2>
+                <div class="awards-list">
+                    <div class="award"><img src="imagenes/copadelmundo.png" alt="Premio 1"></div>
+                    <div class="award"><img src="imagenes/copadelmundo.png" alt="Premio 2"></div>
+                    <div class="award"><img src="imagenes/copadelmundo.png" alt="Premio 3"></div>
+                    <div class="award"><img src="imagenes/copadelmundo.png" alt="Premio 4"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Copyright &copy; 2025, Soy Mundialista</p>
+    </footer>
+
+    <!-- scripts: primero el script global del header, luego el local -->
+    <script src="javascript/script.js"></script>
+    <script src="javascript/jugador.js"></script>
+</body>
+</html>
