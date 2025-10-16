@@ -13,8 +13,16 @@
             <span>Soy Mundialista</span>
         </div>
 
+        <!-- HAMBURGER (visible solo en pantallas pequeñas) -->
+        <button class="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="headerMenu">
+            <span class="hamburger-box">
+                <span class="hamburger-inner"></span>
+            </span>
+        </button>
+
         <nav class="menu">
-            <ul class="header-menu">
+            <!-- se añadió id="headerMenu" para que script.js controle el toggle -->
+            <ul class="header-menu" id="headerMenu">
                 <li class="submenu">
                     <a href="#">Mundiales <span class="arrow">&#9662;</span></a>
                     <ul class="dropdown">
