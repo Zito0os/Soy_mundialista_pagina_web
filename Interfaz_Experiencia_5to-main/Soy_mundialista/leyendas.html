@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Leyendas | Soy Mundialista</title>
+    <link href="css/estilo.css" rel="stylesheet">
+    <link href="css/leyendas.css" rel="stylesheet">
+</head>
+<body>
+    <!-- HEADER COPIADO DE pagina.html -->
+    <header class="navbar">
+        <div class="logo">
+            <img src="imagenes/logo_1.png" alt="logo">
+            <span>Soy Mundialista</span>
+        </div>
+        <nav class="menu">
+            <ul class="header-menu">
+                <li class="submenu">
+                    <a href="#">Mundiales <span class="arrow">&#9662;</span></a>
+                    <ul class="dropdown">
+                        <li><a href="#">Qatar 2022</a></li>
+                        <li><a href="#">Rusia 2018</a></li>
+                        <li><a href="#">Brasil 2014</a></li>
+                    </ul>
+                </li>
+                <li class="submenu">
+                    <a href="#">Publicaciones <span class="arrow">&#9662;</span></a>
+                    <ul class="dropdown">
+                        <li><a href="#">Noticias</a></li>
+                        <li><a href="#">Opiniones</a></li>
+                    </ul>
+                </li>
+                <li class="submenu">
+                    <a href="#">Leyendas <span class="arrow">&#9662;</span></a>
+                    <ul class="dropdown">
+                        <li><a href="#">Pelé</a></li>
+                        <li><a href="#">Maradona</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+        <div class="acciones">
+            <button class="btn-icon" title="Buscar">🔍</button>
+            <button class="btn-icon" title="Idioma">🌐</button>
+            <button class="btn-icon" id="modo-btn" title="Modo claro/oscuro">🌙</button>
+            <a href="iniciar.html" class="login">
+                Inicio sesión / Registrarse
+                <img src="imagenes/icono_perfil.png" alt="icono perfil" class="perfil-icon">
+            </a>
+        </div>
+    </header>
+
+    <!-- CONTENIDO LEYENDAS -->
+    <section id="Leyendas">
+        <h1 style="margin-left:2.5%;margin-top:30px;">LEYENDAS</h1>
+        <div class="buscador-leyendas">
+            <label for="buscador-jugador" style="font-size:2em;">Buscar jugador</label>
+            <input type="text" id="buscador-jugador" placeholder="Ejemplo: Messi, Pelé, Maradona">
+            <button id="buscar-leyenda">Buscar</button>
+        </div>
+        <hr class="separador">
+
+        <!-- AGRUPAR CATEGORÍAS -->
+        <div class="categorias">
+            <div class="categoria-leyendas">
+                <h2 class="titulo-categoria">Máximos anotadores</h2>
+                <div class="top-leyendas">
+                    <a href="jugador.html" class="leyenda-card">
+                        <img src="imagenes/Ronaldo_Brasil.png" alt="Leyenda 2">
+                        <span class="posicion">2</span>
+                    </a>
+                    <a href="jugador.html" class="leyenda-card">
+                        <img src="imagenes/Miroslav_Klose.png" alt="Leyenda 1">
+                        <span class="posicion">1</span>
+                    </a>
+                    <a href="jugador.html" class="leyenda-card">
+                        <img src="imagenes/Gerd_Muller.png" alt="Leyenda 3">
+                        <span class="posicion">3</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="categoria-leyendas">
+                <h2 class="titulo-categoria">Máximos asistentes</h2>
+                <div class="top-leyendas">
+                    <a href="jugador.html" class="leyenda-card">
+                        <img src="imagenes/Ronaldo_Brasil.png" alt="Asistente 2">
+                        <span class="posicion">2</span>
+                    </a>
+                    <a href="jugador.html" class="leyenda-card">
+                        <img src="imagenes/Ronaldo_Brasil.png" alt="Asistente 1">
+                        <span class="posicion">1</span>
+                    </a>
+                    <a href="jugador.html" class="leyenda-card">
+                        <img src="imagenes/Ronaldo_Brasil.png" alt="Asistente 3">
+                        <span class="posicion">3</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>Copyright &copy; 2025, Soy Mundialista</p>
+    </footer>
+    <script src="javascript/script.js"></script>
+    <script src="javascript/leyendas.js"></script>
+</body>
+</html>
