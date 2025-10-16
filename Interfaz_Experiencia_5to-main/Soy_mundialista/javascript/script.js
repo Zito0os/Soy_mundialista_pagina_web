@@ -6,36 +6,65 @@ if (modoBtn) {
     });
 }
 
-// Submenús por clic
-document.querySelectorAll('.header-menu .submenu > a').forEach(function(menuBtn) {
-    menuBtn.addEventListener('click', function(e) {
-        e.preventDefault();
-        // Cierra otros submenús y quita la clase 'open'
-        document.querySelectorAll('.header-menu .submenu').forEach(function(li) {
-            if (li !== menuBtn.parentElement) {
-                li.classList.remove('open');
-                const drop = li.querySelector('.dropdown');
-                if (drop) drop.style.display = 'none';
-            }
-        });
-        // Alterna el submenú actual y la clase 'open'
-        const submenu = menuBtn.nextElementSibling;
-        const parentLi = menuBtn.parentElement;
-        if (submenu.style.display === 'block') {
-            submenu.style.display = 'none';
-            parentLi.classList.remove('open');
-        } else {
-            submenu.style.display = 'block';
-            parentLi.classList.add('open');
+
+
+// ===== DETECTAR DISPOSITIVO =====
+const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+
+// ===== SUBMENÚS =====
+const submenus = document.querySelectorAll('.header-menu .submenu');
+
+// --- Modo táctil: abrir/cerrar por clic ---
+if (isTouchDevice) {
+    submenus.forEach(submenu => {
+        const link = submenu.querySelector('a');
+        const dropdown = submenu.querySelector('.dropdown');
+
+        if (link && dropdown) {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+
+                // Cierra otros submenús abiertos
+                submenus.forEach(s => {
+                    if (s !== submenu) {
+                        s.classList.remove('open');
+                        const d = s.querySelector('.dropdown');
+                        if (d) d.style.display = 'none';
+                    }
+                });
+
+                // Alterna el submenú actual
+                const isOpen = submenu.classList.toggle('open');
+                dropdown.style.display = isOpen ? 'block' : 'none';
+            });
         }
     });
-});
+} else {
+    // --- Modo escritorio: abrir por hover ---
+    submenus.forEach(submenu => {
+        const dropdown = submenu.querySelector('.dropdown');
+        if (!dropdown) return;
 
-// Cierra submenús al hacer clic fuera
-document.addEventListener('click', function(e) {
+        submenu.addEventListener('mouseenter', () => {
+            dropdown.style.display = 'block';
+            submenu.classList.add('open');
+        });
+
+        submenu.addEventListener('mouseleave', () => {
+            dropdown.style.display = 'none';
+            submenu.classList.remove('open');
+        });
+    });
+}
+
+// ===== CERRAR SUBMENÚS AL HACER CLIC FUERA =====
+document.addEventListener('click', (e) => {
     if (!e.target.closest('.header-menu')) {
-        document.querySelectorAll('.header-menu .dropdown').forEach(function(drop) {
+        document.querySelectorAll('.header-menu .dropdown').forEach(drop => {
             drop.style.display = 'none';
+        });
+        document.querySelectorAll('.header-menu .submenu').forEach(submenu => {
+            submenu.classList.remove('open');
         });
     }
 });
