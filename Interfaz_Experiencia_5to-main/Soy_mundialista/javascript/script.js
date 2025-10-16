@@ -68,3 +68,61 @@ document.addEventListener('click', (e) => {
         });
     }
 });
+
+// HAMBURGER: apertura/cierre solo por click — forzado cerrado en carga
+(function(){
+    const closeAllMenus = () => {
+        const hamburger = document.querySelector('.hamburger');
+        const headerMenu = document.getElementById('headerMenu');
+
+        if (headerMenu) {
+            headerMenu.classList.remove('mobile-open');
+            // asegurarse que no quede display inline/inline-block por scripts previos
+            headerMenu.style.display = '';
+        }
+        if (hamburger) {
+            hamburger.classList.remove('active');
+            hamburger.setAttribute('aria-expanded', 'false');
+        }
+
+        // Cerrar submenús si quedaron abiertos
+        document.querySelectorAll('.header-menu .submenu.open').forEach(s => {
+            s.classList.remove('open');
+            const d = s.querySelector('.dropdown');
+            if (d) d.style.display = 'none';
+        });
+    };
+
+    // Intentar cerrar inmediatamente (si los elementos ya existen)
+    closeAllMenus();
+
+    // También forzar cerrado al cargar el DOM
+    document.addEventListener('DOMContentLoaded', () => {
+        closeAllMenus();
+
+        const hamburger = document.querySelector('.hamburger');
+        const headerMenu = document.getElementById('headerMenu');
+        if (!hamburger || !headerMenu) return;
+
+        // toggle SOLO por click en el botón
+        hamburger.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const open = hamburger.classList.toggle('active');
+            headerMenu.classList.toggle('mobile-open', open);
+            hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+
+        // cerrar al hacer click fuera del header (no cierra si el clic es dentro)
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.navbar')) closeAllMenus();
+        });
+
+        // cerrar al cambiar a escritorio
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 900) closeAllMenus();
+        });
+    });
+
+    // por si la página ya está cargada antes de insertar el script
+    window.addEventListener('load', closeAllMenus);
+})();
