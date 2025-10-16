@@ -1,12 +1,100 @@
+/* VARIABLES GLOBALES (tema claro por defecto) */
+:root {
+    --bg: #f4f4f4;
+    --text: #03123a;
+    --header-bg: #03123a;
+    --header-text: #ffffff;
+    --panel-bg: #ececed;
+    --card-bg: #ffffff;
+    --card-border: #03123a;
+    --posicion-bg: rgba(255,255,255,0.8);
+    --shadow: 0 3px 10px rgba(0,0,0,0.25);
+    --accent: #0a1a50;
+}
+
+/* MODO OSCURO: sobreescribe variables en el body */
+body.modo-oscuro {
+    --bg: #071033;
+    --text: #e6eefb;
+    --header-bg: #000a33;
+    --header-text: #e6eefb;
+    --panel-bg: #0b234a;
+    --card-bg: #07122a;
+    --card-border: #24406f;
+    --posicion-bg: rgba(255,255,255,0.06);
+    --shadow: 0 6px 20px rgba(0,0,0,0.6);
+    --accent: #24406f;
+}
+
+/* BODY usa variables */
 body {
     margin-top: 79px; /* Ajuste para navbar fija */
     font-family: 'Franklin Gothic Medium Cond', sans-serif;
-    background: white;
-    color: #111;
+    background: var(--bg);
+    color: var(--text);
     transition: background 0.3s, color 0.3s;
-    /* Elimina padding/margin lateral si existe */
     padding-left: 0;
     padding-right: 0;
+}
+
+/* NAVBAR usa variables */
+.navbar {
+    background: var(--header-bg);
+    color: var(--header-text);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.9em 2em;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
+
+/* enlaces del menú en header */
+.menu a {
+    color: var(--header-text);
+    text-decoration: none;
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+/* botones/iconos en header */
+.btn-icon {
+    color: var(--header-text);
+}
+
+/* contenedor filtros usa variable (se adapta) */
+#Filtros {
+    background: var(--header-bg);
+    padding: 1em 0;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    box-sizing: border-box;
+}
+
+/* Mundiales panel adaptable */
+#Mundiales {
+    background-color: var(--bg);
+    padding: 30px 0;
+    padding-bottom: 30px;
+    padding-top: 3%;
+    text-align: center;
+}
+
+/* perfil */
+.perfil-icon {
+    box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+    border: 2px solid var(--card-border);
 }
 
 /* ===== NAVBAR SUPERIOR ===== */
@@ -236,10 +324,10 @@ body {
 #titulo_1 {
     font-size: 3em;
     margin-bottom: 20px;
-    color: black;
+    color: var(--text);      /* usa la variable para cambiar con modo oscuro */
     font-weight: 500;
-    margin-left: 2.5%; /* 🔹 separa del borde izquierdo */
-
+    margin-left: 2.5%; /* separa del borde izquierdo */
+    transition: color 0.25s ease; /* transición suave al cambiar tema */
 }
 
 #Noticias_contenedor {
@@ -472,8 +560,3 @@ body.modo-oscuro #Filtros {
     transition: transform 0.3s;
     display: inline-block; /* necesario para transform */
 }
-
-
-
-
-
