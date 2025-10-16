@@ -5,16 +5,25 @@
     <title>Leyendas | Soy Mundialista</title>
     <link href="css/estilo.css" rel="stylesheet">
     <link href="css/leyendas.css" rel="stylesheet">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
 </head>
 <body>
-    <!-- HEADER COPIADO DE pagina.html -->
+    <!-- HEADER con hamburguesa (mismo patrón que en jugador.html) -->
     <header class="navbar">
         <div class="logo">
             <img src="imagenes/logo_1.png" alt="logo">
             <span>Soy Mundialista</span>
         </div>
+
+        <!-- HAMBURGER (visible solo en pantallas pequeñas) -->
+        <button class="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="headerMenu">
+            <span class="hamburger-box">
+                <span class="hamburger-inner"></span>
+            </span>
+        </button>
+
         <nav class="menu">
-            <ul class="header-menu">
+            <ul class="header-menu" id="headerMenu">
                 <li class="submenu">
                     <a href="#">Mundiales <span class="arrow">&#9662;</span></a>
                     <ul class="dropdown">
@@ -39,6 +48,7 @@
                 </li>
             </ul>
         </nav>
+
         <div class="acciones">
             <button class="btn-icon" title="Buscar">🔍</button>
             <button class="btn-icon" title="Idioma">🌐</button>
@@ -103,6 +113,7 @@
     <footer>
         <p>Copyright &copy; 2025, Soy Mundialista</p>
     </footer>
+
     <script src="javascript/script.js"></script>
     <script src="javascript/leyendas.js"></script>
 </body>
