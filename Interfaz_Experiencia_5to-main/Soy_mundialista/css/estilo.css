@@ -1,5 +1,5 @@
 body {
-    margin-top: 79px; /* Ajuste para navbar fija */
+    margin-top: 79px; /* Ajuste para navbar fija pa q no se vea feo*/
     font-family: 'Franklin Gothic Medium Cond', sans-serif;
     background: white;
     color: #111;
@@ -382,4 +382,5 @@ body.modo-oscuro #Filtros {
 .submenu.open > a .arrow {
     transform: rotate(90deg);
 }
+
 /*hasta aca lol*/
