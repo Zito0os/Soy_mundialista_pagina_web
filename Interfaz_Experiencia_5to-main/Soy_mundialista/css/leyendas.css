@@ -50,14 +50,15 @@ body {
 }
 
 .titulo-categoria {
-    background: #ececed;
+    background: var(--panel-bg);
     border-radius: 15px;
     padding: 12px 0;
     text-align: center;
     font-size: 2em;
     font-weight: 600;
     margin-bottom: 25px;
-    border: 2px solid #03123a;
+    border: 2px solid var(--card-border);
+    color: var(--text);
 }
 
 .top-leyendas {
@@ -68,14 +69,14 @@ body {
 }
 
 .leyenda-card {
-    background: transparent;
+    background: var(--card-bg);
     border-radius: 15px;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.25);
+    box-shadow: var(--shadow);
     text-align: center;
     width: 220px;
     height: 220px;
     position: relative;
-    border: 2px solid #03123a;
+    border: 2px solid var(--card-border);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -112,8 +113,8 @@ body {
     transform: translateX(-50%);
     font-size: 1.5em;
     font-weight: bold;
-    color: #03123a;
-    background: rgba(255,255,255,0.8);
+    color: var(--text);
+    background: var(--posicion-bg);
     padding: 2px 12px;
     border-radius: 10px;
     margin-top: 0;
@@ -150,3 +151,8 @@ body {
 .categorias > .categoria-leyendas:nth-child(2) .top-leyendas > a.leyenda-card:nth-of-type(1) { animation-delay: 200ms; }
 .categorias > .categoria-leyendas:nth-child(2) .top-leyendas > a.leyenda-card:nth-of-type(2) { animation-delay: 420ms; }
 .categorias > .categoria-leyendas:nth-child(2) .top-leyendas > a.leyenda-card:nth-of-type(3) { animation-delay: 640ms; }
+
+/* si modo-oscuro, imágenes pueden ajustarse ligeramente */
+body.modo-oscuro .leyenda-card img {
+    filter: brightness(0.95) contrast(1.02);
+}
