@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Admin — Publicaciones | Soy Mundialista</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link href="css/estilo.css" rel="stylesheet">
+    <link href="css/adminPubli.css" rel="stylesheet">
+</head>
+<body>
+    <!-- HEADER (misma estructura que pagina.html, menú reducido) -->
+    <header class="navbar">
+        <div class="logo">
+            <img src="imagenes/logo_1.png" alt="logo">
+            <span>Soy Mundialista</span>
+        </div>
+
+        <button class="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="headerMenu">
+            <span class="hamburger-box"><span class="hamburger-inner"></span></span>
+        </button>
+
+        <nav class="menu">
+            <ul class="header-menu" id="headerMenu">
+                <li class="submenu active">
+                    <a href="adminPubli.html" aria-current="page">Publicaciones <span class="arrow">&#9662;</span></a>
+                </li>
+                <li class="submenu"><a href="#">Crear <span class="arrow">&#9662;</span></a></li>
+            </ul>
+        </nav>
+
+        <div class="acciones">
+            <button class="btn-icon" title="Buscar">🔍</button>
+            <button class="btn-icon" title="Idioma">🌐</button>
+            <button class="btn-icon" id="modo-btn" title="Modo claro/oscuro">🌙</button>
+            <a href="iniciar.html" class="login">
+                Inicio sesión / Registrarse
+                <img src="imagenes/icono_perfil.png" alt="icono perfil" class="perfil-icon">
+            </a>
+        </div>
+    </header>
+
+    <main class="page-container admin-container">
+        <header class="admin-header">
+            <h1>Publicaciones por verificar</h1>
+
+            <form class="admin-filtros" aria-label="Filtros publicaciones" onsubmit="return false;">
+                <label class="visually-hidden" for="f-sede">Sede</label>
+                <select id="f-sede">
+                    <option value="">Sede</option>
+                </select>
+
+                <label class="visually-hidden" for="f-anio">Año</label>
+                <select id="f-anio">
+                    <option value="">Año</option>
+                </select>
+
+                <button class="btn btn-primary" id="buscar-admin">Buscar</button>
+            </form>
+        </header>
+
+        <hr class="separador">
+
+        <section class="pub-list" id="pubList" aria-live="polite">
+            <!-- ejemplo de tarjeta (se pueden generar dinámicamente) -->
+            <article class="pub-card animate" data-id="1">
+                <div class="pub-left">
+                    <img src="imagenes/noticia_1_img.jpg" alt="Imagen publicación" class="pub-thumb">
+                </div>
+
+                <div class="pub-body">
+                    <h3 class="pub-user">Nombre de usuario</h3>
+                    <p class="pub-title">Nombre de publicación</p>
+
+                    <div class="pub-meta">
+                        <span class="pub-time">10:25 PM</span>
+                        <span class="pub-date">Fecha: 03/05/2025</span>
+                    </div>
+
+                    <div class="pub-desc" aria-hidden="true">
+                        <p>
+                            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque euismod,
+                            sapien non facilisis laoreet, urna turpis pulvinar ipsum, at vulputate arcu nunc sed
+                            velit. Esta es la descripción completa de la publicación que se muestra al abrir.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="pub-actions">
+                    <button class="btn btn-ghost view-more" aria-expanded="false">Ver más</button>
+                    <button class="btn btn-success accept">Aceptar</button>
+                    <button class="btn btn-danger reject">Rechazar</button>
+                </div>
+            </article>
+
+            <!-- clona/añade más items de ejemplo -->
+            <article class="pub-card animate" data-id="2">
+                <div class="pub-left">
+                    <img src="imagenes/noticia_1_img.jpg" alt="Imagen publicación" class="pub-thumb">
+                </div>
+                <div class="pub-body">
+                    <h3 class="pub-user">Usuario Ejemplo</h3>
+                    <p class="pub-title">Título de la segunda publicación</p>
+                    <div class="pub-meta">
+                        <span class="pub-time">09:10 AM</span>
+                        <span class="pub-date">Fecha: 01/04/2025</span>
+                    </div>
+                    <div class="pub-desc" aria-hidden="true">
+                        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Distinctio in officiis iste quas amet laudantium quis dignissimos recusandae, repellat at laboriosam error sapiente a consectetur voluptatibus nemo ea molestias hic. Lorem ipsum dolor sit, amet consectetur adipisicing elit. Ex atque sunt rerum eligendi sit doloribus voluptates quod culpa facere sed optio, velit quaerat! Sed earum blanditiis fuga alias itaque beatae?</p>
+                    </div>
+                </div>
+                <div class="pub-actions">
+                    <button class="btn btn-ghost view-more" aria-expanded="false">Ver más</button>
+                    <button class="btn btn-success accept">Aceptar</button>
+                    <button class="btn btn-danger reject">Rechazar</button>
+                </div>
+            </article>
+
+            <article class="pub-card animate" data-id="3">
+                <div class="pub-left">
+                    <img src="imagenes/noticia_1_img.jpg" alt="Imagen publicación" class="pub-thumb">
+                </div>
+                <div class="pub-body">
+                    <h3 class="pub-user">Otro Usuario</h3>
+                    <p class="pub-title">Título de la tercera publicación</p>
+                    <div class="pub-meta">
+                        <span class="pub-time">07:42 PM</span>
+                        <span class="pub-date">Fecha: 22/03/2025</span>
+                    </div>
+                    <div class="pub-desc" aria-hidden="true">
+                        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Distinctio in officiis iste quas amet laudantium quis dignissimos recusandae, repellat at laboriosam error sapiente a consectetur voluptatibus nemo ea molestias hic. Lorem ipsum dolor sit, amet consectetur adipisicing elit. Ex atque sunt rerum eligendi sit doloribus voluptates quod culpa facere sed optio, velit quaerat! Sed earum blanditiis fuga alias itaque beatae?1</p>
+                    </div>
+                </div>
+                <div class="pub-actions">
+                    <button class="btn btn-ghost view-more" aria-expanded="false">Ver más</button>
+                    <button class="btn btn-success accept">Aceptar</button>
+                    <button class="btn btn-danger reject">Rechazar</button>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <!-- modal confirm dinámico inyectado por JS -->
+
+    <footer>
+        <p>Copyright &copy; 2025, Soy Mundialista</p>
+    </footer>
+
+    <script src="javascript/script.js"></script>
+    <script src="javascript/adminPubli.js"></script>
+</body>
+</html>
