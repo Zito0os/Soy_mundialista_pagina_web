@@ -1,28 +1,74 @@
-// Apariciones por scroll / load usando IntersectionObserver.
-// Mantener ligero y compatible.
-(function(){
-    const onVisible = (entries, obs) => {
-        entries.forEach(e => {
-            if (e.isIntersecting) {
-                e.target.classList.add('in-view');
-                obs.unobserve(e.target);
+// ===== ANIMACIÓN DE NÚMEROS =====
+function animateNumbers() {
+    const statNumbers = document.querySelectorAll('.stat-number');
+    
+    statNumbers.forEach(stat => {
+        const target = parseInt(stat.getAttribute('data-target'));
+        const duration = 2000;
+        const increment = target / (duration / 16);
+        let current = 0;
+
+        const updateNumber = () => {
+            current += increment;
+            if (current < target) {
+                stat.textContent = Math.floor(current);
+                requestAnimationFrame(updateNumber);
+            } else {
+                stat.textContent = target;
+            }
+        };
+
+        updateNumber();
+    });
+}
+
+// ===== ANIMACIÓN DE BARRAS DE PROGRESO =====
+function animateProgressBars() {
+    const bars = document.querySelectorAll('.stat-bar');
+    
+    bars.forEach(bar => {
+        const width = bar.getAttribute('data-width');
+        setTimeout(() => {
+            bar.style.width = width + '%';
+        }, 200);
+    });
+}
+
+// ===== ANIMACIÓN AL HACER SCROLL =====
+function handleScrollAnimations() {
+    const elements = document.querySelectorAll('.animate-on-scroll');
+    
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                
+                // Activar animaciones cuando la sección de stats es visible
+                if (entry.target.classList.contains('stats-section')) {
+                    animateNumbers();
+                    animateProgressBars();
+                }
             }
         });
-    };
-
-    const observer = ('IntersectionObserver' in window)
-        ? new IntersectionObserver(onVisible, { threshold: 0.12 })
-        : null;
-
-    const animated = document.querySelectorAll('.animate');
-    if (observer) {
-        animated.forEach(el => observer.observe(el));
-    } else {
-        animated.forEach((el, i) => setTimeout(()=> el.classList.add('in-view'), 180 + i * 120));
-    }
-
-    window.addEventListener('load', () => {
-        const photo = document.querySelector('.player-photo');
-        if (photo) photo.classList.add('in-view');
+    }, {
+        threshold: 0.2
     });
-})();
+
+    elements.forEach(element => {
+        observer.observe(element);
+    });
+}
+
+// ===== INICIALIZAR AL CARGAR =====
+document.addEventListener('DOMContentLoaded', () => {
+    handleScrollAnimations();
+    
+    // Agregar efecto parallax suave al hero
+    window.addEventListener('scroll', () => {
+        const hero = document.querySelector('.hero-section');
+        if (hero) {
+            const scrolled = window.pageYOffset;
+            hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+        }
+    });
+});
