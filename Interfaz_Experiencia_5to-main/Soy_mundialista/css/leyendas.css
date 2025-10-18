@@ -1,158 +1,435 @@
-body {
-    font-family: 'Franklin Gothic Medium Cond', sans-serif;
-    background: #f4f4f4;
-    color: #03123a;
+/* ===== VARIABLES Y TEMA ===== */
+:root {
+    --hero-bg: #03123a; /* Usar el azul oscuro principal del sitio */
+    --card-hover-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+    --transition-smooth: all 0.4s cubic-bezier(0.2, 0.9, 0.3, 1);
+    --transition-bounce: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+body.modo-oscuro {
+    --hero-bg: #000a33; /* Azul más oscuro para modo oscuro */
+}
+
+/* ===== HERO SECTION ===== */
+.hero-leyendas {
+    position: relative;
+    background: var(--hero-bg); /* Color sólido en lugar de gradiente */
+    background-size: cover;
+    background-position: center;
+    padding: 80px 0;
+    margin-bottom: 0;
+    overflow: hidden;
+}
+
+.hero-leyendas::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 30% 50%, rgba(255,255,255,0.08), transparent 50%);
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 24px;
+    animation: fadeInUp 0.8s ease;
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin: 0 0 16px 0;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    letter-spacing: -1px;
+}
+
+.hero-subtitle {
+    font-size: 1.3rem;
+    color: rgba(255, 255, 255, 0.95);
     margin: 0;
-    padding: 0;
+    font-weight: 400;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
 }
 
+/* ===== SEARCH SECTION ===== */
+.search-section {
+    background: var(--bg);
+    padding: 40px 0;
+    position: relative;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.search-card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 32px;
+    box-shadow: var(--shadow);
+    max-width: 700px;
+    margin: 0 auto;
+    animation: fadeInUp 0.6s ease 0.2s both;
+}
+
+.search-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 20px;
+}
+
+.search-icon {
+    font-size: 1.8rem;
+}
+
+.search-input-wrapper {
+    display: flex;
+    gap: 12px;
+    align-items: stretch;
+}
+
+.search-input {
+    flex: 1;
+    padding: 16px 20px;
+    border: 2px solid var(--input-border, #d1d5db);
+    border-radius: 12px;
+    font-size: 1.1rem;
+    background: var(--input-bg, #ffffff);
+    color: var(--text);
+    transition: var(--transition-smooth);
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: var(--primary, #667eea);
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+    transform: translateY(-2px);
+}
+
+.search-btn {
+    padding: 16px 32px;
+    background: linear-gradient(135deg, rgba(3, 18, 58, 0.8), rgba(26, 55, 184, 0.8)); /* Gradiente azul */
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}
+
+.search-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+}
+
+.btn-arrow {
+    font-size: 1.3rem;
+    transition: transform 0.3s ease;
+}
+
+.search-btn:hover .btn-arrow {
+    transform: translateX(4px);
+}
+
+/* ===== MAIN CONTENT ===== */
 #Leyendas {
-    margin-top: 30px;
-    padding: 0 2.5%;
+    padding: 60px 0 80px;
+    background: var(--bg);
 }
 
-.buscador-leyendas {
+/* ===== CATEGORÍAS ===== */
+.categoria-leyendas {
+    margin-bottom: 80px;
+    animation: fadeInUp 0.8s ease both;
+}
+
+.categoria-leyendas:nth-child(1) { animation-delay: 0.3s; }
+.categoria-leyendas:nth-child(2) { animation-delay: 0.5s; }
+
+.categoria-header {
     display: flex;
     align-items: center;
     gap: 20px;
-    margin-bottom: 20px;
-    margin-left: 2.5%;
-}
-
-.buscador-leyendas input {
-    font-size: 1.2em;
-    padding: 8px 16px;
-    border-radius: 8px;
-    border: 2px solid #03123a;
-    width: 350px;
-}
-
-.buscador-leyendas button {
-    background: #ececed;
-    color: #03123a;
-    font-size: 1.2em;
-    font-weight: bold;
-    border: none;
-    border-radius: 8px;
-    padding: 8px 24px;
-    cursor: pointer;
-    transition: background 0.2s;
-}
-
-.buscador-leyendas button:hover {
-    background: #03123a;
-    color: #fff;
-}
-
-.categoria-leyendas {
-    margin-top: 40px;
     margin-bottom: 40px;
+    padding: 24px;
+    background: var(--card-bg);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+}
+
+.categoria-icon {
+    font-size: 3rem;
+    width: 70px;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, rgba(3, 18, 58, 0.8), rgba(26, 55, 184, 0.8)); /* Gradiente azul */
+    border-radius: 16px;
+    flex-shrink: 0;
 }
 
 .titulo-categoria {
-    background: var(--panel-bg);
-    border-radius: 15px;
-    padding: 12px 0;
-    text-align: center;
-    font-size: 2em;
-    font-weight: 600;
-    margin-bottom: 25px;
-    border: 2px solid var(--card-border);
+    font-size: 2rem;
+    font-weight: 700;
     color: var(--text);
+    margin: 0 0 6px 0;
+    letter-spacing: -0.5px;
+}
+
+.categoria-desc {
+    font-size: 1rem;
+    color: var(--muted, #6b7280);
+    margin: 0;
+}
+
+/* ===== PODIUM CONTAINER ===== */
+.podium-container {
+    perspective: 1500px;
 }
 
 .top-leyendas {
     display: flex;
     justify-content: center;
     align-items: flex-end;
-    gap: 40px;
+    gap: 24px;
+    padding: 20px;
 }
 
+/* ===== LEYENDA CARDS ===== */
 .leyenda-card {
-    background: var(--card-bg);
-    border-radius: 15px;
-    box-shadow: var(--shadow);
-    text-align: center;
-    width: 220px;
-    height: 220px;
     position: relative;
-    border: 2px solid var(--card-border);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-end;
-    padding: 0;
+    background: var(--card-bg);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    width: 260px;
+    height: 340px;
     overflow: hidden;
     cursor: pointer;
-    transition: box-shadow 0.25s, transform 0.25s;
+    transition: var(--transition-smooth);
     text-decoration: none;
-    will-change: transform;
+    display: flex;
+    flex-direction: column;
+    border: 2px solid transparent;
 }
 
-.leyenda-card:hover {
-    box-shadow: 0 8px 24px rgba(0,0,0,0.30);
-    z-index: 2;
-    transform: translateY(-6px) scale(1.05) !important;
+/* Champion (1st place) - más alto */
+.leyenda-card.champion {
+    height: 380px;
+    width: 280px;
+    border-color: #ffd700;
+}
+
+/* Medallas */
+.card-medal {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: var(--transition-bounce);
+}
+
+.card-medal.gold { background: linear-gradient(135deg, #ffd700, #ffed4e); }
+.card-medal.silver { background: linear-gradient(135deg, #c0c0c0, #e8e8e8); }
+.card-medal.bronze { background: linear-gradient(135deg, #cd7f32, #e8a87c); }
+
+.medal-icon {
+    font-size: 1.8rem;
+}
+
+/* Image wrapper */
+.card-image-wrapper {
+    width: 100%;
+    height: 240px;
+    overflow: hidden;
+    position: relative;
+}
+
+.champion .card-image-wrapper {
+    height: 280px;
 }
 
 .leyenda-card img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    border-radius: 13px;
-    margin-bottom: 0;
-    border: none;
-    flex: 1 1 auto;
-    display: block;
+    transition: var(--transition-smooth);
 }
 
-.posicion {
-    position: absolute;
-    bottom: 10px;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 1.5em;
-    font-weight: bold;
+/* Card info */
+.card-info {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    background: var(--card-bg);
+    flex: 1;
+    justify-content: center;
+}
+
+.player-name {
+    font-size: 1.3rem;
+    font-weight: 700;
     color: var(--text);
-    background: var(--posicion-bg);
-    padding: 2px 12px;
-    border-radius: 10px;
-    margin-top: 0;
+    margin: 0;
 }
 
-/* Keyframes */
-@keyframes aparecer-izq-der {
-    from { opacity: 0; transform: translateX(-60px) scale(0.95); }
-    to   { opacity: 1; transform: translateX(0) scale(1); }
-}
-@keyframes aparecer-der-izq {
-    from { opacity: 0; transform: translateX(60px) scale(0.95); }
-    to   { opacity: 1; transform: translateX(0) scale(1); }
+.player-stats {
+    font-size: 1rem;
+    color: #6b7280; /* Color gris específico */
+    font-weight: 600;
 }
 
-/* Animación para Máximos anotadores (desde la izquierda) */
-.categorias > .categoria-leyendas:first-child .top-leyendas > a.leyenda-card {
-    animation-name: aparecer-izq-der;
-    animation-duration: 800ms;
-    animation-timing-function: cubic-bezier(.2,.9,.2,1);
-    animation-fill-mode: both;
+/* Para modo oscuro también */
+body.modo-oscuro .player-stats {
+    color: #9ca3af; /* Gris más claro para modo oscuro */
 }
-.categorias > .categoria-leyendas:first-child .top-leyendas > a.leyenda-card:nth-of-type(1) { animation-delay: 120ms; }
-.categorias > .categoria-leyendas:first-child .top-leyendas > a.leyenda-card:nth-of-type(2) { animation-delay: 340ms; }
-.categorias > .categoria-leyendas:first-child .top-leyendas > a.leyenda-card:nth-of-type(3) { animation-delay: 560ms; }
 
-/* Animación para Máximos asistentes (desde la derecha) */
-.categorias > .categoria-leyendas:nth-child(2) .top-leyendas > a.leyenda-card {
-    animation-name: aparecer-der-izq;
-    animation-duration: 800ms;
-    animation-timing-function: cubic-bezier(.2,.9,.2,1);
-    animation-fill-mode: both;
+/* Overlay */
+.card-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(3, 18, 58, 0.8), rgba(26, 55, 184, 0.8)); /* Gradiente azul */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: var(--transition-smooth);
 }
-.categorias > .categoria-leyendas:nth-child(2) .top-leyendas > a.leyenda-card:nth-of-type(1) { animation-delay: 200ms; }
-.categorias > .categoria-leyendas:nth-child(2) .top-leyendas > a.leyenda-card:nth-of-type(2) { animation-delay: 420ms; }
-.categorias > .categoria-leyendas:nth-child(2) .top-leyendas > a.leyenda-card:nth-of-type(3) { animation-delay: 640ms; }
 
-/* si modo-oscuro, imágenes pueden ajustarse ligeramente */
-body.modo-oscuro .leyenda-card img {
-    filter: brightness(0.95) contrast(1.02);
+.overlay-text {
+    color: white;
+    font-size: 1.3rem;
+    font-weight: 700;
+    transform: translateY(20px);
+    transition: var(--transition-smooth);
+}
+
+/* Hover effects */
+.leyenda-card:hover {
+    transform: translateY(-12px) scale(1.05);
+    box-shadow: var(--card-hover-shadow);
+    border-color: var(--primary, #667eea);
+}
+
+.leyenda-card:hover .card-overlay {
+    opacity: 1;
+}
+
+.leyenda-card:hover .overlay-text {
+    transform: translateY(0);
+}
+
+.leyenda-card:hover img {
+    transform: scale(1.1);
+}
+
+.leyenda-card:hover .card-medal {
+    transform: rotate(360deg) scale(1.1);
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+    .hero-title {
+        font-size: 2.5rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1.1rem;
+    }
+
+    .top-leyendas {
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .leyenda-card,
+    .leyenda-card.champion {
+        width: 240px;
+        height: 320px;
+    }
+
+    .categoria-header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .search-input-wrapper {
+        flex-direction: column;
+    }
+
+    .search-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 600px) {
+    .hero-leyendas {
+        padding: 60px 0;
+    }
+
+    .hero-title {
+        font-size: 2rem;
+    }
+
+    .search-card {
+        padding: 24px;
+    }
+
+    .leyenda-card,
+    .leyenda-card.champion {
+        width: 100%;
+        max-width: 280px;
+        height: 340px;
+    }
+
+    .card-info {
+        padding: 16px;
+    }
+
+    .titulo-categoria {
+        font-size: 1.6rem;
+    }
 }
