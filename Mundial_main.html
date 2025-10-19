@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <title>Soy Mundialista</title>
     <link href="css/barra.css" rel="stylesheet">
+    <link href="css/css_mundial_main.css" rel="stylesheet">
 </head>
 <body>
     <header class="navbar">
@@ -124,36 +125,186 @@
 
 
 
-    <h1>Copa Mundial de Fútbol</h1>
-    <span>
-        La Copa Mundial de la FIFA, también conocida como Copa Mundial de Fútbol,
-        Copa del Mundo o simplemente Mundial es el principal torneo internacional 
-        oficial de fútbol masculino a nivel de selecciones nacionales en el mundo.
-    </span>
+    <main>
+        <h1>Copa Mundial de Fútbol</h1>
 
-    <img src="imagenes/copa.webp" alt="Copa del mundo">
+        <div class="contenedor-mundial">
+            <img src="imagenes/copa.webp" alt="Copa del mundo" class="imagen-copa">
 
-    <span>
-        Este evento deportivo se realiza cada cuatro años desde 1930,
-        cuando en aquel momento se llamaba Campeonato Mundial de Fútbol,
-        con la excepción de 1942 y 1946, en los que se suspendió debido al 
-        desarrollo y las consecuencias de la Segunda Guerra Mundial, respectivamente. 
-        Cuenta con dos etapas principales: un proceso clasificatorio en el que participan 
-        más de 200 selecciones nacionales y una fase final realizada cada cuatro años en una 
-        sede definida con anticipación en la que participarán 48 equipos a partir de la edición de 2026; 
-        durante un periodo cercano a un mes.
-    </span>
+            <span class="texto texto-1">
+                La Copa Mundial de la FIFA, también conocida como Copa Mundial de Fútbol,
+                Copa del Mundo o simplemente Mundial es el principal torneo internacional 
+                oficial de fútbol masculino a nivel de selecciones nacionales en el mundo.
+            </span>
+
+            <span class="texto texto-2">
+                Este evento deportivo se realiza cada cuatro años desde 1930,
+                cuando en aquel momento se llamaba Campeonato Mundial de Fútbol,
+                con la excepción de 1942 y 1946, en los que se suspendió debido al 
+                desarrollo y las consecuencias de la Segunda Guerra Mundial, respectivamente. 
+                Cuenta con dos etapas principales: un proceso clasificatorio en el que participan 
+                más de 200 selecciones nacionales y una fase final realizada cada cuatro años en una 
+                sede definida con anticipación en la que participarán 48 equipos a partir de la edición de 2026; 
+                durante un periodo cercano a un mes.
+            </span>
+        </div>
+
+        
+    </main>
+
+        <section class="ganadores-section">
+        <h2>Selecciones Ganadoras</h2>
+        <div class="ganadores-container">
+            <!-- 2022-2018 -->
+            <div class="barra" data-ganador="Argentina" data-bandera="imagenes/argentina.webp">
+                <div class="info-container">
+                    <span class="anio">2022</span>
+                    <div class="info-ganador"></div>
+                </div>
+            </div>
+            <div class="barra" data-ganador="Francia" data-bandera="imagenes/francia.webp">
+                <div class="info-container">
+                    <span class="anio">2018</span>
+                    <div class="info-ganador"></div>
+                </div>
+            </div>
+            <div class="barra" data-ganador="Alemania" data-bandera="imagenes/alemania.png">
+                <div class="info-container">
+                    <span class="anio">2014</span>
+                    <div class="info-ganador"></div>
+                </div>
+            </div>
+            <div class="barra" data-ganador="España" data-bandera="imagenes/españa.webp">
+                <div class="info-container">
+                    <span class="anio">2010</span>
+                    <div class="info-ganador"></div>
+                </div>
+            </div>
+
+            <!-- 2006-1998 -->
+            <div class="barra" data-ganador="Italia" data-bandera="imagenes/italia.png">
+                <div class="info-container">
+                    <span class="anio">2006</span>
+                    <div class="info-ganador"></div>
+                </div>
+            </div>
+            <div class="barra" data-ganador="Brasil" data-bandera="imagenes/brasil_bandera.png">
+                <div class="info-container">
+                    <span class="anio">2002</span>
+                    <div class="info-ganador"></div>
+                </div>
+            </div>
+            <div class="barra" data-ganador="Francia" data-bandera="imagenes/francia.webp">
+                <div class="info-container">
+                    <span class="anio">1998</span>
+                    <div class="info-ganador"></div>
+                </div>
+            </div>
+            <div class="barra" data-ganador="Brasil" data-bandera="imagenes/brasil_bandera.png">
+                <div class="info-container">
+                    <span class="anio">1994</span>
+                    <div class="info-ganador"></div>
+                </div>
+            </div>
+
+            <!-- 1990-1982 -->
+            <div class="barra" data-ganador="Alemania Occidental" data-bandera="img/alemania.png">
+                <div class="info-container">
+                    <span class="anio">1990</span>
+                    <div class="info-ganador"></div>
+                </div>
+            </div>
+            <div class="barra" data-ganador="Argentina" data-bandera="img/argentina.png">
+                <div class="info-container">
+                    <span class="anio">1986</span>
+                    <div class="info-ganador"></div>
+                </div>
+            </div>
+            <div class="barra" data-ganador="Italia" data-bandera="img/italia.png">
+                <div class="info-container">
+                    <span class="anio">1982</span>
+                    <div class="info-ganador"></div>
+                </div>
+            </div>
+            <div class="barra" data-ganador="Argentina" data-bandera="img/argentina.png">
+                <div class="info-container">
+                    <span class="anio">1978</span>
+                    <div class="info-ganador"></div>
+                </div>
+            </div>
+
+            <!-- 1974-1966 -->
+            <div class="barra" data-ganador="Alemania Occidental" data-bandera="img/alemania.png">
+                <div class="info-container">
+                    <span class="anio">1974</span>
+                    <div class="info-ganador"></div>
+                </div>
+            </div>
+            <div class="barra" data-ganador="Brasil" data-bandera="img/brasil.png">
+                <div class="info-container">
+                    <span class="anio">1970</span>
+                    <div class="info-ganador"></div>
+                </div>
+            </div>
+            <div class="barra" data-ganador="Inglaterra" data-bandera="img/inglaterra.png">
+                <div class="info-container">
+                    <span class="anio">1966</span>
+                    <div class="info-ganador"></div>
+                </div>
+            </div>
+            <div class="barra" data-ganador="Brasil" data-bandera="img/brasil.png">
+                <div class="info-container">
+                    <span class="anio">1962</span>
+                    <div class="info-ganador"></div>
+                </div>
+            </div>
+
+            <!-- 1958-1930 -->
+            <div class="barra" data-ganador="Brasil" data-bandera="img/brasil.png">
+                <div class="info-container">
+                    <span class="anio">1958</span>
+                    <div class="info-ganador"></div>
+                </div>
+            </div>
+            <div class="barra" data-ganador="Alemania Occidental" data-bandera="img/alemania.png">
+                <div class="info-container">
+                    <span class="anio">1954</span>
+                    <div class="info-ganador"></div>
+                </div>
+            </div>
+            <div class="barra" data-ganador="Uruguay" data-bandera="img/uruguay.png">
+                <div class="info-container">
+                    <span class="anio">1950</span>
+                    <div class="info-ganador"></div>
+                </div>
+            </div>
+            <div class="barra" data-ganador="Italia" data-bandera="img/italia.png">
+                <div class="info-container">
+                    <span class="anio">1938</span>
+                    <div class="info-ganador"></div>
+                </div>
+            </div>
+            
+            <div class="barra" data-ganador="Italia" data-bandera="img/italia.png">
+                <div class="info-container">
+                    <span class="anio">1934</span>
+                    <div class="info-ganador"></div>
+                </div>
+            </div>
+            <div class="barra" data-ganador="Uruguay" data-bandera="img/uruguay.png">
+                <div class="info-container">
+                    <span class="anio">1930</span>
+                    <div class="info-ganador"></div>
+                </div>
+            </div>
+        </div>
+    </section>
 
 
-    <h2>Todos los ganadores</h2>
+
+
+
     
-
-
-
-
-
-
-
 
 
     <footer>
@@ -162,6 +313,7 @@
 
 
 <script src="javascript/script_barra.js"></script>
+<script src="javascript/main_mundial.js"></script>
 
 </body>
 </html>
