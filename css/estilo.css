@@ -455,3 +455,40 @@ body.modo-oscuro .Articulo_secundario {
     transition: transform 0.3s;
     display: inline-block; /* necesario para transform */
 }
+
+
+
+
+/* Menú móvil: oculto por defecto, abierto solo con .mobile-open (uso !important para sobreescribir) */
+@media (max-width: 900px) {
+    .hamburger { display: flex; }
+
+    /* fuerza estado cerrado por defecto */
+    .header-menu {
+        display: none !important;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--header-bg);
+        flex-direction: column;
+        gap: 8px;
+        padding: 10px 16px;
+        z-index: 1100;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    }
+
+    /* mostrar solo cuando se añade la clase mobile-open */
+    .header-menu.mobile-open {
+        display: flex !important;
+    }
+
+    .header-menu li { width: 100%; }
+    .header-menu a { display: block; padding: 10px 8px; color: var(--header-text); }
+
+    /* submenús controlados por clase .open */
+    .header-menu .dropdown { display: none !important; position: static; background: transparent; box-shadow: none; padding: 0; }
+    .header-menu .submenu.open > .dropdown { display: block !important; padding-left: 12px; }
+    .menu { flex: 1 1 auto; }
+    .acciones { padding-right: 12px; }
+}

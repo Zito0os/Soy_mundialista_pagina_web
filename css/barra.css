@@ -1,3 +1,19 @@
+:root {
+    --bg: #f4f4f4;
+    --text: #03123a;
+    --header-bg: #03123a;
+    --header-text: #ffffff;
+    --panel-bg: #ececed;
+    --card-bg: #ffffff;
+    --card-border: #03123a;
+    --posicion-bg: rgba(255,255,255,0.8);
+    --shadow: 0 3px 10px rgba(0,0,0,0.25);
+    --accent: #0a1a50;
+}
+
+
+
+
 /* ===== NAVBAR SUPERIOR ===== */
 /*oliver (el body tmb)*/
 .navbar {
@@ -415,4 +431,171 @@
     width: 18px;  /* tamaño pequeño */
     height: 18px;
     margin-right: 8px;
+}
+
+
+
+
+
+
+
+
+
+
+
+/* ===== Responsive header: mantener microinteracciones, reducir altura en pantallas pequeñas ===== */
+
+/* Ajustes generales para tablets/pequeñas pantallas */
+@media (max-width: 900px) {
+    .navbar {
+        padding: 0.45em 1rem;            /* menor altura del header */
+        box-shadow: 0 1px 6px rgba(0,0,0,0.08);
+    }
+
+    .logo img {
+        height: 42px;                   /* logo más pequeño */
+    }
+
+    .logo span {
+        font-size: 1.3rem;              /* texto del logo reducido */
+    }
+
+    .header-menu {
+        gap: 12px;                      /* menos separación entre enlaces */
+    }
+
+    .menu a {
+        font-size: 1rem;                /* enlaces más compactos */
+    }
+
+    .acciones {
+        gap: 8px;
+        padding-right: 12px;            /* menos espacio a la derecha */
+    }
+
+    .btn-icon {
+        font-size: 1.05em;              /* iconos más pequeños */
+        padding: 6px;
+    }
+
+    .perfil-icon {
+        width: 26px;
+        height: 26px;
+        border-width: 1.5px;
+    }
+
+    /* Conserva las microinteracciones (hover/scale) ya definidas */
+}
+
+/* Ajustes para móviles pequeños: priorizar iconos, permitir scroll horizontal del menú */
+@media (max-width: 600px) {
+    .navbar {
+        padding: 0.35em 0.75rem;
+    }
+
+    /* Ocultar el texto del logo para ahorrar espacio, mostrar solo imagen */
+    .logo span { display: none; }
+
+    /* Permitir que el menú ocupe el espacio disponible y pueda scrollear si hace falta */
+    .menu {
+        flex: 1 1 auto;
+        min-width: 0;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    .header-menu {
+        gap: 10px;
+        white-space: nowrap;            /* mantener items en una línea para scroll */
+        padding-bottom: 6px;
+    }
+
+    .header-menu li { display: inline-block; } /* evitar salto de línea inesperado */
+
+    /* Reducir texto en acciones para que quepan los iconos */
+    .login { font-size: 0.92rem; }
+    .btn-icon { font-size: 0.98em; }
+
+    /* Mantener accesibilidad: añadir espacio para tocar elementos */
+    .btn-icon, .login { padding: 6px 8px; }
+
+    /* Si se desea: mostrar solo icono en .login (texto permanece pero ocupa menos) */
+    .login { gap: 6px; }
+}
+
+/* Transición suave al cambiar tamaños (evita saltos visuales al redimensionar) */
+.navbar, .logo img, .logo span, .menu a, .btn-icon, .perfil-icon {
+    transition: all 0.18s ease;
+}
+
+
+
+
+
+/* HAMBURGER: oculto en desktop, visible en móviles */
+.hamburger{
+    display:none;
+    background:none;
+    border:none;
+    padding:6px;
+    width:44px;
+    height:44px;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+}
+.hamburger-box{ display:inline-block; width:28px; height:18px; position:relative; }
+.hamburger-inner,
+.hamburger-inner::before,
+.hamburger-inner::after{
+    content:"";
+    display:block;
+    background: var(--header-text);
+    height:2px;
+    width:100%;
+    border-radius:2px;
+    position:absolute;
+    left:0;
+    transition: transform .25s ease, opacity .2s ease;
+}
+.hamburger-inner{ top:50%; transform: translateY(-50%); }
+.hamburger-inner::before{ top:-7px; }
+.hamburger-inner::after{ top:7px; }
+
+/* Estado activo -> cruz */
+.hamburger.active .hamburger-inner{ background: transparent; }
+.hamburger.active .hamburger-inner::before{ transform: translateY(7px) rotate(45deg); }
+.hamburger.active .hamburger-inner::after{ transform: translateY(-7px) rotate(-45deg); }
+
+/* Menú móvil: oculto por defecto, abierto solo con .mobile-open (uso !important para sobreescribir) */
+@media (max-width: 900px) {
+    .hamburger { display: flex; }
+
+    /* fuerza estado cerrado por defecto */
+    .header-menu {
+        display: none !important;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--header-bg);
+        flex-direction: column;
+        gap: 8px;
+        padding: 10px 16px;
+        z-index: 1100;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    }
+
+    /* mostrar solo cuando se añade la clase mobile-open */
+    .header-menu.mobile-open {
+        display: flex !important;
+    }
+
+    .header-menu li { width: 100%; }
+    .header-menu a { display: block; padding: 10px 8px; color: var(--header-text); }
+
+    /* submenús controlados por clase .open */
+    .header-menu .dropdown { display: none !important; position: static; background: transparent; box-shadow: none; padding: 0; }
+    .header-menu .submenu.open > .dropdown { display: block !important; padding-left: 12px; }
+    .menu { flex: 1 1 auto; }
+    .acciones { padding-right: 12px; }
 }
