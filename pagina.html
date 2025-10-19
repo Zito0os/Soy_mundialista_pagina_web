@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Soy Mundialista</title>
+    <link href="css/estilo.css" rel="stylesheet">
+    <link href="css/barra.css" rel="stylesheet">
+</head>
+<body>
+    <header class="navbar">
+        <a href="pagina.html" class="logo">
+            <img src="imagenes/logo_1.png" alt="logo">
+            <span>Soy Mundialista</span>
+        <a/>
+
+        <nav class="menu">
+            <ul class="header-menu">
+                <li class="submenu">
+                    <a href="#">Mundiales <span class="arrow">&#9662;</span></a>
+                    <ul class="dropdown">
+                        <li><a href="#">Qatar 2022</a></li>
+                        <li><a href="#">Rusia 2018</a></li>
+                        <li><a href="#">Brasil 2014</a></li>
+                    </ul>
+                </li>
+                <li class="submenu">
+                    <a href="#">Publicaciones <span class="arrow">&#9662;</span></a>
+                    <ul class="dropdown">
+                        <li><a href="#">Noticias</a></li>
+                        <li><a href="#">Opiniones</a></li>
+                    </ul>
+                </li>
+                <li class="submenu">
+                    <a href="#">Leyendas <span class="arrow">&#9662;</span></a>
+                    <ul class="dropdown">
+                        <li><a href="#">Pelé</a></li>
+                        <li><a href="#">Maradona</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="acciones">
+            <!-- Botón de búsqueda -->
+        <button class="btn-icon" id="buscar-btn" title="Buscar">
+            <img src="imagenes/lupa.png" alt="Buscar">
+        </button>
+
+
+        <div id="overlay-blur" class="overlay-blur"></div>
+
+        <!-- Panel de búsqueda -->
+        <div id="panel-busqueda" class="panel-busqueda">
+            <div class="busqueda-header">
+                <span>¿Qué estás buscando?</span>
+                <button id="cerrar-busqueda" class="cerrar-btn">✖</button>
+            </div>
+
+            <div class="contenedor-input">
+                <img src="imagenes/lupa.png" alt="Buscar" class="icono-lupa">
+                <input type="text" placeholder="Escribe aquí tu búsqueda..." id="input-busqueda">
+            </div>
+        </div>
+
+
+
+
+        
+
+                <!-- Botón de idioma -->
+        <div class="idioma-container">
+            <button class="btn-icon" id="idioma-btn" title="Idioma">
+                <img src="imagenes/idioma.png" alt="Idioma">
+            </button>
+
+            <!-- Menú desplegable -->
+            <div class="idioma-menu">
+                <ul>
+                    <li><a href="#">Español</a></li>
+                    <li><a href="#">Inglés</a></li>
+                    <li><a href="#">Francés</a></li>
+                </ul>
+            </div>
+        </div>
+
+
+
+
+
+        <button class="btn-icon" id="modo-btn" title="Modo claro/oscuro">
+            <img id="modo-icon" src="imagenes/luna.png" alt="Modo claro/oscuro">
+        </button>
+
+
+
+            <a href="login.html" class="login">Inicio sesión /Registrarse</a>
+            
+            <div class="perfil-container">
+                <img src="imagenes/imagen_perfil.png" alt="icono perfil" class="perfil-icon">
+                <div class="perfil-menu">
+                    <div class="perfil-header">
+                        <div class="perfil-img"><img src="imagenes/imagen_perfil.png" alt="Perfil"></div>
+                        <span>Nombre</span>
+                    </div>
+                    <ul>
+                        <li><a href="#"><img src="imagenes/imagen_perfil.png" alt=""> Perfil</a></li>
+                        <li><a href="#"><img src="imagenes/campanita.png" alt=""> Notificaciones</a></li>
+                        <li><a href="#"><img src="imagenes/lapiz.png" alt=""> Publicaciones</a></li>
+                        <li><a href="#" class="cerrar-sesion"><img src="imagenes/cerra_sesion.png" alt=""> Cerrar sesión</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+    </header>
+
+    <section id="Filtros">
+        <form>
+            <label>
+                <span class="filtro-texto">Sede:</span>
+                <select>
+                    <option>Selecciona una sede</option>
+                </select>
+            </label>
+
+            <label>
+                <span class="filtro-texto">Año:</span>
+                <select>
+                    <option>Selecciona un año</option>
+                </select>
+            </label>
+
+            <button id="Buscar_boton">Buscar</button>
+        </form>
+    </section>
+
+
+
+    <section id="Mundiales">
+        <div class = "Carrusel">
+            <div class ="grande">
+
+                <a href="qatar.html"><img src="imagenes/qatar.jpg" alt="Qatar 2022"></a>
+                <a href="rusia.html"><img src="imagenes/russia.png" alt="Rusia 2018"></a>
+                <a href="brasil.html"><img src="imagenes/brasil.png" alt="Brasil 2014"></a>
+                <a href="sudafrica.html"><img src="imagenes/sudafrica.jpg" alt="Sudáfrica 2010"></a>
+                <a href="sudafrica.html"><img src="imagenes/alemanica.jpg" alt="Sudáfrica 2010"></a>
+                <a href="corea.html"><img src="imagenes/corea.png" alt="Corea 2002"></a>
+                <a href="francia.html"><img src="imagenes/france.jpg" alt="Francia 1998"></a>
+                <a href="usa.html"><img src="imagenes/usa.jpg" alt="EE.UU 1994"></a>
+
+            </div>
+            <ul class="puntos">
+                <li class="punto izquierda">
+                    &#9664;
+                </li>
+                <li class="punto derecha">
+                    &#9654;
+                </li>
+            </ul>
+        </div>
+    </section>
+
+
+
+
+
+    <h2 id = titulo_1>Lo último</h2>
+        <hr class="separador">
+
+        <div id="Noticias_contenedor">
+            <article id="Articulo_principal">
+                <div class="texto_noticia">
+                    
+                    <h3>Mundial 2026: A la vuelta de la esquina</h3>
+                    <p>Consulte el calendario de partidos del torneo en Canadá, México y EE. UU. con cada uno de los 104 partidos del evento de 48 equipos.</p>
+                    <button>Ver más</button>
+                </div>
+                <img id="imagen_noticia_1" src="imagenes/noticia_1_img.jpg" alt="Noticia 1">
+                
+                
+            </article>
+
+            <div class="noticias_secundarias">
+                <a href="noticia2.html" class="enlace_articulo">
+                    <article class="Articulo_secundario">
+                        <img src="imagenes/mbate_bota.jpg" alt="Noticia 2" class="noticia_secundaria_img">
+                        <h4>Decepción</h4>
+                        <p>Mbappé bota de oro del mundial</p>
+                    </article>
+                </a>
+                
+                
+                <a href="noticia2.html" class="enlace_articulo">
+                    <article class="Articulo_secundario">
+                        <img src="imagenes/mvp.jpg" alt="Noticia 3"class="noticia_secundaria_img">
+                        <h4>¡ARGENTINA MVP!</h4>
+                        <p>Los mejores jugadores de Qatar 2022</p>
+                    </article>
+                </a>
+
+
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>Copyright &copy; 2025, Soy Mundialista</p>
+    </footer>
+
+<script src="javascript/script.js"></script>
+
+<script src="javascript/script_barra.js"></script>
+
+</body>
+</html>

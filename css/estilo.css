@@ -1,0 +1,457 @@
+body {
+    margin-top: 79px; /* Ajuste para navbar fija */
+    font-family: 'Franklin Gothic Medium Cond', sans-serif;
+    background: white;
+    color: #111;
+    transition: background 0.3s, color 0.3s;
+    /* Elimina padding/margin lateral si existe */
+    padding-left: 0;
+    padding-right: 0;
+    overflow-x: hidden;
+}
+
+
+/* ===== FILTROS ===== */
+/*oliver*/
+
+#Filtros {
+    background: #0a1a50;
+    padding: 1.5em 0; /* padding arriba y abajo */
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    width: 100vw; /* ocupa todo el ancho de la ventana */
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    box-sizing: border-box;
+    flex-wrap: wrap;
+}
+
+#Filtros form {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+#Filtros label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: white; /* texto de las etiquetas */
+    font-weight: bold;
+    font-size: 1.3rem;
+}
+
+#Filtros .filtro-texto {
+    min-width: 50px; /* ancho mínimo para que las etiquetas no se muevan */
+}
+
+#Filtros select {
+    padding: 0.6em 1em;
+    border-radius: 8px;
+    border: none;
+    font-size: 1rem;
+    min-width: 200px; /* select más largo */
+    background-color: #1a2a70; /* azul oscuro */
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#Filtros select:hover {
+    background-color: #243b90; /* azul más claro al pasar el mouse */
+}
+
+#Buscar_boton {
+    background: white;
+    color: #0a1a50;
+    font-weight: bold;
+    padding: 0.6em 1.5em;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+#Buscar_boton:hover {
+    background: #f0f0f0;
+    transform: translateY(-2px);
+}
+
+
+
+
+/* ==== SECCIÓN MUNDIALES ==== */
+#Mundiales{
+    /*background-color: orange;*/
+    height: 35vh;
+}
+.Carrusel {
+    /*background-color: blue;*/
+    width: 95%;
+    height: 100%;
+    margin: 2em auto;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+/* Contenedor de puntos */
+.Carrusel .puntos {
+    position: absolute;
+    top: 50%;               /* centra verticalmente */
+    left: -30px;                /* extremo izquierdo de .grande */
+    right: -30px;               /* extremo derecho de .grande */
+    display: flex;
+    justify-content: space-between; /* izquierda y derecha */
+    transform: translateY(-50%);
+    padding: 0 3px;         /* 3px afuera de .grande */
+    pointer-events: none;   /* evita bloquear clics en el carrusel */
+    list-style: none;
+    margin: 0;
+}
+
+/* Flechas individuales */
+.Carrusel .punto {
+    pointer-events: auto;   /* reactiva clics en las flechas */
+    background-color: #03123a;
+    color: white;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    font-size: 2em;
+    transition: background 0.3s, transform 0.2s;
+}
+
+
+.Carrusel .punto img {
+    width: 100%;      /* ocupa todo el tamaño del li */
+    height: 100%;     /* mantiene proporción con el li */
+    object-fit: contain; /* evita que se deforme */
+    display: block;
+    pointer-events: none; /* para que el clic quede en el li */
+}
+
+.Carrusel .punto:hover {
+    background-color: #0a2a75;
+    transform: scale(1.5);
+}
+
+/* CONTENEDOR VISIBLE — muestra solo 4 imágenes */
+.Carrusel .grande {
+    position: relative;
+    height: 90%;
+    width: 95%;
+    /*background-color: red;*/
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content: flex-start;
+    align-items: center;
+    transition: transform 0.4s ease;
+
+
+    
+    
+}
+.Carrusel .grande a {
+    display: contents; /* permite que el enlace no afecte el layout */
+}
+
+.Carrusel img {
+
+    height: 90%;
+    width: calc(25% - 20px); /* 10px porque tienes margen 0 5px (5 + 5) */
+    object-fit: cover;
+    border-radius: 15px;
+    margin: 0 10px;
+    transition: transform 0.3s ease;
+    cursor: pointer;
+    box-sizing: border-box; /* asegura que los márgenes se respeten en el ancho */
+    border: #8a8a8a solid 1px;
+
+}
+
+.Carrusel img:hover {
+    transform: scale(1.05);
+}
+
+
+
+
+/* ===== LO ÚLTIMO ===== */
+
+#titulo_1 {
+    opacity: 0.8; 
+    font-size: 3em;
+    margin-bottom: 20px;
+    color: black;
+    font-weight: 500;
+    margin-left: 2.5%; /* 🔹 separa del borde izquierdo */
+
+}
+
+#Noticias_contenedor {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 30px;
+    margin-top: 30px;
+    /* 🔹 Nuevo: limita el ancho y centra el contenido */
+    max-width: 95%;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0 30px; /* margen interno a los lados */
+}
+
+/* Artículo principal */
+#Articulo_principal {
+    width: 100%;
+    height: 60vh;
+    flex: 3;
+    background: #050f31;
+    padding: 30px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: stretch; /* 🔹 estira los elementos hijos a la misma altura */
+    gap: 20px;
+    color: white;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.25);
+    position: relative; /* para posicionar la flecha */
+    
+}
+
+
+
+
+
+
+.noticias_secundarias {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: flex-end; /* 🔹 las alinea hacia la derecha */
+}
+
+
+/* Texto dentro del artículo principal */
+.texto_noticia {
+    
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    
+}
+
+
+
+
+#Articulo_principal h3 {
+    margin: 0;
+    font-size: 3.0em;
+}
+
+#Articulo_principal p {
+    margin: 0;
+    font-size: 1.5em;
+}
+
+#Articulo_principal img {
+
+    width: 60%;
+
+    border-radius: 30px;
+    object-fit: cover;
+    margin-right: 10px;
+    
+}
+
+/* Botón dentro del artículo principal */
+#Articulo_principal button {
+    margin-top: auto; /* empuja el botón hacia abajo */
+    width: 60%;
+    height: 15%;
+    background: #ececed;
+    color: black;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    align-self: center; /* centra horizontalmente */
+
+}
+
+
+#Articulo_principal button:hover {
+
+    transform: scale(1.03); /* 🔹 efecto visual al pasar el mouse */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.25);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* Noticias secundarias (columna lateral) */
+.noticias_secundarias {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: flex-end; /* 🔹 las alinea hacia la derecha */
+}
+
+.Articulo_secundario {
+    width: 90%;
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    color: #111;
+
+}
+
+.Articulo_secundario h4 {
+    margin-top: 0%;
+    font-size: 1.3em;
+    margin-bottom: 10px;
+}
+
+.Articulo_secundario p {
+    font-size: 1em;
+    margin-bottom: 10px;
+}
+
+.noticia_secundaria_img {
+    width: 100%;
+    height: 50%;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+
+
+.imagen_noticia_1 img {
+    width: 200px;
+    height: 120px;
+    object-fit: contain;
+    border-radius: 20px;
+    display: block;
+    margin: 0 auto; /* centrar horizontalmente */
+}
+
+
+
+.enlace_articulo {
+    text-decoration: none;  /* sin subrayado */
+    color: inherit;         /* mantiene el color del texto original */
+    display: block;         /* permite que el enlace ocupe toda la tarjeta */
+}
+
+.enlace_articulo:hover .Articulo_secundario {
+    transform: scale(1.03); /* 🔹 efecto visual al pasar el mouse */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.25);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+
+
+
+
+/* ===== FOOTER ===== */
+footer {
+    background: #757576;
+    color: white;
+    text-align: center;
+    padding: 1em;
+    margin-top: 20px;
+}
+
+
+.separador {
+    width: 95%;          /* 90% de ancho */
+    height: 1.5px;         /* grosor 1px */
+    margin: 20px;           /* sin márgenes ni espacios verticales */
+    background: #8f8f8f;    /* color de línea (se puede ajustar) */
+    border: none;        /* quitar borde por defecto */
+    display: block;
+    margin-left: auto;   /* centrar horizontalmente */
+    margin-right: auto;
+}
+
+/* Si #Lo_ultimo sigue inmediatamente al <hr class="separador">, quitar su padding-top para evitar espacio */
+.separador + #Lo_ultimo {
+    padding-top: 0;
+}
+
+/*oliver*/
+.perfil-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    margin-left: 8px;
+    vertical-align: middle;
+    object-fit: cover;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+    border: 2px solid #03123a; /* Agrega un borde oscuro */
+}
+
+
+
+
+/* ===== MODO OSCURO ===== */
+body.modo-oscuro {
+    background: #181818;
+    color: #eee;
+}
+
+body.modo-oscuro header,
+body.modo-oscuro footer {
+    background: #00051c;
+}
+
+body.modo-oscuro #Mundiales  {
+    background:  #181818;
+}
+body.modo-oscuro #Filtros {
+    background: #00092b;
+}
+
+body.modo-oscuro #titulo_1{
+    color:white;
+}
+
+
+body.modo-oscuro .Articulo_secundario {
+    background: #181818;
+    color: #eee;
+
+    border: white solid 0.5px;
+}
+
+
+/*oliver*/
+/* Flechas en los submenús */
+.arrow {
+    font-size: 1.8em;
+    margin-left: 6px;
+    transition: transform 0.3s;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.submenu:hover .arrow {
+    transform: scale(1.5);
+    transition: transform 0.3s;
+    display: inline-block; /* necesario para transform */
+}

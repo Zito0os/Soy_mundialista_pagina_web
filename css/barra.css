@@ -1,0 +1,418 @@
+/* ===== NAVBAR SUPERIOR ===== */
+/*oliver (el body tmb)*/
+.navbar {
+    
+    background: #03123a;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.9em 2em;
+    position: fixed;      /* Hace el header fijo */
+    top: 0;               /* q este ahi arriba */
+    left: 0;
+    width: 100%;          /* q traiga el ancho d la pantalla */
+    z-index: 1000;        /* encima de todo */
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12); /* Sombra */
+}
+
+/*oliver*/
+.Titulo-span {
+    font-size:large; /* Escala el texto del logo */
+    margin-left: -3px;
+    font-weight: 900;
+    vertical-align: middle; 
+}
+
+/*oliver*/
+.header-menu {
+    display: flex;
+    gap: 25px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+/*oliver*/
+.header-menu .dropdown {
+    display: none;
+    position: absolute;
+    background: #03123a;
+    list-style: none;
+    margin: 0;
+    padding: 10px 0;
+    min-width: 160px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    z-index: 10;
+}
+
+.header-menu .submenu {
+    position: relative;
+}
+
+.header-menu .dropdown li a {
+    color: white;
+    padding: 8px 20px;
+    display: block;
+    text-decoration: none;
+    font-size: 1rem;
+}
+
+.header-menu .dropdown li a:hover {
+    background: #0a1a50;
+}
+/*oliver hasta aqui*/
+
+
+.logo {
+    color: inherit;           
+    text-decoration: none;    
+}
+.logo img {
+    height: 50px;
+    vertical-align: middle;
+    
+}
+/*oliver*/
+.logo span {
+    font-size: 2.3rem; /* Escala el texto del logo */
+    margin-left: -3px;
+    font-weight: 900;
+    vertical-align: middle; 
+    
+}
+
+.menu ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+    margin: 0;
+}
+/*oliver*/
+.menu a {
+    color: white;
+    text-decoration: none;
+    font-size: 1.3rem; /* Escala los enlaces del menú */
+    font-weight: 600;
+}
+
+.menu a:hover {
+    text-decoration: none;
+}
+/*oliver*/
+.acciones {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding-right: 50px; /* Espacio a la derecha para que se vea el icono d perfil */
+}
+
+
+.btn-icon {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s;
+}
+
+.btn-icon img {
+    width: 26px;  /* ajusta el tamaño del icono */
+    height: 26px;
+    /*filter: brightness(0) invert(1); /* para que se vea blanco en fondo oscuro */
+}
+
+.btn-icon:hover {
+    transform: scale(1.1);
+}
+/*oliver*/
+.login {
+    display: flex;
+    align-items: center;
+    gap: 8px; /* Espacio entre texto e icono */
+    color: white;
+    font-size: 1.1rem; /* Escala el texto de inicio de sesión */
+    text-decoration: none;
+}
+
+.login:hover {
+    text-decoration: underline;
+}
+
+
+
+
+
+/*BUSQUEDA DESPLEGABLE*/
+
+
+/* Fondo difuminado detrás del panel */
+.overlay-blur {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.3); /* oscurece un poco */
+    backdrop-filter: blur(6px);      /* difuminado real */
+    z-index: 900;                    /* debajo del panel */
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+/* Cuando se activa el fondo */
+.overlay-blur.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+
+
+
+.panel-busqueda {
+    position: fixed;
+    top: -100%; /* oculto inicialmente */
+    left: 0;
+    width: 100%;
+    height: 20vh;
+    background: rgba(227, 227, 227, 0.9); /* un poco transparente para que el blur se vea */
+    backdrop-filter: blur(10px); /* extra difuminado dentro del panel */
+    padding: 1em;
+    display: flex;
+    flex-direction: column;
+    z-index: 1000;
+    transition: top 0.3s ease;
+}
+
+
+.busqueda-header span {
+    margin: .5em; /* ↑ aumenta el margen superior */
+    color: #111; /* texto visible sobre fondo blanco */
+    font-size: 2.1em;
+    font-weight: 200;
+    opacity: 0.7; 
+}
+
+/* Header del panel */
+.busqueda-header {
+    position: relative;
+    display: flex;
+    justify-content: center; /* centra el texto */
+    align-items: center;
+    margin-bottom: 0.5em;
+}
+
+.cerrar-btn {
+    position: absolute;
+    right: 10vh; /* distancia desde el borde izquierdo */
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    font-size: 2.0em;
+    cursor: pointer;
+}
+
+
+/* Input de búsqueda */
+#input-busqueda { 
+    width: 65%;
+    padding: 0.6em 0.6em 0.6em 45px; /* espacio para la lupa */
+    font-size: 1.2em;
+    border: none;
+    border-bottom: 2px solid #666; /* solo línea inferior */
+    background: transparent;
+    outline: none;
+    color: #111;
+    transition: border-color 0.3s;
+
+    display: block;      /* asegura que se pueda centrar */
+    margin: 0 auto;      /* centra horizontalmente */
+    text-align: left;    /* mantiene el texto alineado a la izquierda */
+}
+
+
+/* Contenedor del input + lupa */
+.contenedor-input {
+    margin: 1.em; /* ↑ aumenta el margen superior */
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+
+/* Ícono de lupa */
+.icono-lupa {
+    position: absolute;
+    left: 16%;           /* ajusta según tu diseño */
+    width: 22px;         /* tamaño de la imagen */
+    height: 22px;
+    object-fit: contain; /* mantiene proporciones */
+    pointer-events: none; /* no bloquea el clic en el input */
+    filter: brightness(0) invert(0); 
+    opacity: 0.7;        /* opcional: transparencia sutil */
+}
+
+
+
+
+.panel-busqueda.show {
+    top: 0;
+}
+
+
+
+
+
+
+/*MENU DESPLEGABLE DE IDIOMA*/
+
+/* Contenedor del botón de idioma */
+.idioma-container {
+    position: relative; /* importante para posicionar el menú */
+    display: inline-block;
+}
+
+/* Menú desplegable */
+.idioma-menu {
+    position: absolute;
+    top: 100%;       /* justo debajo del botón */
+    right: 0;        /* se alinea a la derecha del botón */
+    background-color: #0b1a45;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    display: none;   /* oculto por defecto */
+    min-width: 120px;
+    z-index: 1100;
+}
+
+.idioma-menu ul {
+    list-style: none;
+    padding: 0.5em 0;
+    margin: 0;
+}
+
+.idioma-menu li {
+    padding: 0;
+}
+
+.idioma-menu li a {
+    display: block;
+    padding: 0.5em 1em;
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 0.95em;
+    transition: background 0.2s;
+}
+
+.idioma-menu li a:hover {
+    background: #f0f0f0;
+    border-radius: 4px;
+}
+
+/* Mostrar el menú al hacer click */
+.idioma-container.active .idioma-menu {
+    display: block;
+}
+
+
+
+
+
+
+
+
+/* MENU DESPLEGABLE DEL PERFIL */
+.perfil-container {
+    position: relative;
+    display: inline-block;
+    
+}
+
+.perfil-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.perfil-menu {
+    display: none;
+    position: absolute;
+    top: 50px; /* ajusta según tu diseño */
+    right: 0;
+    background-color: #0b1a45;
+    color: white;
+    border-radius: 30px;
+    width: 200px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    z-index: 100;
+    border: white solid 2px;
+}
+
+
+.perfil-menu .perfil-header {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    position: relative; /* para la línea del 90% */
+}
+/* línea del 90 % */
+.perfil-menu .perfil-header::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 5%;
+    width: 90%;
+    height: 2px;
+    background-color: rgba(255, 255, 255, 0.717);
+}
+
+.perfil-menu .perfil-img img {
+    width: 40px;
+    height: 40px;
+    border-radius: 60%;
+    margin-right: 10px;
+}
+
+.perfil-menu ul {
+    list-style: none;
+    padding: 0;
+}
+
+.perfil-menu li a {
+    display: block;
+    padding: 10px;
+    color: white;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.perfil-menu li a:hover {
+    background-color: rgba(255,255,255,0.1);
+}
+
+.perfil-menu li a.cerrar-sesion {
+    color: red;
+}
+.perfil-menu li a {
+    display: flex;
+    align-items: center;
+    padding: 10px 10px 10px 20px; /* ← más espacio a la izquierda */
+    color: white;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.perfil-menu li a img {
+    width: 18px;  /* tamaño pequeño */
+    height: 18px;
+    margin-right: 8px;
+}
