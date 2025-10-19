@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Soy Mundialista</title>
+    <link href="css/barra.css" rel="stylesheet">
+</head>
+<body>
+    <header class="navbar">
+        <a href="pagina.html" class="logo">
+            <img src="imagenes/logo_1.png" alt="logo">
+            <span>Soy Mundialista</span>
+        </a>
+
+        <!-- HAMBURGER (visible solo en pantallas pequeñas) -->
+        <button class="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="headerMenu">
+            <span class="hamburger-box">
+                <span class="hamburger-inner"></span>
+            </span>
+        </button>
+
+
+        <nav class="menu">
+            <ul class="header-menu" id = "header-menu">
+                <li class="submenu">
+                    <a class="menu-item" href="Mundial_main.html">
+                        <span class="arrow" style="opacity:0;">&#9662;</span>Mundiales
+                    </a>
+                    
+                </li>
+                <li class="submenu">
+                    <a href="#" class="menu-item">Publicaciones <span class="arrow">&#9662;</span></a>
+                    <ul class="dropdown">
+                        <li><a href="#">Noticias</a></li>
+                        <li><a href="#">Opiniones</a></li>
+                    </ul>
+                </li>
+                <li class="submenu" >
+                    <a href="#" class="menu-item">Leyendas <span class="arrow">&#9662;</span></a>
+                    <ul class="dropdown">
+                        <li><a href="#">Pelé</a></li>
+                        <li><a href="#">Maradona</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="acciones">
+            <!-- Botón de búsqueda -->
+        <button class="btn-icon" id="buscar-btn" title="Buscar">
+            <img src="imagenes/lupa.png" alt="Buscar">
+        </button>
+
+
+        <div id="overlay-blur" class="overlay-blur"></div>
+
+        <!-- Panel de búsqueda -->
+        <div id="panel-busqueda" class="panel-busqueda">
+            <div class="busqueda-header">
+                <span>¿Qué estás buscando?</span>
+                <button id="cerrar-busqueda" class="cerrar-btn">✖</button>
+            </div>
+
+            <div class="contenedor-input">
+                <img src="imagenes/lupa.png" alt="Buscar" class="icono-lupa">
+                <input type="text" placeholder="Escribe aquí tu búsqueda..." id="input-busqueda">
+            </div>
+        </div>
+
+
+
+
+        
+
+                <!-- Botón de idioma -->
+        <div class="idioma-container">
+            <button class="btn-icon" id="idioma-btn" title="Idioma">
+                <img src="imagenes/idioma.png" alt="Idioma">
+            </button>
+
+            <!-- Menú desplegable -->
+            <div class="idioma-menu">
+                <ul>
+                    <li><a href="#">Español</a></li>
+                    <li><a href="#">Inglés</a></li>
+                    <li><a href="#">Francés</a></li>
+                </ul>
+            </div>
+        </div>
+
+
+
+
+
+        <button class="btn-icon" id="modo-btn" title="Modo claro/oscuro">
+            <img id="modo-icon" src="imagenes/luna.png" alt="Modo claro/oscuro">
+        </button>
+
+
+
+            <a href="login.html" class="login">Inicio sesión /Registrarse</a>
+            
+            <div class="perfil-container">
+                <img src="imagenes/imagen_perfil.png" alt="icono perfil" class="perfil-icon">
+                <div class="perfil-menu">
+                    <div class="perfil-header">
+                        <div class="perfil-img"><img src="imagenes/imagen_perfil.png" alt="Perfil"></div>
+                        <span>Nombre</span>
+                    </div>
+                    <ul>
+                        <li><a href="#"><img src="imagenes/imagen_perfil.png" alt=""> Perfil</a></li>
+                        <li><a href="#"><img src="imagenes/campanita.png" alt=""> Notificaciones</a></li>
+                        <li><a href="#"><img src="imagenes/lapiz.png" alt=""> Publicaciones</a></li>
+                        <li><a href="#" class="cerrar-sesion"><img src="imagenes/cerra_sesion.png" alt=""> Cerrar sesión</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+    </header>
+
+
+
+
+
+
+    <h1>Copa Mundial de Fútbol</h1>
+    <span>
+        La Copa Mundial de la FIFA, también conocida como Copa Mundial de Fútbol,
+        Copa del Mundo o simplemente Mundial es el principal torneo internacional 
+        oficial de fútbol masculino a nivel de selecciones nacionales en el mundo.
+    </span>
+
+    <img src="imagenes/copa.webp" alt="Copa del mundo">
+
+    <span>
+        Este evento deportivo se realiza cada cuatro años desde 1930,
+        cuando en aquel momento se llamaba Campeonato Mundial de Fútbol,
+        con la excepción de 1942 y 1946, en los que se suspendió debido al 
+        desarrollo y las consecuencias de la Segunda Guerra Mundial, respectivamente. 
+        Cuenta con dos etapas principales: un proceso clasificatorio en el que participan 
+        más de 200 selecciones nacionales y una fase final realizada cada cuatro años en una 
+        sede definida con anticipación en la que participarán 48 equipos a partir de la edición de 2026; 
+        durante un periodo cercano a un mes.
+    </span>
+
+
+    <h2>Todos los ganadores</h2>
+    
+
+
+
+
+
+
+
+
+
+    <footer>
+        <p>Copyright &copy; 2025, Soy Mundialista</p>
+    </footer>
+
+
+<script src="javascript/script_barra.js"></script>
+
+</body>
+</html>

@@ -368,14 +368,7 @@ body {
 
 
 
-/* ===== FOOTER ===== */
-footer {
-    background: #757576;
-    color: white;
-    text-align: center;
-    padding: 1em;
-    margin-top: 20px;
-}
+
 
 
 .separador {
@@ -439,22 +432,6 @@ body.modo-oscuro .Articulo_secundario {
     border: white solid 0.5px;
 }
 
-
-/*oliver*/
-/* Flechas en los submenús */
-.arrow {
-    font-size: 1.8em;
-    margin-left: 6px;
-    transition: transform 0.3s;
-    display: inline-block;
-    vertical-align: middle;
-}
-
-.submenu:hover .arrow {
-    transform: scale(1.5);
-    transition: transform 0.3s;
-    display: inline-block; /* necesario para transform */
-}
 
 
 
