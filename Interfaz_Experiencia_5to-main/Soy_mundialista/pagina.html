@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Soy Mundialista</title>
+    <link href="css/estilo.css" rel="stylesheet">
+    
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">
+            <img src="imagenes/logo_1.png" alt="logo">
+            <span>Soy Mundialista</span>
+        </div>
+
+        <!-- HAMBURGER (visible solo en pantallas pequeñas) -->
+        <button class="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="headerMenu">
+            <span class="hamburger-box">
+                <span class="hamburger-inner"></span>
+            </span>
+        </button>
+
+        <nav class="menu">
+            <!-- se añadió id="headerMenu" para que script.js controle el toggle -->
+            <ul class="header-menu" id="headerMenu">
+                <li class="submenu">
+                    <a href="#">Mundiales <span class="arrow">&#9662;</span></a>
+                    <ul class="dropdown">
+                        <li><a href="#">Qatar 2022</a></li>
+                        <li><a href="#">Rusia 2018</a></li>
+                        <li><a href="#">Brasil 2014</a></li>
+                    </ul>
+                </li>
+                <li class="submenu">
+                    <a href="#">Publicaciones <span class="arrow">&#9662;</span></a>
+                    <ul class="dropdown">
+                        <li><a href="#">Noticias</a></li>
+                        <li><a href="#">Opiniones</a></li>
+                    </ul>
+                </li>
+                <li class="submenu">
+                    <a href="#">Leyendas <span class="arrow">&#9662;</span></a>
+                    <ul class="dropdown">
+                        <li><a href="#">Pelé</a></li>
+                        <li><a href="#">Maradona</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="acciones">
+            <button class="btn-icon" title="Buscar">🔍</button>
+            <button class="btn-icon" title="Idioma">🌐</button>
+            <button class="btn-icon" id="modo-btn" title="Modo claro/oscuro">🌙</button>
+            <a href="iniciar.html" class="login">
+                Inicio sesión / Registrarse
+                <img src="imagenes/imagen_perfil.png" alt="icono perfil" class="perfil-icon">
+            </a>
+        </div>
+    </header>
+
+    <section id="Filtros">
+        <form>
+            <select>
+                <option>Sede</option>
+            </select>
+
+            <select>
+                <option>Año</option>
+            </select>
+
+            <button id="Buscar_boton">Buscar</button>
+        </form>
+    </section>
+
+
+    <section id="Mundiales">
+        <ul>
+            <li>
+                <a href="Sede.html" class="imagen_mundial">
+                    <img src="imagenes/qatar.jpg" alt="Qatar 2022">
+                </a>
+            </li>
+            <li>
+                <a href="Sede.html" class="imagen_mundial">
+                    <img src="imagenes/russia.png" alt="Rusia 2018">
+                </a>
+            </li>
+            <li>
+                <a href="Sede.html" class="imagen_mundial">
+                    <img src="imagenes/brasil.png" alt="Brasil 2014">
+                </a>
+            </li>
+            <li>
+                <a href="Sede.html" class="imagen_mundial">
+                    <img src="imagenes/sudafrica.jpg" alt="Sudáfrica 2010">
+                </a>
+            </li>
+        </ul>
+
+    </section>
+    <h2 id = titulo_1>Lo último</h2>
+        <hr class="separador">
+
+        <div id="Noticias_contenedor">
+            <article id="Articulo_principal">
+                <div class="texto_noticia">
+                    <h3>Mundial 2026: A la vuelta de la esquina</h3>
+                    <p>Consulte el calendario de partidos del torneo en Canadá, México y EE. UU. con cada uno de los 104 partidos del evento de 48 equipos.</p>
+                    <button>Ver más</button>
+                </div>
+                <img id="imagen_noticia_1" src="imagenes/noticia_1_img.jpg" alt="Noticia 1">
+                
+            </article>
+
+            <div class="noticias_secundarias">
+                <a href="noticia2.html" class="enlace_articulo">
+                    <article class="Articulo_secundario">
+                        <img src="imagenes/mbate_bota.jpg" alt="Noticia 2" class="noticia_secundaria_img">
+                        <h4>Decepción</h4>
+                        <p>Mbappé bota de oro del mundial</p>
+                    </article>
+                </a>
+                
+                
+                <a href="noticia2.html" class="enlace_articulo">
+                    <article class="Articulo_secundario">
+                        <img src="imagenes/mvp.jpg" alt="Noticia 3"class="noticia_secundaria_img">
+                        <h4>¡ARGENTINA MVP!</h4>
+                        <p>Los mejores jugadores de Qatar 2022</p>
+                    </article>
+                </a>
+
+
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>Copyright &copy; 2025, Soy Mundialista</p>
+    </footer>
+
+<script src="javascript/script.js"></script>
+</body>
+</html>
