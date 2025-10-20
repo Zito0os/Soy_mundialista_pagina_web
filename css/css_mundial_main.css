@@ -173,17 +173,17 @@ h1::after {
     margin: 0 auto;
     position: relative;
     display: grid;
-    grid-template-columns: auto 1fr auto; /* left button | carousel | right button */
-    column-gap: 10px; /* 10px gap from the carousel */
-    align-items: center; /* vertically center buttons */
+    grid-template-columns: auto 1fr auto; /* botón izquierdo | carrusel | botón derecho */
+    column-gap: 10px; /* separación de 10px respecto al carrusel */
+    align-items: center; /* centrar verticalmente los botones */
 }
 
 .ganadores-carousel {
     width: 100%;
-    overflow: hidden; /* hide any overflow outside the visible area */
-    position: relative; /* anchor for potential overlays and ensure mask applies correctly */
-    z-index: 0; /* keep content below buttons */
-    /* Smooth fade on the left and right edges so cards appear/disappear gradually */
+    overflow: hidden; /* ocultar cualquier desbordamiento fuera del área visible */
+    position: relative; /* ancla para superposiciones y asegurar que la máscara se aplique correctamente */
+    z-index: 0; /* mantener el contenido por debajo de los botones */
+    /* Desvanecido suave en los bordes izquierdo y derecho para que las tarjetas aparezcan/desaparezcan gradualmente */
     -webkit-mask-image: linear-gradient(to right,
         rgba(0,0,0,0) 0,
         rgba(0,0,0,1) 50px,
@@ -204,7 +204,7 @@ h1::after {
     -webkit-overflow-scrolling: touch;
     padding: 20px 10px;
     align-items: stretch;
-    -ms-overflow-style: none;  /* IE and Edge */
+    -ms-overflow-style: none;  /* IE y Edge */
     scrollbar-width: none;     /* Firefox */
 }
 
@@ -236,12 +236,13 @@ h1::after {
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
 }
 
-/* ensure each item snaps into place */
+/* asegurar que cada elemento encaje en su lugar */
 .barra { scroll-snap-align: center; }
 
-/* Carousel wrapper and buttons */
+/* Contenedor del carrusel y botones */
 .carousel-btn {
     /* no absolute positioning: let grid place them */
+    /* sin posicionamiento absoluto: deja que la cuadrícula los ubique */
     position: static;
     background: rgba(11,46,89,0.9);
     color: white;
@@ -256,12 +257,12 @@ h1::after {
     box-shadow: 0 6px 18px rgba(0,0,0,0.25);
 }
 
-/* buttons are placed by the grid: prev | carousel | next */
+/* los botones son colocados por la cuadrícula: anterior | carrusel | siguiente */
 
-/* hide default scrollbar across browsers but keep scroll functionality */
+/* ocultar la barra de desplazamiento predeterminada en todos los navegadores pero mantener la funcionalidad de desplazamiento */
 .ganadores-container { scrollbar-width: none; }
 
-/* responsive: fewer items on small screens */
+/* responsivo: menos elementos en pantallas pequeñas */
 @media (max-width: 1100px) {
     .barra { flex: 0 0 calc((100% - 60px) / 3); }
 }

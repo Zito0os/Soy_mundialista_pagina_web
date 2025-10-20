@@ -36,7 +36,7 @@ document.querySelectorAll('.barra').forEach(barra => {
     const prevBtn = wrapper.querySelector('.carousel-btn.prev');
     const nextBtn = wrapper.querySelector('.carousel-btn.next');
 
-    // amount to scroll per click: width of one item (approx)
+    // cantidad a desplazar por clic: ancho de un elemento (aprox.)
     function scrollByItem(direction = 1) {
         const item = container.querySelector('.barra');
         if (!item) return;
@@ -48,21 +48,21 @@ document.querySelectorAll('.barra').forEach(barra => {
     if (prevBtn) prevBtn.addEventListener('click', () => scrollByItem(-1));
     if (nextBtn) nextBtn.addEventListener('click', () => scrollByItem(1));
 
-    // wheel scroll: horizontal on vertical wheel
+    // desplazamiento con rueda: convertir rueda vertical en desplazamiento horizontal
     container.addEventListener('wheel', (e) => {
-        if (Math.abs(e.deltaY) < Math.abs(e.deltaX)) return; // let native horizontal scroll if already
+        if (Math.abs(e.deltaY) < Math.abs(e.deltaX)) return; // permitir desplazamiento horizontal nativo si ya ocurre
         e.preventDefault();
         container.scrollBy({ left: e.deltaY, behavior: 'auto' });
     }, { passive: false });
 
-    // keyboard
+    // teclado
     container.setAttribute('tabindex', '0');
     container.addEventListener('keydown', (e) => {
         if (e.key === 'ArrowRight') { e.preventDefault(); scrollByItem(1); }
         if (e.key === 'ArrowLeft') { e.preventDefault(); scrollByItem(-1); }
     });
 
-    // touch drag support (simple)
+    // soporte de arrastre táctil (simple)
     let isDown = false, startX, scrollLeft;
     container.addEventListener('pointerdown', (e) => {
         isDown = true;
@@ -74,7 +74,7 @@ document.querySelectorAll('.barra').forEach(barra => {
     container.addEventListener('pointermove', (e) => {
         if (!isDown) return;
         const x = e.clientX;
-        const walk = (startX - x); // positive -> scroll right
+        const walk = (startX - x); // positivo -> desplaza a la derecha
         container.scrollLeft = scrollLeft + walk;
     });
     container.addEventListener('pointerup', (e) => {
