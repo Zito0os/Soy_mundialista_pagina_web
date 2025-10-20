@@ -1,0 +1,165 @@
+/* Estilos de Publicaciones (tendencias y todas)
+   Default: MODO CLARO (blanco). Para oscuro, ver overrides más abajo. */
+:root {
+  --bg: #ffffff;               /* fondo claro por defecto */
+  --text: #111827;             /* texto base */
+  --muted: #6b7280;            /* texto secundario */
+  --card-bg: #ffffff;          /* tarjetas claras */
+  --brand: #667eea;            /* similar a miPerfil */
+  --brand-2: #764ba2;
+  --accent: #8b5cf6;
+  --danger: #ff4d4f;
+  --shadow: 0 10px 30px rgba(16,24,40,0.06);
+}
+
+.container {
+  width: min(1200px, 92%);
+  margin-inline: auto;
+}
+
+.publicaciones-page { padding: 28px 0 80px; background: var(--bg); color: var(--text); }
+.section-header { display:flex; flex-direction:column; gap:8px; margin-bottom: 18px; position: relative; }
+.section-header h1, .section-header h2 { font-size: clamp(26px, 4vw, 40px); letter-spacing:.2px; font-weight:800; line-height:1.1; }
+.section-subtitle { color: var(--muted); font-size: clamp(13px, 1.8vw, 15px); }
+
+/* Estilo destacado para Tendencias */
+.tendencias .section-header h1 {
+  color: var(--header-bg, #03123a); /* usa el color del header (se adapta a claro/oscuro) */
+  font-size: clamp(30px, 5vw, 48px); /* aún más grande para destacar */
+}
+.tendencias .section-header { padding-bottom: 8px; align-items: center; text-align: center; }
+.tendencias .section-header::after {
+  content: "";
+  position: absolute; left: 50%; transform: translateX(-50%); bottom: 0; height: 4px; width: 84px;
+  background: linear-gradient(90deg, var(--header-bg, #03123a), var(--accent, #0a1a50));
+  border-radius: 999px;
+  box-shadow: 0 6px 18px rgba(0,0,0,.15);
+}
+.tendencias .section-subtitle {
+  display: inline-block; margin-top: 6px; font-weight: 700;
+  background: none; border: 0; padding: 0; border-radius: 0;
+}
+
+/* Ajustes modo oscuro para el título/subtítulo de Tendencias */
+body.modo-oscuro .tendencias .section-subtitle { background: none; border: 0; color: #e5e7eb; }
+body.modo-oscuro .tendencias .section-header h1 { color: #5ea8ff; }
+body.modo-oscuro .tendencias .section-header::after { background: linear-gradient(90deg, #1e3a8a, #3b82f6); box-shadow: 0 6px 18px rgba(59,130,246,.25); }
+
+/* Botón crear publicación: detalles en oscuro */
+body.modo-oscuro .btn-crear-publicacion { box-shadow: 0 8px 16px rgba(0,0,0,.5); }
+body.modo-oscuro .btn-crear-publicacion:hover { filter: brightness(1.08); }
+
+/* Asegurar color activo en modo oscuro para like/fav */
+body.modo-oscuro .like-btn.liked { color: var(--danger) !important; }
+body.modo-oscuro .fav-btn.favorited { color: #f1c40f !important; }
+
+/* Grid */
+.posts-grid { 
+  display: grid; 
+  grid-template-columns: repeat(3, 1fr); /* más anchas por defecto */
+  gap: 18px; 
+}
+@media (min-width: 1400px){ .posts-grid { grid-template-columns: repeat(4, 1fr);} }
+@media (max-width: 1024px){ .posts-grid { grid-template-columns: repeat(2, 1fr);} }
+@media (max-width: 560px){ .posts-grid { grid-template-columns: 1fr;} }
+
+/* (legacy) soporte a .publicacion si quedara alguno suelto */
+.publicacion { background: var(--card-bg); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); }
+/* Post cards (match miPerfil) */
+.post-card {
+  background: var(--card-bg);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(16,24,40,0.05);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.post-card:hover{ transform: translateY(-6px); box-shadow: 0 18px 40px rgba(16,24,40,0.08); }
+.post-media img { width:100%; height:250px; object-fit:cover; display:block; transition: transform .4s ease; }
+.post-card:hover .post-media img { transform: scale(1.03); }
+.post-body { padding:14px; font-size: 1.3rem; } /* base como miPerfil */
+.post-title{ margin:0; font-size:1.425rem; font-weight:700; }
+.post-text{ color:var(--muted); margin:10px 0 12px 0; line-height:1.5; font-size:1.3rem; }
+.post-meta { display:flex; justify-content:space-between; align-items:center; }
+.icon-btn { background:transparent; border:0; cursor:pointer; color:var(--muted); font-weight:800; display:inline-flex; align-items:center; gap:8px; padding:6px 8px; border-radius:8px; transition:var(--transition); }
+.icon-btn .count { font-weight:800; color:var(--muted); margin-left:6px; }
+.icon-btn:hover{ background:rgba(16,24,40,0.04); transform:translateY(-3px); }
+.like-btn.liked { color: var(--danger); transform: scale(1.06); }
+.fav-btn.favorited { color: #f1c40f; transform: scale(1.06); }
+
+/* Mantener color de iconos al interactuar (sin cambio de color ni escala) */
+/* (Eliminado el override de color inherit para que vuelvan a pintarse en activo) */
+
+/* Imagen (para .publicacion legacy) */
+.card-media { position: relative; display:block; aspect-ratio: 16/10; background:#f2f4f7; overflow:hidden; }
+.card-media img { width:100%; height:100%; object-fit:cover; display:block; filter:saturate(1.02); }
+.tag { position: absolute; bottom: 10px; left: 10px; background: rgba(16,24,40,.06); color: #111827; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+
+/* Cuerpo */
+.card-body { padding: 12px 14px 14px; display:flex; flex-direction:column; gap:6px; }
+.card-title { font-size: 16px; font-weight: 700; }
+.card-excerpt { color: var(--muted); font-size: 13px; line-height: 1.35; }
+.card-meta { color: var(--muted); font-size: 12px; display:flex; gap:8px; align-items:center; opacity:.9; }
+
+/* Oculta para lazy loading */
+.is-hidden { display:none !important; }
+
+/* Acciones y botones */
+.acciones-grid { display:flex; justify-content:center; margin-top:18px; }
+.btn { 
+  background: linear-gradient(90deg, var(--brand), var(--brand-2)); 
+  color: #001018; font-weight:700; border: none; 
+  border-radius: 10px; padding: 10px 16px; cursor: pointer; letter-spacing:.2px;
+  transition: filter .2s ease, transform .08s ease; box-shadow: 0 6px 20px rgba(0, 209, 178, .25);
+}
+.btn:hover { filter: brightness(1.07); }
+.btn:active { transform: translateY(1px); }
+
+/* Filtros */
+.filtro-categorias { 
+  display:flex; flex-wrap: wrap; gap:8px; margin-top: 8px; margin-bottom: 10px; 
+}
+.filtro { 
+  background: transparent; color:var(--text); border:1px solid rgba(16,24,40,.06); 
+  padding:8px 12px; border-radius: 999px; font-size: 13px; cursor: pointer; 
+  transition: background .2s ease, color .2s ease, border-color .2s ease, transform .08s ease; font-weight:700;
+}
+.filtro:hover { background: rgba(16,24,40,.04); }
+.filtro.active { background: linear-gradient(90deg, var(--brand), var(--brand-2)); border-color: transparent; color:#fff; box-shadow: 0 8px 22px rgba(102,126,234,0.12); }
+
+/* Botón flotante crear publicación */
+.btn-crear-publicacion { 
+  position: fixed; right: 24px; bottom: 24px; z-index: 1000;
+  background: var(--header-bg, #03123a);
+  color: var(--header-text, #ffffff);
+  font-weight: 800; text-decoration:none; 
+  padding: 12px 16px; border-radius: 999px; box-shadow: 0 8px 16px rgba(0,0,0,.2);
+  transition: transform .15s ease, filter .2s ease; border: none;
+}
+.btn-crear-publicacion:hover { transform: translateY(-2px); filter: brightness(1.03); }
+.btn-crear-publicacion:active { transform: translateY(0); filter: none; }
+
+/* Secciones */
+.tendencias, .todas-publicaciones { margin-bottom: 34px; }
+/* Asegurar que 'Tendencias' no tenga fondo en modo claro */
+.tendencias { background: transparent; }
+.tendencias .section-header { background: transparent; }
+/* Asegurar que 'Todas las publicaciones' no tenga fondo en modo claro */
+.todas-publicaciones { background: transparent; }
+.todas-publicaciones .section-header { background: transparent; }
+.sentinel { width:100%; height: 1px; }
+
+/* ==== Modo Oscuro: activar con body.modo-oscuro ==== */
+body.modo-oscuro .publicaciones-page { background: #0b0f1a; color:#e7ecf3; }
+body.modo-oscuro .post-card { background: #111726; box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+body.modo-oscuro .post-text, 
+body.modo-oscuro .icon-btn, 
+body.modo-oscuro .card-excerpt, 
+body.modo-oscuro .card-meta { color: #cbd5e1; }
+body.modo-oscuro .filtro { background: rgba(255,255,255,0.02); border-color: rgba(255,255,255,0.08); color: rgba(255,255,255,0.9); box-shadow: none; }
+body.modo-oscuro .filtro:hover { background: rgba(255,255,255,0.06); }
+body.modo-oscuro .filtro.active { background: linear-gradient(90deg, var(--brand), var(--brand-2)); color:#fff; border:0; box-shadow: 0 8px 22px rgba(102,126,234,0.18); }
+
+/* Quitar fondo a secciones en modo oscuro y transparentar tarjetas */
+body.modo-oscuro .tendencias,
+body.modo-oscuro .todas-publicaciones { background: transparent; }
+body.modo-oscuro .post-card { background: transparent; border: 1px solid rgba(255,255,255,0.08); box-shadow: none; }
