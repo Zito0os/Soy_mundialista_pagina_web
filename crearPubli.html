@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diseñar página | Soy Mundialista</title>
+    <link href="css/estilo.css" rel="stylesheet">
+    <link href="css/crearPubli.css" rel="stylesheet">
+    <link href="css/barra.css" rel="stylesheet">
+</head>
+<body>
+    <!-- NAVBAR (coherente con pagina.html) -->
+    <header class="navbar">
+        <div class="logo">
+            <img src="imagenes/logo_1.png" alt="logo">
+            <span>Soy Mundialista</span>
+        </div>
+
+        <!-- HAMBURGER (visible en pantallas pequeñas) -->
+        <button class="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="headerMenu">
+            <span class="hamburger-box">
+                <span class="hamburger-inner"></span>
+            </span>
+        </button>
+
+        <nav class="menu">
+            <ul class="header-menu" id="headerMenu">
+                <li class="submenu">
+                    <a href="#">Publicaciones <span class="arrow">&#9662;</span></a>
+                    <ul class="dropdown">
+                        <li><a href="#">Administrar Publicaciones</a></li>
+                        <li><a href="#">Publicaciones</a></li>
+                    </ul>
+                </li>
+                <li class="submenu">
+                    <a href="#">Crear <span class="arrow">&#9662;</span></a>
+                    <ul class="dropdown">
+                        <li><a href="crearPubli.html">Nueva página</a></li>
+                        <li><a href="#">Nueva categoría</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="acciones">
+            <button class="btn-icon" title="Buscar">🔍</button>
+            <button class="btn-icon" title="Idioma">🌐</button>
+            <button class="btn-icon" id="modo-btn" title="Modo claro/oscuro">🌙</button>
+            <a href="iniciar.html" class="login">
+                Inicio sesión / Registrarse
+                <img src="imagenes/icono_perfil.png" alt="icono perfil" class="perfil-icon">
+            </a>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="crear-page">
+        <div class="container">
+            <h1 class="page-title">Diseñar página</h1>
+
+            <form class="crear-form" id="crearForm" aria-label="Formulario para diseñar página">
+                <div class="form-grid">
+                    <!-- COLUMNA IZQUIERDA -->
+                    <div class="form-column left-column">
+                        <!-- Nombre de la página -->
+                        <div class="form-group">
+                            <label for="nombrePagina">Nombre de la página</label>
+                            <input type="text" id="nombrePagina" name="nombrePagina" placeholder="Ej: Mundial Qatar 2022" required>
+                        </div>
+
+                        <!-- Año -->
+                        <div class="form-group">
+                            <label for="anio">Año</label>
+                            <input type="number" id="anio" name="anio" placeholder="2024" min="1900" max="2100" required>
+                        </div>
+
+                        <!-- Imagen principal -->
+                        <div class="form-group upload-group">
+                            <label for="imagenPrincipal">Imagen</label>
+                            <div class="upload-area" id="uploadAreaPrincipal">
+                                <div class="upload-placeholder">
+                                    <span class="upload-icon">📷</span>
+                                    <p>Imagen<br>(CARGAR CONTENIDO)</p>
+                                </div>
+                                <img id="previewPrincipal" class="upload-preview" alt="Vista previa">
+                            </div>
+                            <input type="file" id="imagenPrincipal" name="imagenPrincipal" accept="image/*" class="file-input">
+                            <button type="button" class="btn-upload" id="btnUploadPrincipal">Cargar imagen</button>
+                        </div>
+                    </div>
+
+                    <!-- COLUMNA DERECHA -->
+                    <div class="form-column right-column">
+                        <!-- Logotipo -->
+                        <div class="form-group upload-group">
+                            <label for="logotipo">Logotipo</label>
+                            <div class="upload-area small" id="uploadAreaLogo">
+                                <div class="upload-placeholder">
+                                    <span class="upload-icon">🖼️</span>
+                                    <p>Imagen<br>(CARGAR CONTENIDO)</p>
+                                </div>
+                                <img id="previewLogo" class="upload-preview" alt="Vista previa logotipo">
+                            </div>
+                            <input type="file" id="logotipo" name="logotipo" accept="image/*" class="file-input">
+                            <button type="button" class="btn-upload" id="btnUploadLogo">Cargar imagen</button>
+                        </div>
+
+                        <!-- Descripción -->
+                        <div class="form-group">
+                            <label for="descripcion">Descripción de la página</label>
+                            <textarea id="descripcion" name="descripcion" rows="6" placeholder="Escribe una descripción detallada..." required></textarea>
+                        </div>
+
+                        <!-- Botones de acción -->
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" id="btnBorrar">Borrar</button>
+                            <button type="submit" class="btn btn-primary" id="btnCrear">Crear página</button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <p>Copyright &copy; 2025, Soy Mundialista</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="javascript/script.js"></script>
+    <script src="javascript/crearPubli.js"></script>
+    <script src="javascript/script_barra.js"></script>
+
+</body>
+</html>

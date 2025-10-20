@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Admin — Publicaciones | Soy Mundialista</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link href="css/estilo.css" rel="stylesheet">
+    <link href="css/adminPubli.css" rel="stylesheet">
+    <link href="css/barra.css" rel="stylesheet">
+</head>
+<body>
+    <header class="navbar">
+        <a href="pagina.html" class="logo">
+            <img src="imagenes/logo_1.png" alt="logo">
+            <span>Soy Mundialista</span>
+        </a>
+
+        <!-- HAMBURGER (visible solo en pantallas pequeñas) -->
+        <button class="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="headerMenu">
+            <span class="hamburger-box">
+                <span class="hamburger-inner"></span>
+            </span>
+        </button>
+
+
+        <nav class="menu">
+            <ul class="header-menu" id = "header-menu">
+                <li class="submenu">
+                    <a class="menu-item" href="Mundial_main.html">
+                        <span class="arrow" style="opacity:0;">&#9662;</span>Mundiales
+                    </a>
+                    
+                </li>
+                <li class="submenu">
+                    <a href="#" class="menu-item">Publicaciones <span class="arrow">&#9662;</span></a>
+                    <ul class="dropdown">
+                        <li><a href="#">Noticias</a></li>
+                        <li><a href="#">Opiniones</a></li>
+                    </ul>
+                </li>
+                <li class="submenu" >
+                    <a href="#" class="menu-item">Leyendas <span class="arrow">&#9662;</span></a>
+                    <ul class="dropdown">
+                        <li><a href="#">Pelé</a></li>
+                        <li><a href="#">Maradona</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="acciones">
+            <!-- Botón de búsqueda -->
+        <button class="btn-icon" id="buscar-btn" title="Buscar">
+            <img src="imagenes/lupa.png" alt="Buscar">
+        </button>
+
+
+        <div id="overlay-blur" class="overlay-blur"></div>
+
+        <!-- Panel de búsqueda -->
+        <div id="panel-busqueda" class="panel-busqueda">
+            <div class="busqueda-header">
+                <span>¿Qué estás buscando?</span>
+                <button id="cerrar-busqueda" class="cerrar-btn">✖</button>
+            </div>
+
+            <div class="contenedor-input">
+                <img src="imagenes/lupa.png" alt="Buscar" class="icono-lupa">
+                <input type="text" placeholder="Escribe aquí tu búsqueda..." id="input-busqueda">
+            </div>
+        </div>
+
+
+
+
+        
+
+                <!-- Botón de idioma -->
+        <div class="idioma-container">
+            <button class="btn-icon" id="idioma-btn" title="Idioma">
+                <img src="imagenes/idioma.png" alt="Idioma">
+            </button>
+
+            <!-- Menú desplegable -->
+            <div class="idioma-menu">
+                <ul>
+                    <li><a href="#">Español</a></li>
+                    <li><a href="#">Inglés</a></li>
+                    <li><a href="#">Francés</a></li>
+                </ul>
+            </div>
+        </div>
+
+
+
+
+
+        <button class="btn-icon" id="modo-btn" title="Modo claro/oscuro">
+            <img id="modo-icon" src="imagenes/luna.png" alt="Modo claro/oscuro">
+        </button>
+
+
+
+            <a href="login.html" class="login">Inicio sesión /Registrarse</a>
+            
+            <div class="perfil-container">
+                <img src="imagenes/imagen_perfil.png" alt="icono perfil" class="perfil-icon">
+                <div class="perfil-menu">
+                    <div class="perfil-header">
+                        <div class="perfil-img"><img src="imagenes/imagen_perfil.png" alt="Perfil"></div>
+                        <span>Nombre</span>
+                    </div>
+                    <ul>
+                        <li><a href="miPerfil.html"><img src="imagenes/imagen_perfil.png" alt=""> Perfil</a></li>
+                        <li><a href="#"><img src="imagenes/campanita.png" alt=""> Notificaciones</a></li>
+                        <li><a href="#"><img src="imagenes/lapiz.png" alt=""> Publicaciones</a></li>
+                        <li><a href="#" class="cerrar-sesion"><img src="imagenes/cerra_sesion.png" alt=""> Cerrar sesión</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+    </header>
+
+    <main class="page-container admin-container">
+        <header class="admin-header">
+            <h1>Publicaciones por verificar</h1>
+
+            <form class="admin-filtros" aria-label="Filtros publicaciones" onsubmit="return false;">
+                <label class="visually-hidden" for="f-sede">Sede</label>
+                <select id="f-sede">
+                    <option value="">Sede</option>
+                </select>
+
+                <label class="visually-hidden" for="f-anio">Año</label>
+                <select id="f-anio">
+                    <option value="">Año</option>
+                </select>
+
+                <button class="btn btn-primary" id="buscar-admin">Buscar</button>
+            </form>
+        </header>
+
+        <hr class="separador">
+
+        <section class="pub-list" id="pubList" aria-live="polite">
+            <!-- ejemplo de tarjeta (se pueden generar dinámicamente) -->
+            <article class="pub-card animate" data-id="1">
+                <div class="pub-left">
+                    <img src="imagenes/noticia_1_img.jpg" alt="Imagen publicación" class="pub-thumb">
+                </div>
+
+                <div class="pub-body">
+                    <h3 class="pub-user">Nombre de usuario</h3>
+                    <p class="pub-title">Nombre de publicación</p>
+
+                    <div class="pub-meta">
+                        <span class="pub-time">10:25 PM</span>
+                        <span class="pub-date">Fecha: 03/05/2025</span>
+                    </div>
+
+                    <div class="pub-desc" aria-hidden="true">
+                        <p>
+                            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque euismod,
+                            sapien non facilisis laoreet, urna turpis pulvinar ipsum, at vulputate arcu nunc sed
+                            velit. Esta es la descripción completa de la publicación que se muestra al abrir.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="pub-actions">
+                    <button class="btn btn-ghost view-more" aria-expanded="false">Ver más</button>
+                    <button class="btn btn-success accept">Aceptar</button>
+                    <button class="btn btn-danger reject">Rechazar</button>
+                </div>
+            </article>
+
+            <!-- clona/añade más items de ejemplo -->
+            <article class="pub-card animate" data-id="2">
+                <div class="pub-left">
+                    <img src="imagenes/noticia_1_img.jpg" alt="Imagen publicación" class="pub-thumb">
+                </div>
+                <div class="pub-body">
+                    <h3 class="pub-user">Usuario Ejemplo</h3>
+                    <p class="pub-title">Título de la segunda publicación</p>
+                    <div class="pub-meta">
+                        <span class="pub-time">09:10 AM</span>
+                        <span class="pub-date">Fecha: 01/04/2025</span>
+                    </div>
+                    <div class="pub-desc" aria-hidden="true">
+                        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Distinctio in officiis iste quas amet laudantium quis dignissimos recusandae, repellat at laboriosam error sapiente a consectetur voluptatibus nemo ea molestias hic. Lorem ipsum dolor sit, amet consectetur adipisicing elit. Ex atque sunt rerum eligendi sit doloribus voluptates quod culpa facere sed optio, velit quaerat! Sed earum blanditiis fuga alias itaque beatae?</p>
+                    </div>
+                </div>
+                <div class="pub-actions">
+                    <button class="btn btn-ghost view-more" aria-expanded="false">Ver más</button>
+                    <button class="btn btn-success accept">Aceptar</button>
+                    <button class="btn btn-danger reject">Rechazar</button>
+                </div>
+            </article>
+
+            <article class="pub-card animate" data-id="3">
+                <div class="pub-left">
+                    <img src="imagenes/noticia_1_img.jpg" alt="Imagen publicación" class="pub-thumb">
+                </div>
+                <div class="pub-body">
+                    <h3 class="pub-user">Otro Usuario</h3>
+                    <p class="pub-title">Título de la tercera publicación</p>
+                    <div class="pub-meta">
+                        <span class="pub-time">07:42 PM</span>
+                        <span class="pub-date">Fecha: 22/03/2025</span>
+                    </div>
+                    <div class="pub-desc" aria-hidden="true">
+                        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Distinctio in officiis iste quas amet laudantium quis dignissimos recusandae, repellat at laboriosam error sapiente a consectetur voluptatibus nemo ea molestias hic. Lorem ipsum dolor sit, amet consectetur adipisicing elit. Ex atque sunt rerum eligendi sit doloribus voluptates quod culpa facere sed optio, velit quaerat! Sed earum blanditiis fuga alias itaque beatae?1</p>
+                    </div>
+                </div>
+                <div class="pub-actions">
+                    <button class="btn btn-ghost view-more" aria-expanded="false">Ver más</button>
+                    <button class="btn btn-success accept">Aceptar</button>
+                    <button class="btn btn-danger reject">Rechazar</button>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <!-- modal confirm dinámico inyectado por JS -->
+
+    <footer>
+        <p>Copyright &copy; 2025, Soy Mundialista</p>
+    </footer>
+
+    <script src="javascript/script.js"></script>
+    <script src="javascript/adminPubli.js"></script>
+    <script src="javascript/script_barra.js"></script>
+</body>
+</html>

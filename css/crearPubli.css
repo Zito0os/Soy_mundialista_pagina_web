@@ -1,0 +1,334 @@
+/* Estilos para la página "Diseñar página" - coherentes con estilo.css */
+
+/* Variables adicionales específicas (reutiliza las de estilo.css) */
+:root {
+    --input-bg: #ffffff;
+    --input-border: #d1d5db;
+    --input-focus: #667eea;
+    --upload-bg: #f9fafb;
+    --upload-border: #e5e7eb;
+    --btn-hover: #5a6bbf;
+    --transition: all 0.28s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+body.modo-oscuro {
+    --input-bg: #0b234a;
+    --input-border: #24406f;
+    --input-focus: #667eea;
+    --upload-bg: #071033;
+    --upload-border: #24406f;
+}
+
+/* Page container */
+.crear-page {
+    min-height: calc(100vh - 160px);
+    padding: 40px 0 60px;
+    background: var(--bg);
+    color: var(--text);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* Page title */
+.page-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin: 0 0 32px 0;
+    color: var(--text);
+    letter-spacing: -0.5px;
+    animation: fadeInDown 0.5s ease;
+}
+
+/* Form layout */
+.crear-form {
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: var(--shadow);
+    animation: fadeInUp 0.6s ease;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+}
+
+/* Form groups */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.form-group label {
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--text);
+    letter-spacing: 0.3px;
+}
+
+/* Input fields */
+.form-group input[type="text"],
+.form-group input[type="number"],
+.form-group textarea {
+    padding: 14px 16px;
+    border: 2px solid var(--input-border);
+    border-radius: 10px;
+    background: var(--input-bg);
+    color: var(--text);
+    font-size: 1rem;
+    font-family: inherit;
+    transition: var(--transition);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--input-focus);
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    transform: translateY(-2px);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+/* Upload areas */
+.upload-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.upload-area {
+    position: relative;
+    width: 100%;
+    height: 280px;
+    border: 2px dashed var(--upload-border);
+    border-radius: 12px;
+    background: var(--upload-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.upload-area.small {
+    height: 200px;
+}
+
+.upload-area:hover {
+    border-color: var(--input-focus);
+    background: var(--input-bg);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.upload-placeholder {
+    text-align: center;
+    color: var(--muted, #6b7280);
+    transition: var(--transition);
+}
+
+.upload-icon {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 12px;
+    opacity: 0.6;
+}
+
+.upload-placeholder p {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.upload-preview {
+    display: none;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.upload-preview.active {
+    display: block;
+}
+
+.file-input {
+    display: none;
+}
+
+/* Upload buttons */
+.btn-upload {
+    padding: 10px 20px;
+    background: var(--card-bg);
+    border: 2px solid var(--input-border);
+    border-radius: 8px;
+    color: var(--text);
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    align-self: flex-start;
+}
+
+.btn-upload:hover {
+    border-color: var(--input-focus);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Action buttons */
+.form-actions {
+    display: flex;
+    gap: 16px;
+    margin-top: 32px;
+}
+
+.btn {
+    flex: 1;
+    padding: 14px 24px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.btn-primary {
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    color: white;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(102, 126, 234, 0.3);
+}
+
+.btn-secondary {
+    background: var(--card-bg);
+    color: var(--danger, #ff5a5f);
+    border: 2px solid var(--danger, #ff5a5f);
+}
+
+.btn-secondary:hover {
+    background: var(--danger, #ff5a5f);
+    color: white;
+    transform: translateY(-3px);
+}
+
+/* Animations */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Toast notification */
+.toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: rgba(3, 18, 58, 0.95);
+    color: white;
+    padding: 16px 24px;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    font-weight: 600;
+    z-index: 2000;
+    animation: slideInRight 0.3s ease;
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(100px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .page-title {
+        font-size: 2rem;
+    }
+
+    .crear-form {
+        padding: 24px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 0 16px;
+    }
+
+    .crear-page {
+        padding: 24px 0 40px;
+    }
+
+    .page-title {
+        font-size: 1.6rem;
+        margin-bottom: 24px;
+    }
+
+    .crear-form {
+        padding: 20px;
+        border-radius: 12px;
+    }
+
+    .upload-area {
+        height: 200px;
+    }
+
+    .upload-area.small {
+        height: 160px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+}

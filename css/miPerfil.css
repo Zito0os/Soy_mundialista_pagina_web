@@ -1,0 +1,290 @@
+/* Perfil: estilos coherentes con estilo.css, look moderno y responsivo */
+
+/* Reusar variables globales del proyecto (estilo.css) pero tener fallbacks */
+:root{
+    --primary: #667eea;
+    --accent: #764ba2;
+    --bg-panel: var(--panel-bg, #ececed);
+    --card-bg: var(--card-bg, #ffffff);
+    --muted: #6b7280;
+    --danger: #ff5a5f;
+    --radius: 12px;
+    --shadow: 0 10px 30px rgba(16,24,40,0.06);
+    --transition: all .28s cubic-bezier(.2,.9,.3,1);
+}
+
+/* Page basics */
+.perfil-page {
+    min-height: 100vh;
+    
+    padding: 28px 0 80px;
+    color: var(--text, #111827);
+    -webkit-font-smoothing:antialiased;
+    
+}
+
+/* Use same container sizing as proyecto */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+/* Page title visually aligned with site separators */
+.page-title {
+    font-size: 2rem;
+    margin: 6px 0 18px 0;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    color: var(--text, #111827);
+}
+
+/* Grid */
+.perfil-grid {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 22px;
+    align-items: stretch; /* changed: stretch columns so cards match height */
+}
+
+/* Left card */
+.perfil-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transition: var(--transition);
+}
+
+/* make both cards behave as full-height column containers */
+.perfil-card,
+.info-card {
+    display: flex;
+    flex-direction: column;
+    height: 90%;
+}
+
+/* Photo */
+.foto-wrap { position: relative; display:flex; justify-content:center; align-items:center; padding:6px 0 0 0; }
+.foto-wrap img {
+    width: 180px; height:180px; object-fit:cover; border-radius: 14px;
+    box-shadow: 0 8px 20px rgba(16,24,40,0.06);
+    transition: transform .35s ease, box-shadow .35s ease;
+}
+.foto-wrap img:hover{ transform: translateY(-6px) scale(1.02); }
+
+.visually-hidden { position:absolute; left:-9999px; }
+
+/* photo edit button */
+.edit-photo {
+    position:absolute; right:12px; bottom:12px;
+    background: rgba(0,0,0,0.55); color:#fff; border:0; padding:8px 10px;
+    border-radius:10px; cursor:pointer; transition: var(--transition);
+}
+.edit-photo:hover{ transform: translateY(-3px); }
+
+/* Buttons */
+.btn-column { display:flex; flex-direction:column; gap:10px; margin-top:6px; }
+.btn {
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    padding:10px 14px; border-radius:10px; border:1px solid rgba(16,24,40,0.06); background:transparent;
+    cursor:pointer; transition: var(--transition); font-weight:700; font-size:0.95rem;
+}
+.btn.primary{ background: linear-gradient(90deg,var(--primary),var(--accent)); color:#fff; border:0; box-shadow: 0 6px 18px rgba(102,126,234,0.12); }
+.btn.neutral{ background:transparent; color:var(--primary); }
+.btn.danger{ background:transparent; color:var(--danger); border:1px solid rgba(255,90,95,0.12); }
+
+/* Info card */
+.info-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+.info-header { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+.username { margin:0; font-size:1.25rem; letter-spacing:0.6px; color: var(--text); }
+.meta-muted { margin:4px 0 0 0; color:var(--muted); font-size:0.85rem; }
+
+/* Slightly larger, balanced typography for info-card and posts */
+.info-card { font-size: 1.3rem; } /* base for info content */
+.info-card .info-row span:nth-child(2),
+.info-card .bio p,
+.info-card .meta-muted { font-size: 1.3rem; }
+
+.post-card { font-size: 1.3rem; }
+.post-card .post-title { font-size: 1.425rem; } /* emphasize title */
+.post-card .post-text { font-size: 1.3rem; }
+
+/* responsive tweak: keep proportions on small screens */
+@media (max-width: 600px) {
+    .info-card { font-size: 0.98rem; }
+    .post-card .post-title { font-size: 1.05rem; }
+    .post-card .post-text { font-size: 0.98rem; }
+}
+
+/* Info grid */
+.info-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px; }
+.info-column { display:flex; flex-direction:column; gap:8px; }
+.info-row { display:flex; justify-content:space-between; padding:10px 12px; border-radius:10px; transition: var(--transition); background: transparent; }
+.info-row:hover { background: rgba(16,24,40,0.02); }
+.label { color:var(--muted); font-weight:700; margin-right:12px; }
+
+/* editing hint */
+.editing { outline: 2px dashed rgba(102,126,234,0.18); padding:2px 6px; border-radius:6px; }
+
+/* Bio */
+.bio { margin-top:16px; }
+.bio h3 { margin:0 0 8px 0; font-size:0.95rem; color:var(--muted); }
+.bio p { margin:0; color:var(--text, #111827); line-height:1.6; }
+
+/* Posts */
+.posts-section { margin-top:24px; }
+.posts-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; gap:12px; }
+
+.posts-header h2 { margin:0; font-size:1.8rem; }
+.posts-filter { display:flex; gap:8px; align-items:center; }
+
+.chip { background:transparent; border:1px solid rgba(16,24,40,0.06); padding:8px 12px; border-radius:999px; cursor:pointer; transition:var(--transition); font-weight:700; font-size: 1.2rem; color:var(--text, #111827); /* theme-aware text */ backdrop-filter: blur(2px); }
+.chip:hover { transform: translateY(-3px); box-shadow: 0 6px 18px rgba(16,24,40,0.04); }
+.chip.active{ background:var(--primary); color:#fff; border:0; box-shadow: 0 8px 22px rgba(102,126,234,0.12); }
+
+/* Dark mode overrides for chips / posts-filter */
+body.modo-oscuro .posts-header,
+body.modo-oscuro .posts-filter,
+body.modo-oscuro .chip,
+body.modo-oscuro .chip:hover {
+    color: var(--header-text, #e6eefc);
+}
+
+body.modo-oscuro .chip {
+    background: rgba(255,255,255,0.02);
+    border-color: rgba(255,255,255,0.08);
+    color: rgba(255,255,255,0.9);
+    box-shadow: none;
+}
+
+body.modo-oscuro .chip.active {
+    background: linear-gradient(90deg, var(--primary, #667eea), var(--accent, #764ba2));
+    color: #fff;
+    border: 0;
+    box-shadow: 0 8px 22px rgba(102,126,234,0.18);
+}
+
+/* Posts grid on perfil */
+.posts-grid { display:grid; grid-template-columns: repeat(2, 1fr); gap:18px; }
+
+/* Post card */
+.post-card {
+    background: var(--card-bg);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(16,24,40,0.05);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+.post-card:hover{ transform: translateY(-6px); box-shadow: 0 18px 40px rgba(16,24,40,0.08); }
+
+.post-media img { width:100%; height:250px; object-fit:cover; display:block; transition: transform .4s ease; }
+.post-card:hover .post-media img { transform: scale(1.03); }
+
+.post-body { padding:14px; }
+.post-title{ margin:0; font-size:1.05rem; font-weight:700; }
+.post-text{ color:var(--muted); margin:10px 0 12px 0; line-height:1.5; font-size:0.95rem; }
+
+/* Meta */
+.post-meta { display:flex; justify-content:space-between; align-items:center; }
+.icon-btn { background:transparent; border:0; cursor:pointer; color:var(--muted); font-weight:800; display:inline-flex; align-items:center; gap:8px; padding:6px 8px; border-radius:8px; transition:var(--transition); }
+.icon-btn .count { font-weight:800; color:var(--muted); margin-left:6px; }
+.icon-btn:hover{ background:rgba(16,24,40,0.04); transform:translateY(-3px); }
+
+/* States */
+.like-btn.liked { color: var(--danger); transform: scale(1.06); }
+.fav-btn.favorited { color: #f1c40f; transform: scale(1.06); }
+
+/* Mobile behavior */
+.mobile-only { display:none; }
+.small-actions { display:none; }
+
+@media (max-width: 900px) {
+    .perfil-grid { grid-template-columns: 1fr; }
+    .posts-grid { grid-template-columns: 1fr; }
+    .mobile-only { display:flex; gap:8px; margin-top:12px; }
+    .small-actions { display:block; }
+
+    /* Cards become auto-height and stack content vertically */
+    .perfil-card,
+    .info-card {
+        height: auto;               /* remove fixed height so both shrink/grow */
+        align-items: stretch;       /* let children take full width */
+        padding: 14px;
+    }
+
+    /* Photo & buttons layout */
+    .foto-wrap { justify-content: center; }
+    .foto-wrap img { width: 140px; height: 140px; }
+
+    /* Layout of the left buttons becomes a row on mobile, but hide the duplicated "Editar" CTA */
+    .btn-column {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: center;
+        width: 100%;
+    }
+
+    /* Hide the desktop edit button that lives inside .btn-column (keep other actions visible) */
+    .btn-column .btn.primary { display: none; }
+
+    /* There is also an action-row mobile-only edit button (btnEditar2) — hide it to avoid duplication.
+       We keep the small edit button in the info header (.small-actions .btn) as the single mobile Edit CTA. */
+    .action-row.mobile-only .btn.primary { display: none; }
+
+    /* Ensure the header small-action edit is visible */
+    .small-actions .btn { display: inline-flex; }
+
+    .btn { flex: 1 1 140px; min-width: 110px; }
+
+    /* Info layout: single column, stack rows */
+    .info-grid { grid-template-columns: 1fr; gap: 8px; }
+    .info-row {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 8px 10px;
+        gap: 6px;
+    }
+    .info-row .label { display:block; margin-bottom: 4px; }
+}
+
+/* Small / extra-small screens */
+@media (max-width: 480px) {
+    .foto-wrap img { width: 120px; height: 120px; }
+    .page-title { font-size: 1.4rem; }
+    .perfil-card, .info-card { padding: 12px; border-radius: 10px; }
+    .btn { padding: 8px 10px; font-size: 0.92rem; }
+    .post-media img { height: 160px; }
+    .posts-header { flex-direction: column; align-items: flex-start; gap: 10px; }
+}
+
+/* Micro interactions */
+.info-row, .btn, .chip, .icon-btn { will-change: transform, opacity; }
+
+/* toast */
+.mini-toast {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    background: rgba(3,18,58,0.94);
+    color: #fff;
+    padding: 10px 14px;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(3,18,58,0.2);
+    z-index: 2200;
+    font-weight:700;
+}
+
+
+
+/* small screens */
+@media (max-width: 600px) {
+    .page-title { font-size:1.4rem; }
+    .username { font-size:1.05rem; }
+}

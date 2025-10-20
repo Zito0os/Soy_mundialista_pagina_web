@@ -12,6 +12,22 @@
 }
 
 
+
+/* MODO OSCURO: sobreescribe variables en el body */
+body.modo-oscuro {
+    --bg: #071033;
+    --text: #e6eefb;
+    --header-bg: #000a33;
+    --header-text: #e6eefb;
+    --panel-bg: #0b234a;
+    --card-bg: #07122a;
+    --card-border: #24406f;
+    --posicion-bg: rgba(255,255,255,0.06);
+    --shadow: 0 6px 20px rgba(0,0,0,0.6);
+    --accent: #24406f;
+}
+
+
 body {
     margin-top: 79px; /* Ajuste para navbar fija */
     font-family: 'Franklin Gothic Medium Cond', sans-serif;

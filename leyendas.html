@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Leyendas | Soy Mundialista</title>
+    <link href="css/estilo.css" rel="stylesheet">
+    <link href="css/leyendas.css" rel="stylesheet">
+    <link href="css/barra.css" rel="stylesheet">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+</head>
+<body>
+        <header class="navbar">
+        <a href="pagina.html" class="logo">
+            <img src="imagenes/logo_1.png" alt="logo">
+            <span>Soy Mundialista</span>
+        </a>
+
+        <!-- HAMBURGER (visible solo en pantallas pequeñas) -->
+        <button class="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="headerMenu">
+            <span class="hamburger-box">
+                <span class="hamburger-inner"></span>
+            </span>
+        </button>
+
+
+        <nav class="menu">
+            <ul class="header-menu" id = "header-menu">
+                <li class="submenu">
+                    <a class="menu-item" href="Mundial_main.html">
+                        <span class="arrow" style="opacity:0;">&#9662;</span>Mundiales
+                    </a>
+                    
+                </li>
+                <li class="submenu">
+                    <a href="#" class="menu-item">Publicaciones <span class="arrow">&#9662;</span></a>
+                    <ul class="dropdown">
+                        <li><a href="#">Noticias</a></li>
+                        <li><a href="#">Opiniones</a></li>
+                    </ul>
+                </li>
+                <li class="submenu" >
+                    <a href="#" class="menu-item">Leyendas <span class="arrow">&#9662;</span></a>
+                    <ul class="dropdown">
+                        <li><a href="#">Pelé</a></li>
+                        <li><a href="#">Maradona</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="acciones">
+            <!-- Botón de búsqueda -->
+        <button class="btn-icon" id="buscar-btn" title="Buscar">
+            <img src="imagenes/lupa.png" alt="Buscar">
+        </button>
+
+
+        <div id="overlay-blur" class="overlay-blur"></div>
+
+        <!-- Panel de búsqueda -->
+        <div id="panel-busqueda" class="panel-busqueda">
+            <div class="busqueda-header">
+                <span>¿Qué estás buscando?</span>
+                <button id="cerrar-busqueda" class="cerrar-btn">✖</button>
+            </div>
+
+            <div class="contenedor-input">
+                <img src="imagenes/lupa.png" alt="Buscar" class="icono-lupa">
+                <input type="text" placeholder="Escribe aquí tu búsqueda..." id="input-busqueda">
+            </div>
+        </div>
+
+
+
+
+        
+
+                <!-- Botón de idioma -->
+        <div class="idioma-container">
+            <button class="btn-icon" id="idioma-btn" title="Idioma">
+                <img src="imagenes/idioma.png" alt="Idioma">
+            </button>
+
+            <!-- Menú desplegable -->
+            <div class="idioma-menu">
+                <ul>
+                    <li><a href="#">Español</a></li>
+                    <li><a href="#">Inglés</a></li>
+                    <li><a href="#">Francés</a></li>
+                </ul>
+            </div>
+        </div>
+
+
+
+
+
+        <button class="btn-icon" id="modo-btn" title="Modo claro/oscuro">
+            <img id="modo-icon" src="imagenes/luna.png" alt="Modo claro/oscuro">
+        </button>
+
+
+
+            <a href="login.html" class="login">Inicio sesión /Registrarse</a>
+            
+            <div class="perfil-container">
+                <img src="imagenes/imagen_perfil.png" alt="icono perfil" class="perfil-icon">
+                <div class="perfil-menu">
+                    <div class="perfil-header">
+                        <div class="perfil-img"><img src="imagenes/imagen_perfil.png" alt="Perfil"></div>
+                        <span>Nombre</span>
+                    </div>
+                    <ul>
+                        <li><a href="miPerfil.html"><img src="imagenes/imagen_perfil.png" alt=""> Perfil</a></li>
+                        <li><a href="#"><img src="imagenes/campanita.png" alt=""> Notificaciones</a></li>
+                        <li><a href="#"><img src="imagenes/lapiz.png" alt=""> Publicaciones</a></li>
+                        <li><a href="#" class="cerrar-sesion"><img src="imagenes/cerra_sesion.png" alt=""> Cerrar sesión</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero-leyendas">
+        <div class="hero-content">
+            <h1 class="hero-title">Leyendas del Fútbol Mundial</h1>
+            <p class="hero-subtitle">Descubre a los máximos goleadores y asistentes de la historia</p>
+        </div>
+    </section>
+
+    <!-- SEARCH SECTION -->
+    <section class="search-section">
+        <div class="container">
+            <div class="search-card">
+                <label for="buscador-jugador" class="search-label">
+                    <span class="search-icon">🔍</span>
+                    Buscar jugador
+                </label>
+                <div class="search-input-wrapper">
+                    <input 
+                        type="text" 
+                        id="buscador-jugador" 
+                        class="search-input"
+                        placeholder="Ejemplo: Messi, Pelé, Maradona..."
+                        aria-label="Buscar jugador">
+                    <button id="buscar-leyenda" class="search-btn">
+                        <span>Buscar</span>
+                        <span class="btn-arrow">→</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTENIDO LEYENDAS -->
+    <main id="Leyendas">
+        <div class="container">
+            <!-- CATEGORÍA: Máximos anotadores -->
+            <article class="categoria-leyendas" data-category="scorers">
+                <header class="categoria-header">
+                    <div class="categoria-icon">⚽</div>
+                    <div>
+                        <h2 class="titulo-categoria">Máximos Goleadores</h2>
+                        <p class="categoria-desc">Los jugadores con más goles en la historia de los mundiales</p>
+                    </div>
+                </header>
+                
+                <div class="podium-container">
+                    <div class="top-leyendas">
+                        <!-- Segundo lugar -->
+                        <a href="jugador.html" class="leyenda-card" data-position="2">
+                            <div class="card-medal silver">
+                                <span class="medal-icon">🥈</span>
+                            </div>
+                            <div class="card-image-wrapper">
+                                <img src="imagenes/Ronaldo_Brasil.png" alt="Ronaldo - 2do lugar">
+                            </div>
+                            <div class="card-info">
+                                <span class="player-name">Ronaldo</span>
+                                <span class="player-stats">15 goles</span>
+                            </div>
+                            <div class="card-overlay">
+                                <span class="overlay-text">Ver perfil</span>
+                            </div>
+                        </a>
+
+                        <!-- Primer lugar -->
+                        <a href="jugador.html" class="leyenda-card champion" data-position="1">
+                            <div class="card-medal gold">
+                                <span class="medal-icon">🥇</span>
+                            </div>
+                            <div class="card-image-wrapper">
+                                <img src="imagenes/Miroslav_Klose.png" alt="Miroslav Klose - 1er lugar">
+                            </div>
+                            <div class="card-info">
+                                <span class="player-name">Miroslav Klose</span>
+                                <span class="player-stats">16 goles</span>
+                            </div>
+                            <div class="card-overlay">
+                                <span class="overlay-text">Ver perfil</span>
+                            </div>
+                        </a>
+
+                        <!-- Tercer lugar -->
+                        <a href="jugador.html" class="leyenda-card" data-position="3">
+                            <div class="card-medal bronze">
+                                <span class="medal-icon">🥉</span>
+                            </div>
+                            <div class="card-image-wrapper">
+                                <img src="imagenes/Gerd_Muller.png" alt="Gerd Müller - 3er lugar">
+                            </div>
+                            <div class="card-info">
+                                <span class="player-name">Gerd Müller</span>
+                                <span class="player-stats">14 goles</span>
+                            </div>
+                            <div class="card-overlay">
+                                <span class="overlay-text">Ver perfil</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- CATEGORÍA: Máximos asistentes -->
+            <article class="categoria-leyendas" data-category="assisters">
+                <header class="categoria-header">
+                    <div class="categoria-icon">🎯</div>
+                    <div>
+                        <h2 class="titulo-categoria">Máximos Asistentes</h2>
+                        <p class="categoria-desc">Los jugadores con más asistencias en copas del mundo</p>
+                    </div>
+                </header>
+                
+                <div class="podium-container">
+                    <div class="top-leyendas">
+                        <!-- Segundo lugar -->
+                        <a href="jugador.html" class="leyenda-card" data-position="2">
+                            <div class="card-medal silver">
+                                <span class="medal-icon">🥈</span>
+                            </div>
+                            <div class="card-image-wrapper">
+                                <img src="imagenes/Ronaldo_Brasil.png" alt="Asistente 2">
+                            </div>
+                            <div class="card-info">
+                                <span class="player-name">Pelé</span>
+                                <span class="player-stats">10 asistencias</span>
+                            </div>
+                            <div class="card-overlay">
+                                <span class="overlay-text">Ver perfil</span>
+                            </div>
+                        </a>
+
+                        <!-- Primer lugar -->
+                        <a href="jugador.html" class="leyenda-card champion" data-position="1">
+                            <div class="card-medal gold">
+                                <span class="medal-icon">🥇</span>
+                            </div>
+                            <div class="card-image-wrapper">
+                                <img src="imagenes/Ronaldo_Brasil.png" alt="Asistente 1">
+                            </div>
+                            <div class="card-info">
+                                <span class="player-name">Diego Maradona</span>
+                                <span class="player-stats">12 asistencias</span>
+                            </div>
+                            <div class="card-overlay">
+                                <span class="overlay-text">Ver perfil</span>
+                            </div>
+                        </a>
+
+                        <!-- Tercer lugar -->
+                        <a href="jugador.html" class="leyenda-card" data-position="3">
+                            <div class="card-medal bronze">
+                                <span class="medal-icon">🥉</span>
+                            </div>
+                            <div class="card-image-wrapper">
+                                <img src="imagenes/Ronaldo_Brasil.png" alt="Asistente 3">
+                            </div>
+                            <div class="card-info">
+                                <span class="player-name">Lionel Messi</span>
+                                <span class="player-stats">8 asistencias</span>
+                            </div>
+                            <div class="card-overlay">
+                                <span class="overlay-text">Ver perfil</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <footer>
+        <p>Copyright &copy; 2025, Soy Mundialista</p>
+    </footer>
+
+    <script src="javascript/script.js"></script>
+    <script src="javascript/leyendas.js"></script>
+    <script src="javascript/script_barra.js"></script>
+
+</body>
+</html>
