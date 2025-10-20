@@ -28,11 +28,16 @@ body.modo-oscuro {
 }
 
 
+html {
+    /* Permitir que el body pinte el canvas (evita bordes blancos en modo oscuro) */
+    background: transparent;
+}
+
 body {
     margin-top: 79px; /* Ajuste para navbar fija */
     font-family: 'Franklin Gothic Medium Cond', sans-serif;
-    background: white;
-    color: #111;
+    background: var(--bg);
+    color: var(--text);
     transition: background 0.3s, color 0.3s;
     /* Elimina padding/margin lateral si existe */
     padding-left: 0;

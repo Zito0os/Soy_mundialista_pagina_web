@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Soy Mundialista</title>
     <link href="css/estilo.css" rel="stylesheet">
     <link href="css/barra.css" rel="stylesheet">
@@ -14,7 +15,7 @@
         </a>
 
         <!-- HAMBURGER (visible solo en pantallas pequeñas) -->
-        <button class="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="headerMenu">
+        <button class="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="header-menu">
             <span class="hamburger-box">
                 <span class="hamburger-inner"></span>
             </span>
@@ -22,7 +23,7 @@
 
 
         <nav class="menu">
-            <ul class="header-menu" id = "header-menu">
+            <ul class="header-menu" id="header-menu">
                 <li class="submenu">
                     <a class="menu-item" href="Mundial_main.html">
                         <span class="arrow" style="opacity:0;">&#9662;</span>Mundiales
@@ -171,7 +172,7 @@
 
 
 
-    <h2 id = titulo_1>Lo último</h2>
+    <h2 id="titulo_1">Lo último</h2>
         <hr class="separador">
 
         <div id="Noticias_contenedor">
@@ -208,13 +209,31 @@
 
             </div>
         </div>
-    </section>
 
     <footer>
         <p>Copyright &copy; 2025, Soy Mundialista</p>
     </footer>
 
 <script src="javascript/script.js"></script>
+
+<script>
+// Ajusta el offset del body para que el contenido inicie justo debajo del header fijo
+(function() {
+    function ajustarOffsetBody() {
+        var header = document.querySelector('header.navbar');
+        if (!header) return;
+        var alto = header.getBoundingClientRect().height;
+        // Aplica el margen superior igual a la altura real del header
+        document.body.style.marginTop = alto + 'px';
+    }
+    window.addEventListener('load', ajustarOffsetBody);
+    window.addEventListener('resize', ajustarOffsetBody);
+    // por si la barra cambia altura al abrir menú/idioma, vuelve a calcular tras pequeños tiempos
+    ['click','transitionend'].forEach(function(evt){
+        document.addEventListener(evt, function(){ setTimeout(ajustarOffsetBody, 50); });
+    });
+})();
+</script>
 
 <script src="javascript/script_barra.js"></script>
 

@@ -33,32 +33,36 @@ let currentIndex = 0;
 const visible = 4;
 
 function setCarouselPosition(index) {
+    if (!grande) return;
     const operacion = index * (-100 / visible);
     grande.style.transform = `translateX(${operacion}%)`;
 }
 
-// Flechas (usando los "puntos")
-puntos.forEach((p, i) => {
-    p.addEventListener('click', () => {
-        if (p.classList.contains('derecha') && currentIndex < imgCount - visible) {
+// Solo si existe el carrusel en esta página
+if (grande && puntos.length) {
+    // Flechas (usando los "puntos")
+    puntos.forEach((p) => {
+        p.addEventListener('click', () => {
+            if (p.classList.contains('derecha') && currentIndex < imgCount - visible) {
+                currentIndex++;
+            } else if (p.classList.contains('izquierda') && currentIndex > 0) {
+                currentIndex--;
+            }
+            setCarouselPosition(currentIndex);
+        });
+    });
+
+    // Scroll con la rueda del mouse
+    grande.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        if (e.deltaY > 0 && currentIndex < imgCount - visible) {
             currentIndex++;
-        } else if (p.classList.contains('izquierda') && currentIndex > 0) {
+        } else if (e.deltaY < 0 && currentIndex > 0) {
             currentIndex--;
         }
         setCarouselPosition(currentIndex);
     });
-});
-
-// Scroll con la rueda del mouse
-grande.addEventListener('wheel', (e) => {
-    e.preventDefault();
-    if (e.deltaY > 0 && currentIndex < imgCount - visible) {
-        currentIndex++;
-    } else if (e.deltaY < 0 && currentIndex > 0) {
-        currentIndex--;
-    }
-    setCarouselPosition(currentIndex);
-});
+}
 
 
 

@@ -1,10 +1,32 @@
+/* ====== Variables de tema (CLARO por defecto) ====== */
+:root{
+    --main-bg: linear-gradient(180deg, #f9fafc 0%, #eef2f5 100%);
+    --page-text: #1a1a1a;
+    --heading: #0b2e59;              /* títulos */
+    --text-muted: #2b2b2b;           /* párrafos */
+    --text-muted-2: #333;            /* párrafo secundario */
+    --bar-gradient: linear-gradient(135deg, #0b2e59, #163d73);
+    --carousel-btn-bg: rgba(11,46,89,0.9);
+}
+
+/* ====== Overrides modo oscuro (AZULADOS/NEGROS) ====== */
+body.modo-oscuro{
+    --main-bg: linear-gradient(180deg, #0d111a 0%, #0a0f18 100%);
+    --page-text: #e7eaf0;
+    --heading: #5ea8ff;
+    --text-muted: #cbd5e1;
+    --text-muted-2: #b6c2d6;
+    --bar-gradient: linear-gradient(135deg, #0e2750, #102a59);
+    --carousel-btn-bg: rgba(24,40,80,0.9);
+}
+
 /* ====== ESTILO GENERAL ====== */
 body {
-    background: linear-gradient(180deg, #f9fafc 0%, #eef2f5 100%);
-    color: #1a1a1a;
-    font-family: 'Poppins', 'Segoe UI', sans-serif;
-    line-height: 1.7;
-    overflow-x: hidden;
+        background: var(--main-bg);
+        color: var(--page-text);
+        font-family: 'Poppins', 'Segoe UI', sans-serif;
+        line-height: 1.7;
+        overflow-x: hidden;
 }
 
 /* ====== CONTENEDOR PRINCIPAL ====== */
@@ -26,7 +48,7 @@ main {
 /* ====== TÍTULO ====== */
 h1 {
     font-size: 3rem;
-    color: #0b2e59;
+    color: var(--heading);
     text-transform: uppercase;
     letter-spacing: 2.5px;
     font-weight: 700;
@@ -86,13 +108,13 @@ h1::after {
 .texto {
     font-size: 1.25rem; /* más grande */
     text-align: justify;
-    color: #2b2b2b;
+    color: var(--text-muted);
     line-height: 1.9;
     transition: all 0.3s ease;
 }
 
 .texto:hover {
-    color: #000;
+    color: var(--page-text);
     transform: scale(1.01);
 }
 
@@ -102,13 +124,13 @@ h1::after {
     margin-top: 30px;
     font-size: 1.2rem;
     line-height: 1.9;
-    color: #333;
+    color: var(--text-muted-2);
     transition: transform 0.4s ease, color 0.3s ease;
 }
 
 .texto-2:hover {
     transform: translateY(-5px);
-    color: #111;
+    color: var(--page-text);
 }
 
 
@@ -153,7 +175,7 @@ h1::after {
 
 .ganadores-section h2 {
     font-size: 2.2rem;
-    color: #0b2e59;
+    color: var(--heading);
     margin-bottom: 50px;
     position: relative;
 }
@@ -216,7 +238,7 @@ h1::after {
     flex: 0 0 calc((100% - 60px) / 4); /* mostrar 4 items (espacios incluidos) */
     max-width: 260px;
     height: 180px;
-    background: linear-gradient(135deg, #0b2e59, #163d73);
+    background: var(--bar-gradient);
     border-radius: 15px;
     color: #fff;
     cursor: pointer;
@@ -244,7 +266,7 @@ h1::after {
     /* no absolute positioning: let grid place them */
     /* sin posicionamiento absoluto: deja que la cuadrícula los ubique */
     position: static;
-    background: rgba(11,46,89,0.9);
+    background: var(--carousel-btn-bg);
     color: white;
     border: none;
     width: 44px;
@@ -290,10 +312,16 @@ h1::after {
 
 /* Año */
 .anio {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
     font-size: 1.8rem;
     font-weight: 700;
     letter-spacing: 1px;
     transition: transform 0.3s ease, opacity 0.3s ease;
+    text-align: center;
+    z-index: 1;
 }
 
 /* Información del ganador */
@@ -334,9 +362,19 @@ h1::after {
 
 
 .barra:hover .anio {
-    transform: translateY(-40px);
-    opacity: 0; /* 🔹 Oculta totalmente el texto del año */
-    visibility: hidden; /* 🔹 Lo saca del flujo visual */
+        /* En escritorio, mover un poco hacia arriba y desvanecer */
+        transform: translate(-50%, -70%);
+        opacity: 0;
+        visibility: hidden;
+}
+
+/* En pantallas pequeñas, mantener el año siempre centrado y visible */
+@media (max-width: 800px) {
+    .barra:hover .anio {
+        transform: translate(-50%, -50%);
+        opacity: 1;
+        visibility: visible;
+    }
 }
 
 
