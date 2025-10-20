@@ -55,6 +55,90 @@ overlayBlur.addEventListener("click", () => {
     overlayBlur.classList.remove("show");
 });
 
+// NOTIFICACIONES LATERALES (auto-inyección si falta en la página)
+document.addEventListener('DOMContentLoaded', () => {
+        let overlay = document.getElementById('overlay-blur');
+        const ensureOverlay = () => {
+                if (!overlay) {
+                        overlay = document.createElement('div');
+                        overlay.id = 'overlay-blur';
+                        overlay.className = 'overlay-blur';
+                        document.body.appendChild(overlay);
+                }
+        };
+
+        // Crear panel si no existe
+        let notifPanel = document.getElementById('notifPanel');
+        if (!notifPanel) {
+                notifPanel = document.createElement('aside');
+                notifPanel.id = 'notifPanel';
+                notifPanel.className = 'notif-panel';
+                notifPanel.setAttribute('aria-hidden', 'true');
+                notifPanel.setAttribute('aria-label', 'Notificaciones');
+                notifPanel.innerHTML = `
+                        <div class="notif-header">
+                            <div class="notif-title">Notificaciones</div>
+                            <button class="notif-close" id="closeNotifs" aria-label="Cerrar">✖</button>
+                        </div>
+                        <ul class="notif-list">
+                            <li class="notif-item">
+                                <div class="notif-icon">✅</div>
+                                <div class="notif-text">
+                                    <span class="title">Publicación aceptada</span>
+                                    <span class="desc">Tu publicación "Resumen del partido" fue aprobada por el moderador.</span>
+                                    <span class="time">Hace 10 min</span>
+                                </div>
+                            </li>
+                            <li class="notif-item">
+                                <div class="notif-icon">❤️</div>
+                                <div class="notif-text">
+                                    <span class="title">Nuevo like</span>
+                                    <span class="desc">A tu publicación "Gol inolvidable" le dieron like.</span>
+                                    <span class="time">Hace 1 h</span>
+                                </div>
+                            </li>
+                            <li class="notif-item">
+                                <div class="notif-icon">💬</div>
+                                <div class="notif-text">
+                                    <span class="title">Nuevo comentario</span>
+                                    <span class="desc">@ana_deportes comentó en "Resumen del partido".</span>
+                                    <span class="time">Hace 2 h</span>
+                                </div>
+                            </li>
+                        </ul>`;
+                document.body.appendChild(notifPanel);
+        }
+
+        const closeBtn = document.getElementById('closeNotifs');
+
+        // Buscar disparadores: id explícito o item del menú con texto "Notificaciones"
+        let openNotifs = document.getElementById('open-notifs');
+        if (!openNotifs) {
+                const candidates = Array.from(document.querySelectorAll('.perfil-menu a, .acciones a, .header-menu a'));
+                openNotifs = candidates.find(a => a && a.textContent && a.textContent.toLowerCase().includes('notific')) || null;
+        }
+
+        const open = () => {
+            ensureOverlay();
+            if (overlay) {
+                // Asegurar que el overlay cierra el panel incluso si fue creado dinámicamente
+                overlay.addEventListener('click', close);
+                overlay.classList.add('show');
+            }
+            notifPanel.classList.add('show');
+            notifPanel.setAttribute('aria-hidden', 'false');
+        };
+        const close = () => {
+                notifPanel.classList.remove('show');
+                notifPanel.setAttribute('aria-hidden', 'true');
+                overlay && overlay.classList.remove('show');
+        };
+
+        if (openNotifs) openNotifs.addEventListener('click', (e) => { e.preventDefault(); open(); });
+        if (closeBtn) closeBtn.addEventListener('click', close);
+        if (overlay) overlay.addEventListener('click', close);
+});
+
 
 
 

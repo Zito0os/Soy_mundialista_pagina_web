@@ -139,6 +139,7 @@
 
 /* Posts */
 .posts-section { margin-top:24px; }
+.posts-section { scroll-margin-top: 90px; }
 .posts-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; gap:12px; }
 
 .posts-header h2 { margin:0; font-size:1.8rem; }

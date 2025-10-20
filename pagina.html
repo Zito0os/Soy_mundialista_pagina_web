@@ -107,8 +107,10 @@
                     </div>
                     <ul>
                         <li><a href="miPerfil.html"><img src="imagenes/imagen_perfil.png" alt=""> Perfil</a></li>
-                        <li><a href="#"><img src="imagenes/campanita.png" alt=""> Notificaciones</a></li>
-                        <li><a href="#"><img src="imagenes/lapiz.png" alt=""> Publicaciones</a></li>
+                        <li><a href="#" id="open-notifs"><img src="imagenes/campanita.png" alt=""> Notificaciones</a></li>
+                        <li><a class ="menu-item" href="miPerfil.html#postsSection"><img src="imagenes/lapiz.png" alt=""> Publicaciones</a></li>
+                        <li><a href="crearPubli.html" style="color: white;"><img src="imagenes/admin.png" alt="">Admin</a></li>
+
                         <li><a href="#" class="cerrar-sesion"><img src="imagenes/cerra_sesion.png" alt=""> Cerrar sesión</a></li>
                     </ul>
                 </div>
@@ -116,6 +118,40 @@
         </div>
 
     </header>
+
+    <!-- Panel lateral de notificaciones -->
+    <aside class="notif-panel" id="notifPanel" aria-hidden="true" aria-label="Notificaciones">
+        <div class="notif-header">
+            <div class="notif-title">Notificaciones</div>
+            <button class="notif-close" id="closeNotifs" aria-label="Cerrar">✖</button>
+        </div>
+        <ul class="notif-list">
+            <li class="notif-item">
+                <div class="notif-icon">✅</div>
+                <div class="notif-text">
+                    <span class="title">Publicación aceptada</span>
+                    <span class="desc">Tu publicación "Resumen del partido" fue aprobada por el moderador.</span>
+                    <span class="time">Hace 10 min</span>
+                </div>
+            </li>
+            <li class="notif-item">
+                <div class="notif-icon">❤️</div>
+                <div class="notif-text">
+                    <span class="title">Nuevo like</span>
+                    <span class="desc">A tu publicación "Gol inolvidable" le dieron like.</span>
+                    <span class="time">Hace 1 h</span>
+                </div>
+            </li>
+            <li class="notif-item">
+                <div class="notif-icon">💬</div>
+                <div class="notif-text">
+                    <span class="title">Nuevo comentario</span>
+                    <span class="desc">@ana_deportes comentó en "Resumen del partido".</span>
+                    <span class="time">Hace 2 h</span>
+                </div>
+            </li>
+        </ul>
+    </aside>
 
     <section id="Filtros">
         <form>
