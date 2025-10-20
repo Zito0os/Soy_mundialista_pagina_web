@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <title>Soy Mundialista</title>
     <link href="css/barra.css" rel="stylesheet">
+    <!-- Estilos específicos de esta página -->
+    <link href="css/mundial_solo.css" rel="stylesheet">
 
 </head>
 <body>
@@ -122,13 +124,310 @@
 
     
 
-    <footer>
-        <p>Copyright &copy; 2025, Soy Mundialista</p>
-    </footer>
 
 
-<script src="javascript/script_barra.js"></script>
+    <!-- CONTENIDO PRINCIPAL: MUNDIAL SOLO -->
+    <main class="mundial-page">
+        <!-- Encabezado del mundial -->
+        <section class="header-mundial container" aria-labelledby="tituloMundial">
+            <div class="imagen-wrap">
+                <img class="imagen-mundial" src="imagenes/noticia_1_img.jpg" alt="Imagen del Mundial 2022">
+            </div>
+            <div class="info-mundial">
+                <h1 id="tituloMundial">Mundial 2022</h1>
+                <ul class="datos-mundial">
+                    <li><strong>Sede:</strong> Catar</li>
+                    <li><strong>Fechas:</strong> 20 Nov 2022 – 18 Dic 2022</li>
+                    <li><strong>Equipos:</strong> 32</li>
+                    <li><strong>Campeón:</strong> Argentina</li>
+                    <li><strong>Subcampeón:</strong> Francia</li>
+                    <li><strong>Goleador:</strong> Kylian Mbappé (8)</li>
+                </ul>
+                <p class="intro">
+                    La Copa Mundial de la FIFA Catar 2022 fue la primera disputada en Medio Oriente y la
+                    última con 32 selecciones. Un torneo inolvidable con una final épica entre Argentina y Francia.
+                </p>
+            </div>
+        </section>
 
+        <!-- PUBLICACIONES -->
+        <section class="publicaciones container" aria-labelledby="tituloPublicaciones">
+            <div class="publicaciones-header">
+                <h2 id="tituloPublicaciones">Publicaciones</h2>
+                <div class="filtros">
+                    <label for="filtroCategoria" class="visually-hidden">Categoría</label>
+                    <select id="filtroCategoria" class="select-categoria" aria-label="Filtrar por categoría">
+                        <option value="all">Todas</option>
+                        <option value="noticias">Noticias</option>
+                        <option value="curiosidades">Curiosidades</option>
+                        <option value="estadisticas">Estadísticas</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="posts-grid" id="postsGrid" aria-live="polite"></div>
+
+            <div class="acciones-grid">
+                <button id="btnCargarMas" class="btn cargar-mas" type="button">Cargar más</button>
+            </div>
+        </section>
+
+        <!-- PARTIDOS: Carrusel de grupos + tabla + lista de partidos -->
+        <section class="partidos container" aria-labelledby="tituloPartidos">
+            <div class="partidos-header">
+                <h2 id="tituloPartidos">Partidos del Mundial</h2>
+                <a class="btn ir-fase-final" href="#fase-final">Ver fase final</a>
+            </div>
+
+            <!-- Carrusel de grupos -->
+            <div class="carrusel-grupos" aria-label="Carrusel de grupos">
+                <button class="nav prev" id="prevGrupo" aria-label="Anterior">&#10094;</button>
+                <div class="carrusel-track" id="trackGrupos" tabindex="0" role="tablist">
+                    <button class="grupo-chip" role="tab" aria-selected="true" data-grupo="A">Grupo A</button>
+                    <button class="grupo-chip" role="tab" aria-selected="false" data-grupo="B">Grupo B</button>
+                    <button class="grupo-chip" role="tab" aria-selected="false" data-grupo="C">Grupo C</button>
+                    <button class="grupo-chip" role="tab" aria-selected="false" data-grupo="D">Grupo D</button>
+                </div>
+                <button class="nav next" id="nextGrupo" aria-label="Siguiente">&#10095;</button>
+            </div>
+
+            <!-- Contenido del grupo seleccionado -->
+            <div class="grupo-contenido">
+                <section class="grupo-panel" id="panel-A" data-grupo="A">
+                    <!-- Tabla Grupo A -->
+                    <div class="tabla-grupo" aria-label="Tabla de posiciones Grupo A">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th style="text-align:left;padding-left:14px">Equipo</th>
+                                    <th>PJ</th><th>G</th><th>E</th><th>P</th><th>GF</th><th>GC</th><th>Pts</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td style="text-align:left;padding-left:14px">Países Bajos</td><td>3</td><td>2</td><td>1</td><td>0</td><td>5</td><td>1</td><td><strong>7</strong></td></tr>
+                                <tr><td style="text-align:left;padding-left:14px">Senegal</td><td>3</td><td>2</td><td>0</td><td>1</td><td>5</td><td>4</td><td><strong>6</strong></td></tr>
+                                <tr><td style="text-align:left;padding-left:14px">Ecuador</td><td>3</td><td>1</td><td>1</td><td>1</td><td>4</td><td>3</td><td><strong>4</strong></td></tr>
+                                <tr><td style="text-align:left;padding-left:14px">Qatar</td><td>3</td><td>0</td><td>0</td><td>3</td><td>1</td><td>7</td><td><strong>0</strong></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <!-- Partidos Grupo A -->
+                    <div class="lista-partidos" aria-label="Partidos del Grupo A">
+                        <article class="partido">
+                            <div class="equipo">Qatar</div>
+                            <div class="marcador">0-2</div>
+                            <div class="equipo" style="text-align:right">Ecuador</div>
+                            <a class="btn-mini" href="estadisticas_game.html?a=Qatar&b=Ecuador&r=0-2&fecha=20-Nov&hora=17:00&estadio=Al%20Bayt&liga=Copa%20del%20Mundo%202022">Estadísticas</a>
+                            <div class="info">20-Nov · 17:00 · Al Bayt</div>
+                        </article>
+                        <article class="partido">
+                            <div class="equipo">Senegal</div>
+                            <div class="marcador">0-2</div>
+                            <div class="equipo" style="text-align:right">Países Bajos</div>
+                            <a class="btn-mini" href="estadisticas_game.html?a=Senegal&b=Pa%C3%ADses%20Bajos&r=0-2&fecha=21-Nov&hora=17:00&estadio=Al%20Thumama&liga=Copa%20del%20Mundo%202022">Estadísticas</a>
+                            <div class="info">21-Nov · 17:00 · Al Thumama</div>
+                        </article>
+                        <article class="partido">
+                            <div class="equipo">Qatar</div>
+                            <div class="marcador">1-3</div>
+                            <div class="equipo" style="text-align:right">Senegal</div>
+                            <a class="btn-mini" href="estadisticas_game.html?a=Qatar&b=Senegal&r=1-3&fecha=25-Nov&hora=14:00&estadio=Al%20Thumama&liga=Copa%20del%20Mundo%202022">Estadísticas</a>
+                            <div class="info">25-Nov · 14:00 · Al Thumama</div>
+                        </article>
+                        <article class="partido">
+                            <div class="equipo">Países Bajos</div>
+                            <div class="marcador">1-1</div>
+                            <div class="equipo" style="text-align:right">Ecuador</div>
+                            <a class="btn-mini" href="estadisticas_game.html?a=Pa%C3%ADses%20Bajos&b=Ecuador&r=1-1&fecha=25-Nov&hora=17:00&estadio=Khalifa&liga=Copa%20del%20Mundo%202022">Estadísticas</a>
+                            <div class="info">25-Nov · 17:00 · Khalifa</div>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="grupo-panel hidden" id="panel-B" data-grupo="B">
+                    <!-- Tabla Grupo B -->
+                    <div class="tabla-grupo" aria-label="Tabla de posiciones Grupo B">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th style="text-align:left;padding-left:14px">Equipo</th>
+                                    <th>PJ</th><th>G</th><th>E</th><th>P</th><th>GF</th><th>GC</th><th>Pts</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td style="text-align:left;padding-left:14px">Inglaterra</td><td>3</td><td>2</td><td>1</td><td>0</td><td>9</td><td>2</td><td><strong>7</strong></td></tr>
+                                <tr><td style="text-align:left;padding-left:14px">EE. UU.</td><td>3</td><td>1</td><td>2</td><td>0</td><td>2</td><td>1</td><td><strong>5</strong></td></tr>
+                                <tr><td style="text-align:left;padding-left:14px">Irán</td><td>3</td><td>1</td><td>0</td><td>2</td><td>4</td><td>7</td><td><strong>3</strong></td></tr>
+                                <tr><td style="text-align:left;padding-left:14px">Gales</td><td>3</td><td>0</td><td>1</td><td>2</td><td>1</td><td>6</td><td><strong>1</strong></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <!-- Partidos Grupo B -->
+                    <div class="lista-partidos" aria-label="Partidos del Grupo B">
+                        <article class="partido">
+                            <div class="equipo">Inglaterra</div>
+                            <div class="marcador">6-2</div>
+                            <div class="equipo" style="text-align:right">Irán</div>
+                            <a class="btn-mini" href="estadisticas_game.html?a=Inglaterra&b=Ir%C3%A1n&r=6-2&fecha=21-Nov&hora=13:00&estadio=Khalifa&liga=Copa%20del%20Mundo%202022">Estadísticas</a>
+                            <div class="info">21-Nov · 13:00 · Khalifa</div>
+                        </article>
+                        <article class="partido">
+                            <div class="equipo">EE. UU.</div>
+                            <div class="marcador">1-1</div>
+                            <div class="equipo" style="text-align:right">Gales</div>
+                            <a class="btn-mini" href="estadisticas_game.html?a=EE.%20UU.&b=Gales&r=1-1&fecha=21-Nov&hora=19:00&estadio=Ahmad%20bin%20Ali&liga=Copa%20del%20Mundo%202022">Estadísticas</a>
+                            <div class="info">21-Nov · 19:00 · Ahmad bin Ali</div>
+                        </article>
+                        <article class="partido">
+                            <div class="equipo">Gales</div>
+                            <div class="marcador">0-2</div>
+                            <div class="equipo" style="text-align:right">Irán</div>
+                            <a class="btn-mini" href="estadisticas_game.html?a=Gales&b=Ir%C3%A1n&r=0-2&fecha=25-Nov&hora=13:00&estadio=Ahmad%20bin%20Ali&liga=Copa%20del%20Mundo%202022">Estadísticas</a>
+                            <div class="info">25-Nov · 13:00 · Ahmad bin Ali</div>
+                        </article>
+                        <article class="partido">
+                            <div class="equipo">Inglaterra</div>
+                            <div class="marcador">0-0</div>
+                            <div class="equipo" style="text-align:right">EE. UU.</div>
+                            <a class="btn-mini" href="estadisticas_game.html?a=Inglaterra&b=EE.%20UU.&r=0-0&fecha=25-Nov&hora=19:00&estadio=Al%20Bayt&liga=Copa%20del%20Mundo%202022">Estadísticas</a>
+                            <div class="info">25-Nov · 19:00 · Al Bayt</div>
+                        </article>
+                        <article class="partido">
+                            <div class="equipo">Gales</div>
+                            <div class="marcador">0-3</div>
+                            <div class="equipo" style="text-align:right">Inglaterra</div>
+                            <a class="btn-mini" href="estadisticas_game.html?a=Gales&b=Inglaterra&r=0-3&fecha=29-Nov&hora=19:00&estadio=Ahmad%20bin%20Ali&liga=Copa%20del%20Mundo%202022">Estadísticas</a>
+                            <div class="info">29-Nov · 19:00 · Ahmad bin Ali</div>
+                        </article>
+                        <article class="partido">
+                            <div class="equipo">Irán</div>
+                            <div class="marcador">0-1</div>
+                            <div class="equipo" style="text-align:right">EE. UU.</div>
+                            <a class="btn-mini" href="estadisticas_game.html?a=Ir%C3%A1n&b=EE.%20UU.&r=0-1&fecha=29-Nov&hora=19:00&estadio=Al%20Thumama&liga=Copa%20del%20Mundo%202022">Estadísticas</a>
+                            <div class="info">29-Nov · 19:00 · Al Thumama</div>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="grupo-panel hidden" id="panel-C" data-grupo="C">
+                    <div class="tabla-grupo"><div style="padding:16px;color:#9aa3b2">Próximamente…</div></div>
+                    <div class="lista-partidos"><div style="padding:16px;color:#9aa3b2">Partidos del Grupo C próximamente.</div></div>
+                </section>
+
+                <section class="grupo-panel hidden" id="panel-D" data-grupo="D">
+                    <div class="tabla-grupo"><div style="padding:16px;color:#9aa3b2">Próximamente…</div></div>
+                    <div class="lista-partidos"><div style="padding:16px;color:#9aa3b2">Partidos del Grupo D próximamente.</div></div>
+                </section>
+            </div>
+
+            <!-- Fase final en la misma página -->
+            <section class="fase-final" id="fase-final" aria-labelledby="tituloFaseFinal">
+                <h3 id="tituloFaseFinal">Fase final</h3>
+                <div id="bracketContainer" class="bracket">
+                    <div class="bracket-grid">
+                        <div class="stack">
+                            <h5 class="round-title">Octavos</h5>
+                            <a class="match-node" href="estadisticas_game.html?a=Argentina&b=Australia&r=2-1&liga=Copa%20del%20Mundo%202022">
+                                <div class="vs-row">
+                                    <div class="team-col"><span class="team">Argentina</span><img class="team-flag" src="imagenes/argentina.webp" alt="Argentina"></div>
+                                    <span class="vs">VS</span>
+                                    <div class="team-col right"><span class="team">Australia</span><img class="team-flag" src="imagenes/banderas/australia.png" alt="Australia"></div>
+                                </div>
+                                <div class="meta">Marcador: 2-1</div>
+                            </a>
+                            <a class="match-node" href="estadisticas_game.html?a=Francia&b=Polonia&r=3-1&liga=Copa%20del%20Mundo%202022">
+                                <div class="vs-row">
+                                    <div class="team-col"><span class="team">Francia</span><img class="team-flag" src="imagenes/banderas/francia.png" alt="Francia"></div>
+                                    <span class="vs">VS</span>
+                                    <div class="team-col right"><span class="team">Polonia</span><img class="team-flag" src="imagenes/banderas/polonia.png" alt="Polonia"></div>
+                                </div>
+                                <div class="meta">Marcador: 3-1</div>
+                            </a>
+                            <a class="match-node" href="estadisticas_game.html?a=Pa%C3%ADses%20Bajos&b=EE.%20UU.&r=3-1&liga=Copa%20del%20Mundo%202022">
+                                <div class="vs-row">
+                                    <div class="team-col"><span class="team">Países Bajos</span><img class="team-flag" src="imagenes/banderas/paises_bajos.png" alt="Países Bajos"></div>
+                                    <span class="vs">VS</span>
+                                    <div class="team-col right"><span class="team">EE. UU.</span><img class="team-flag" src="imagenes/banderas/usa.png" alt="Estados Unidos"></div>
+                                </div>
+                                <div class="meta">Marcador: 3-1</div>
+                            </a>
+                            <a class="match-node" href="estadisticas_game.html?a=Inglaterra&b=Senegal&r=3-0&liga=Copa%20del%20Mundo%202022">
+                                <div class="vs-row">
+                                    <div class="team-col"><span class="team">Inglaterra</span><img class="team-flag" src="imagenes/banderas/inglaterra.png" alt="Inglaterra"></div>
+                                    <span class="vs">VS</span>
+                                    <div class="team-col right"><span class="team">Senegal</span><img class="team-flag" src="imagenes/banderas/senegal.png" alt="Senegal"></div>
+                                </div>
+                                <div class="meta">Marcador: 3-0</div>
+                            </a>
+                        </div>
+
+                        <div class="stack">
+                            <h5 class="round-title">Cuartos</h5>
+                            <a class="match-node" href="estadisticas_game.html?a=Argentina&b=Pa%C3%ADses%20Bajos&r=2(4)-2(3)&liga=Copa%20del%20Mundo%202022">
+                                <div class="vs-row">
+                                    <div class="team-col"><span class="team">Argentina</span><img class="team-flag" src="imagenes/banderas/argentina.png" alt="Argentina"></div>
+                                    <span class="vs">VS</span>
+                                    <div class="team-col right"><span class="team">Países Bajos</span><img class="team-flag" src="imagenes/banderas/paises_bajos.png" alt="Países Bajos"></div>
+                                </div>
+                                <div class="meta">Marcador: 2(4)-2(3)</div>
+                            </a>
+                            <a class="match-node" href="estadisticas_game.html?a=Francia&b=Inglaterra&r=2-1&liga=Copa%20del%20Mundo%202022">
+                                <div class="vs-row">
+                                    <div class="team-col"><span class="team">Francia</span><img class="team-flag" src="imagenes/banderas/francia.png" alt="Francia"></div>
+                                    <span class="vs">VS</span>
+                                    <div class="team-col right"><span class="team">Inglaterra</span><img class="team-flag" src="imagenes/banderas/inglaterra.png" alt="Inglaterra"></div>
+                                </div>
+                                <div class="meta">Marcador: 2-1</div>
+                            </a>
+                        </div>
+
+                        <div class="stack">
+                            <h5 class="round-title">Semifinal</h5>
+                            <a class="match-node" href="estadisticas_game.html?a=Argentina&b=Croacia&r=3-0&liga=Copa%20del%20Mundo%202022">
+                                <div class="vs-row">
+                                    <div class="team-col"><span class="team">Argentina</span><img class="team-flag" src="imagenes/banderas/argentina.png" alt="Argentina"></div>
+                                    <span class="vs">VS</span>
+                                    <div class="team-col right"><span class="team">Croacia</span><img class="team-flag" src="imagenes/banderas/croacia.png" alt="Croacia"></div>
+                                </div>
+                                <div class="meta">Marcador: 3-0</div>
+                            </a>
+                            <a class="match-node" href="estadisticas_game.html?a=Francia&b=Marruecos&r=2-0&liga=Copa%20del%20Mundo%202022">
+                                <div class="vs-row">
+                                    <div class="team-col"><span class="team">Francia</span><img class="team-flag" src="imagenes/banderas/francia.png" alt="Francia"></div>
+                                    <span class="vs">VS</span>
+                                    <div class="team-col right"><span class="team">Marruecos</span><img class="team-flag" src="imagenes/banderas/marruecos.png" alt="Marruecos"></div>
+                                </div>
+                                <div class="meta">Marcador: 2-0</div>
+                            </a>
+                        </div>
+
+                        <div class="stack">
+                            <h5 class="round-title">Final</h5>
+                            <a class="match-node" href="estadisticas_game.html?a=Argentina&b=Francia&r=3(4)-3(2)&liga=Copa%20del%20Mundo%202022">
+                                <div class="vs-row">
+                                    <div class="team-col"><span class="team">Argentina</span><img class="team-flag" src="imagenes/banderas/argentina.png" alt="Argentina"></div>
+                                    <span class="vs">VS</span>
+                                    <div class="team-col right"><span class="team">Francia</span><img class="team-flag" src="imagenes/banderas/francia.png" alt="Francia"></div>
+                                </div>
+                                <div class="meta">Marcador: 3(4)-3(2)</div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <!-- Botón flotante Publicar -->
+    <a href="crearPubli.html" class="btn-publicar" aria-label="Crear publicación">Publicar</a>
+
+    <!-- scripts de la página -->
+    <script src="javascript/script_barra.js"></script>
+    <script src="javascript/mundial_solo.js"></script>
+
+<footer>
+    <p>Copyright &copy; 2025, Soy Mundialista</p>
+</footer>
 
 </body>
 </html>

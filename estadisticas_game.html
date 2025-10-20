@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Estadísticas del partido | Soy Mundialista</title>
+  <link rel="stylesheet" href="css/barra.css" />
+  <link rel="stylesheet" href="css/estadisticas_game.css" />
+</head>
+<body>
+  <!-- Header original no se toca; para esta vista autónoma muestro barra simple -->
+  <header class="navbar">
+    <a href="Mundial_solo.html" class="logo">
+      <img src="imagenes/logo_1.png" alt="logo" />
+      <span>Soy Mundialista</span>
+    </a>
+  </header>
+
+  <main class="stats-page container">
+    <a class="back-link" href="Mundial_solo.html" aria-label="Volver">← Volver</a>
+    <!-- Encabezado del partido -->
+    <section class="stats-header" id="statsHeader">
+      <!--
+        Banderas HARDCODEADAS (reemplaza las rutas por tus imágenes reales):
+        Coloca tus banderas en imagenes/banderas/ y ajusta los src y alt.
+      -->
+      <div class="team">
+        <img class="flag" src="imagenes/argentina.webp" alt="Argentina">
+        <div class="name" id="nameA">Argentina</div>
+      </div>
+      <div class="score" id="score">3(4)-3(2)</div>
+      <div class="team">
+        <img class="flag" src="imagenes/francia.webp" alt="Francia">
+        <div class="name" id="nameB">Francia</div>
+      </div>
+      <div class="meta" id="meta">Copa del Mundo 2022 · 18-Dic · Lusail</div>
+    </section>
+
+    <!-- Pestañas: Cronología | Alineaciones | Estadísticas (solo UI, foco en estadísticas) -->
+    <nav class="tabs">
+      <button class="tab" data-tab="estadisticas" aria-selected="true">Estadísticas</button>
+    </nav>
+
+    <!-- Contenedor de estadísticas -->
+    <section id="statsContent" class="estadisticas-partido">
+      <div class="panel" id="statsPanel">
+        <h3 style="margin:6px 0 10px">Estadísticas del equipo</h3>
+        <div class="kpi">
+          <div class="left"><span class="badge" data-val="19">19</span></div>
+          <div class="mid"><strong>Remates</strong></div>
+          <div class="right"><span class="badge" data-val="14">14</span></div>
+        </div>
+        <div class="kpi">
+          <div class="left"><span class="badge" data-val="9">9</span></div>
+          <div class="mid"><strong>Remates al arco</strong></div>
+          <div class="right"><span class="badge" data-val="6">6</span></div>
+        </div>
+        <div class="kpi">
+          <div class="left"><span class="badge" data-val="56%">56%</span></div>
+          <div class="mid"><strong>Posesión</strong></div>
+          <div class="right"><span class="badge" data-val="44%">44%</span></div>
+        </div>
+        <div class="kpi">
+          <div class="left"><span class="badge" data-val="466">466</span></div>
+          <div class="mid"><strong>Pases</strong></div>
+          <div class="right"><span class="badge" data-val="369">369</span></div>
+        </div>
+        <div class="kpi">
+          <div class="left"><span class="badge" data-val="84%">84%</span></div>
+          <div class="mid"><strong>Precisión de los pases</strong></div>
+          <div class="right"><span class="badge" data-val="79%">79%</span></div>
+        </div>
+        <div class="kpi">
+          <div class="left"><span class="badge" data-val="10">10</span></div>
+          <div class="mid"><strong>Faltas</strong></div>
+          <div class="right"><span class="badge" data-val="19">19</span></div>
+        </div>
+        <div class="kpi">
+          <div class="left"><span class="badge" data-val="2">2</span></div>
+          <div class="mid"><strong>Tarjetas amarillas</strong></div>
+          <div class="right"><span class="badge" data-val="5">5</span></div>
+        </div>
+        <div class="kpi">
+          <div class="left"><span class="badge" data-val="0">0</span></div>
+          <div class="mid"><strong>Tarjetas rojas</strong></div>
+          <div class="right"><span class="badge" data-val="0">0</span></div>
+        </div>
+        <div class="kpi">
+          <div class="left"><span class="badge" data-val="0">0</span></div>
+          <div class="mid"><strong>Posición adelantada</strong></div>
+          <div class="right"><span class="badge" data-val="0">0</span></div>
+        </div>
+        <div class="kpi">
+          <div class="left"><span class="badge" data-val="6">6</span></div>
+          <div class="mid"><strong>Tiros de esquina</strong></div>
+          <div class="right"><span class="badge" data-val="4">4</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="javascript/estadisticas_game.js"></script>
+</body>
+</html>
