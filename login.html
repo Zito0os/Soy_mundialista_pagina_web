@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Login Soy Mundialista</title>
   <link rel="stylesheet" href="css/css_login.css">
 </head>
@@ -16,14 +17,14 @@
       <h1><span class="line1">Soy</span><br><span class="line2">Mundialista</span></h1>
       <img src="imagenes/logo_1.png" alt="Trofeo">
     </div>
-    
+
     <!-- PANEL DERECHO -->
     <div class="login-right">
       
       <!-- FORMULARIO INICIO DE SESIÓN -->
       <div class="form-box login-box">
         <h2>Iniciar sesión</h2>
-        <form id="iniciar_sesion">
+  <form id="iniciar_sesion" novalidate>
           <input type="email" placeholder="Correo electrónico" required>
           <input type="password" placeholder="Contraseña" required>
           <a href="#" class="forgot">Olvidé mi contraseña</a>
@@ -46,7 +47,7 @@
       <!-- FORMULARIO REGISTRO -->
       <div class="form-box register-box">
         <h2>Crear cuenta</h2>
-        <form id="registro" enctype="multipart/form-data">
+  <form id="registro" enctype="multipart/form-data" novalidate>
           
           <label>Nombre completo</label>
           <input type="text" name="nombre" placeholder="Tu nombre completo" required>
