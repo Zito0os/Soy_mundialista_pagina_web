@@ -1,0 +1,101 @@
+/* Estilos mínimos para la pantalla de Categorías, reutiliza crearPubli.css/crear_publicacion.css */
+
+/* Ajuste para que no quede tapado por el header fijo */
+.crear-page.crear-categorias { padding-top: calc(var(--header-h, 80px) + 24px) !important; }
+
+/* Banners de feedback en cada formulario */
+.form-banner { 
+  display: none; 
+  margin-bottom: 10px; 
+  padding: 10px 12px; 
+  border-radius: 10px; 
+  font-weight: 600; 
+  animation: fadeSlideIn .25s ease;
+}
+.form-banner.show { display: block; }
+.form-banner.success { background: #e7f9ef; color: #065f46; border: 1px solid #34d399; }
+.form-banner.error { background: #fee2e2; color: #7f1d1d; border: 1px solid #f87171; }
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Titulares de secciones */
+.section-title { font-size: clamp(1.6rem, 1.1rem + 1vw, 2.2rem); margin: 4px 0 6px; }
+.section-sep { border: none; border-top: 2px solid var(--input-border, #cbd5e1); margin: 10px 0 18px; }
+
+/* Disposición en línea para select + botón Editar */
+.inline-group .inline-controls { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; }
+.inline-group .w-100 { width: 100%; }
+.btn.small { padding: .6rem .9rem; }
+
+/* Inputs coherentes (aprovecha estilos de crear_publicacion.css) */
+.form-categorias .campo input[type="text"],
+.form-categorias .campo select { width: 100%; padding: .8rem 1rem; border-radius: 12px; border: 1.5px solid var(--input-border,#cbd5e1); background: var(--input-bg,#fff); }
+.form-categorias .form-actions { justify-content: flex-start; }
+
+/* Más espacio entre "Nombre de la Categoría" y el select de categoría */
+.form-categorias .left-column .campo:first-of-type { margin-bottom: 32px; }
+
+/* Tamaño fijo para el campo "Nombre de la Categoría" (no sobrepasa al select inferior) */
+.form-categorias { --left-field-width: 720px; }
+#nombreCategoria {
+  max-width: var(--left-field-width);
+  box-sizing: border-box;
+}
+
+/* Mensajes por campo */
+.field-msg { 
+  display: none; 
+  margin: 6px 2px 0; 
+  font-size: .92rem; 
+}
+.field-msg.error { color: #b91c1c; }
+.field-msg.show { display: block; animation: shake .18s ease 2; }
+
+/* Efecto sutil al marcar inválido (reutiliza .is-invalid de crear_publicacion.css) */
+.is-invalid { border-color: #ef4444 !important; box-shadow: 0 0 0 4px rgba(239,68,68,.12) !important; }
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-2px); }
+  75% { transform: translateX(2px); }
+}
+
+@media (max-width: 920px) { }
+
+@media (max-width: 920px) {
+  #nombreCategoria { max-width: 100%; }
+}
+
+/* Más espacio interior hacia la derecha en inputs/selects */
+.form-categorias .campo input[type="text"],
+.form-categorias .campo select,
+.form-categorias .campo textarea { padding-right: 1.4rem; }
+
+/* Reservar espacio del botón "Editar" y alinear ancho de campos de la derecha */
+.form-categorias { --editar-space: 140px; }
+.form-categorias .right-column .campo:not(.inline-group) input[type="text"],
+.form-categorias .right-column .campo:not(.inline-group) select,
+.form-categorias .right-column .campo:not(.inline-group) textarea {
+  max-width: calc(100% - var(--editar-space));
+}
+
+/* Tamaño definido para Nombre anterior y Nombre Nuevo */
+.form-categorias { --right-field-width: 720px; }
+#nombreAnterior,
+#nombreNuevo {
+  width: min(calc(100% - var(--editar-space)), var(--right-field-width));
+  box-sizing: border-box;
+}
+
+@media (max-width: 920px) {
+  .form-categorias .right-column .campo:not(.inline-group) input[type="text"],
+  .form-categorias .right-column .campo:not(.inline-group) select,
+  .form-categorias .right-column .campo:not(.inline-group) textarea {
+    max-width: 100%;
+  }
+  #nombreAnterior,
+  #nombreNuevo { width: 100%; }
+}

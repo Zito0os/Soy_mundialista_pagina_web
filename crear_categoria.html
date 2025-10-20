@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Categorías - Soy Mundialista</title>
+	<link href="css/estilo.css" rel="stylesheet">
+	<link href="css/barra.css" rel="stylesheet">
+	<link href="css/crearPubli.css" rel="stylesheet">
+	<link href="css/crear_publicacion.css" rel="stylesheet">
+	<link href="css/crear_categoria.css" rel="stylesheet">
+</head>
+
+<body>
+	<!-- Header del sitio (igual que otras pantallas) -->
+	<header class="navbar">
+		<a href="pagina.html" class="logo">
+			<img src="imagenes/logo_1.png" alt="logo">
+			<span>Soy Mundialista</span>
+		</a>
+
+		<button class="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="header-menu">
+			<span class="hamburger-box">
+				<span class="hamburger-inner"></span>
+			</span>
+		</button>
+
+		<nav class="menu">
+			<ul class="header-menu" id="header-menu">
+				<li class="submenu">
+					<a class="menu-item" href="Mundial_main.html">
+						<span class="arrow" style="opacity:0;">&#9662;</span>Mundiales
+					</a>
+				</li>
+				<li class="submenu">
+					<a href="#" class="menu-item">Publicaciones <span class="arrow">&#9662;</span></a>
+					<ul class="dropdown">
+						<li><a href="#">Noticias</a></li>
+						<li><a href="#">Opiniones</a></li>
+					</ul>
+				</li>
+				<li class="submenu">
+					<a href="#" class="menu-item">Leyendas <span class="arrow">&#9662;</span></a>
+					<ul class="dropdown">
+						<li><a href="#">Pelé</a></li>
+						<li><a href="#">Maradona</a></li>
+					</ul>
+				</li>
+			</ul>
+		</nav>
+
+		<div class="acciones">
+			<button class="btn-icon" id="buscar-btn" title="Buscar">
+				<img src="imagenes/lupa.png" alt="Buscar">
+			</button>
+
+			<div id="overlay-blur" class="overlay-blur"></div>
+			<div id="panel-busqueda" class="panel-busqueda">
+				<div class="busqueda-header">
+					<span>¿Qué estás buscando?</span>
+					<button id="cerrar-busqueda" class="cerrar-btn">✖</button>
+				</div>
+				<div class="contenedor-input">
+					<img src="imagenes/lupa.png" alt="Buscar" class="icono-lupa">
+					<input type="text" placeholder="Escribe aquí tu búsqueda..." id="input-busqueda">
+				</div>
+			</div>
+
+			<div class="idioma-container">
+				<button class="btn-icon" id="idioma-btn" title="Idioma">
+					<img src="imagenes/idioma.png" alt="Idioma">
+				</button>
+				<div class="idioma-menu">
+					<ul>
+						<li><a href="#">Español</a></li>
+						<li><a href="#">Inglés</a></li>
+						<li><a href="#">Francés</a></li>
+					</ul>
+				</div>
+			</div>
+
+			<button class="btn-icon" id="modo-btn" title="Modo claro/oscuro">
+				<img id="modo-icon" src="imagenes/luna.png" alt="Modo claro/oscuro">
+			</button>
+
+			<a href="login.html" class="login">Inicio sesión /Registrarse</a>
+
+			<div class="perfil-container">
+				<img src="imagenes/imagen_perfil.png" alt="icono perfil" class="perfil-icon">
+				<div class="perfil-menu">
+					<div class="perfil-header">
+						<div class="perfil-img"><img src="imagenes/imagen_perfil.png" alt="Perfil"></div>
+						<span>Nombre</span>
+					</div>
+					<ul>
+						<li><a href="miPerfil.html"><img src="imagenes/imagen_perfil.png" alt=""> Perfil</a></li>
+						<li><a href="#"><img src="imagenes/campanita.png" alt=""> Notificaciones</a></li>
+						<li><a href="#"><img src="imagenes/lapiz.png" alt=""> Publicaciones</a></li>
+						<li><a href="#" class="cerrar-sesion"><img src="imagenes/cerra_sesion.png" alt=""> Cerrar sesión</a></li>
+					</ul>
+				</div>
+			</div>
+		</div>
+	</header>
+
+	<!-- Contenido principal: basado en crear_publicacion, pero sólo con lo de la imagen -->
+	<main class="crear-page crear-categorias">
+		<div class="container">
+			<h1 class="page-title">Categorías</h1>
+
+			<!-- Dos columnas: Crear (izq) y Editar (der) -->
+			<section class="crear-form form-categorias">
+				<div class="form-grid">
+					<!-- Columna izquierda: Crear -->
+					<form class="form-column left-column" id="formCrearCategoria" novalidate>
+						<div class="form-banner" id="banner-crear" role="status" aria-live="polite"></div>
+						<h2 class="section-title">Crear</h2>
+						<hr class="section-sep" aria-hidden="true">
+
+						<div class="form-group campo">
+							<label for="nombreCategoria">Nombre de la Categoría</label>
+							<input type="text" id="nombreCategoria" placeholder="" required />
+							<p class="field-msg error" id="msg-nombre-crear">El nombre es obligatorio.</p>
+						</div>
+
+						<!-- Select de categorías debajo del nombre -->
+						<div class="form-group campo">
+							<label for="categoriaListaCrear">Categoría</label>
+							<select id="categoriaListaCrear" required>
+								<option value="" selected>Seleccionar</option>
+								<option value="Gol">Gol</option>
+								<option value="Atajada">Atajada</option>
+								<option value="Momento">Momento</option>
+								<option value="Hinchada">Hinchada</option>
+								<option value="Ganador">Ganador</option>
+								<option value="Foto">Foto</option>
+								<option value="Sin categoria">Sin categoria</option>
+							</select>
+							<p class="field-msg error" id="msg-categoria-crear">Selecciona una categoría.</p>
+						</div>
+
+						<div class="form-actions">
+							<button type="submit" class="btn btn-primary" id="btnAceptarCrear">Aceptar</button>
+							<button type="button" class="btn btn-secondary" id="btnCancelarCrear">Cancelar</button>
+						</div>
+					</form>
+
+					<!-- Columna derecha: Editar -->
+					<form class="form-column right-column" id="formEditarCategoria" novalidate>
+						<h2 class="section-title">Editar</h2>
+						<hr class="section-sep" aria-hidden="true">
+
+						<!-- Selector de categoría a editar y botón Editar -->
+						<div class="form-group campo inline-group">
+							<label for="categoriaEditar">Categorías</label>
+							<div class="inline-controls">
+								<select id="categoriaEditar" class="w-100">
+									<option value="" selected>Seleccionar</option>
+									<option value="Gol">Gol</option>
+									<option value="Atajada">Atajada</option>
+									<option value="Momento">Momento</option>
+									<option value="Hinchada">Hinchada</option>
+									<option value="Ganador">Ganador</option>
+									<option value="Foto">Foto</option>
+									<option value="Sin categoria">Sin categoria</option>
+								</select>
+								<button type="button" class="btn btn-secondary small" id="btnIniciarEditar">Editar</button>
+							</div>
+							<p class="field-msg error" id="msg-categoria-editar">Selecciona una categoría para editar.</p>
+						</div>
+
+						<div class="form-group campo">
+							<label for="nombreAnterior">Nombre anterior</label>
+							<input type="text" id="nombreAnterior" readonly placeholder="" />
+						</div>
+
+						<div class="form-group campo">
+							<label for="nombreNuevo">Nombre Nuevo</label>
+							<input type="text" id="nombreNuevo" placeholder="" required />
+							<p class="field-msg error" id="msg-nombre-nuevo">El nombre nuevo es obligatorio.</p>
+						</div>
+
+						<div class="form-actions">
+							<button type="submit" class="btn btn-primary" id="btnAceptarEditar">Aceptar</button>
+							<button type="button" class="btn btn-secondary" id="btnCancelarEditar">Cancelar</button>
+						</div>
+					</form>
+				</div>
+			</section>
+		</div>
+	</main>
+
+	<footer>
+		<p>Copyright &copy; 2025, Soy Mundialista</p>
+	</footer>
+
+	<!-- Scripts comunes del proyecto -->
+	<script src="javascript/script.js"></script>
+	<script src="javascript/script_barra.js"></script>
+	<script src="javascript/crear_categoria.js"></script>
+</body>
+</html>

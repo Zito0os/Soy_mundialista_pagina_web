@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Soy Mundialista</title>
+    <link href="css/estilo.css" rel="stylesheet">
+    <link href="css/barra.css" rel="stylesheet">
+    <link href="css/estilo.css" rel="stylesheet">
+
+	<link href="css/crearPubli.css" rel="stylesheet">
+
+	<link href="css/crear_publicacion.css" rel="stylesheet">
+</head>
+
+<body>
+<header class="navbar">
+        <a href="pagina.html" class="logo">
+            <img src="imagenes/logo_1.png" alt="logo">
+            <span>Soy Mundialista</span>
+        </a>
+
+        <!-- HAMBURGER (visible solo en pantallas pequeñas) -->
+        <button class="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="header-menu">
+            <span class="hamburger-box">
+                <span class="hamburger-inner"></span>
+            </span>
+        </button>
+
+
+        <nav class="menu">
+            <ul class="header-menu" id="header-menu">
+                <li class="submenu">
+                    <a class="menu-item" href="Mundial_main.html">
+                        <span class="arrow" style="opacity:0;">&#9662;</span>Mundiales
+                    </a>
+                    
+                </li>
+                <li class="submenu">
+                    <a href="#" class="menu-item">Publicaciones <span class="arrow">&#9662;</span></a>
+                    <ul class="dropdown">
+                        <li><a href="#">Noticias</a></li>
+                        <li><a href="#">Opiniones</a></li>
+                    </ul>
+                </li>
+                <li class="submenu" >
+                    <a href="#" class="menu-item">Leyendas <span class="arrow">&#9662;</span></a>
+                    <ul class="dropdown">
+                        <li><a href="#">Pelé</a></li>
+                        <li><a href="#">Maradona</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="acciones">
+            <!-- Botón de búsqueda -->
+        <button class="btn-icon" id="buscar-btn" title="Buscar">
+            <img src="imagenes/lupa.png" alt="Buscar">
+        </button>
+
+
+        <div id="overlay-blur" class="overlay-blur"></div>
+
+        <!-- Panel de búsqueda -->
+        <div id="panel-busqueda" class="panel-busqueda">
+            <div class="busqueda-header">
+                <span>¿Qué estás buscando?</span>
+                <button id="cerrar-busqueda" class="cerrar-btn">✖</button>
+            </div>
+
+            <div class="contenedor-input">
+                <img src="imagenes/lupa.png" alt="Buscar" class="icono-lupa">
+                <input type="text" placeholder="Escribe aquí tu búsqueda..." id="input-busqueda">
+            </div>
+        </div>
+
+
+
+
+        
+
+                <!-- Botón de idioma -->
+        <div class="idioma-container">
+            <button class="btn-icon" id="idioma-btn" title="Idioma">
+                <img src="imagenes/idioma.png" alt="Idioma">
+            </button>
+
+            <!-- Menú desplegable -->
+            <div class="idioma-menu">
+                <ul>
+                    <li><a href="#">Español</a></li>
+                    <li><a href="#">Inglés</a></li>
+                    <li><a href="#">Francés</a></li>
+                </ul>
+            </div>
+        </div>
+
+
+
+
+
+        <button class="btn-icon" id="modo-btn" title="Modo claro/oscuro">
+            <img id="modo-icon" src="imagenes/luna.png" alt="Modo claro/oscuro">
+        </button>
+
+
+
+            <a href="login.html" class="login">Inicio sesión /Registrarse</a>
+            
+            <div class="perfil-container">
+                <img src="imagenes/imagen_perfil.png" alt="icono perfil" class="perfil-icon">
+                <div class="perfil-menu">
+                    <div class="perfil-header">
+                        <div class="perfil-img"><img src="imagenes/imagen_perfil.png" alt="Perfil"></div>
+                        <span>Nombre</span>
+                    </div>
+                    <ul>
+                        <li><a href="miPerfil.html"><img src="imagenes/imagen_perfil.png" alt=""> Perfil</a></li>
+                        <li><a href="#"><img src="imagenes/campanita.png" alt=""> Notificaciones</a></li>
+                        <li><a href="#"><img src="imagenes/lapiz.png" alt=""> Publicaciones</a></li>
+                        <li><a href="#" class="cerrar-sesion"><img src="imagenes/cerra_sesion.png" alt=""> Cerrar sesión</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+    </header>
+
+
+
+
+
+	<!-- MAIN CONTENT -->
+	<main class="crear-page crear-publicacion">
+		<div class="container">
+			<h1 class="page-title">Crear publicación</h1>
+
+			<!-- Formulario: todos los textos/labels en el HTML -->
+			<form class="crear-form form-publicacion" id="crearPublicacionForm" aria-label="Formulario para crear una publicación" novalidate>
+				<div class="form-grid">
+					<!-- COLUMNA IZQUIERDA: Imagen -->
+					<div class="form-column left-column">
+						<div class="form-group upload-group">
+							<label for="imagenPublicacion">Imagen</label>
+							<!-- Área de carga con vista previa -->
+							<div class="upload-area" id="uploadAreaPublicacion">
+								<div class="upload-placeholder">
+									<span class="upload-icon">📷</span>
+									<p>Imagen<br>(CARGAR CONTENIDO)</p>
+								</div>
+								<img id="previewPublicacion" class="upload-preview" alt="Vista previa de la imagen de la publicación">
+							</div>
+							<input type="file" id="imagenPublicacion" name="imagenPublicacion" accept="image/*" class="file-input" aria-describedby="imagenHelp">
+							<small id="imagenHelp" class="help-text">Formatos aceptados: JPG, PNG o GIF. Peso recomendado &lt; 2MB.</small>
+							<button type="button" class="btn-upload" id="btnUploadPublicacion">Cargar imagen</button>
+						</div>
+					</div>
+
+					<!-- COLUMNA DERECHA: Campos -->
+					<div class="form-column right-column">
+						<!-- Título de la publicación -->
+						<div class="form-group campo">
+							<label for="titulo">Título de la publicación</label>
+							<input type="text" id="titulo" name="titulo" placeholder="Ej: Golazo de volea al ángulo" required>
+						</div>
+
+						<!-- Descripción / Contenido -->
+						<div class="form-group campo">
+							<label for="contenido">Descripción o contenido</label>
+							<textarea id="contenido" name="contenido" rows="7" placeholder="Escribe aquí los detalles de la publicación..." required></textarea>
+						</div>
+
+						<!-- Categoría -->
+						<div class="form-group campo">
+							<label for="categoria">Categoría</label>
+							<select id="categoria" name="categoria" required>
+								<option value="" selected>Seleccionar categoría</option>
+								<option value="Gol">Gol</option>
+								<option value="Atajada">Atajada</option>
+								<option value="Momento">Momento</option>
+								<option value="Hinchada">Hinchada</option>
+								<option value="Ganador">Ganador</option>
+								<option value="Foto">Foto</option>
+								<option value="Sin categoría">Sin categoría</option>
+							</select>
+						</div>
+
+						<!-- Checks: destacada / tendencia -->
+						<div class="form-group checkbox-group">
+							<label class="checkbox-item">
+								<input type="checkbox" id="destacada" name="destacada">
+								<span>Marcar como destacada</span>
+							</label>
+							<label class="checkbox-item">
+								<input type="checkbox" id="tendencia" name="tendencia">
+								<span>Marcar como tendencia</span>
+							</label>
+						</div>
+
+						<!-- Botones de acción -->
+						<div class="form-actions">
+							<button type="button" class="btn btn-secondary btn-cancelar" id="btnCancelar">Cancelar</button>
+							<button type="submit" class="btn btn-primary btn-publicar" id="btnPublicar">Publicar</button>
+						</div>
+					</div>
+				</div>
+			</form>
+		</div>
+	</main>
+
+	<footer>
+		<p>Copyright &copy; 2025, Soy Mundialista</p>
+	</footer>
+
+	<!-- Scripts del proyecto -->
+	<script src="javascript/script.js"></script>
+	<!-- Lógica específica de esta pantalla: vista previa, validación y navegación -->
+	<script src="javascript/crear_publicacion.js"></script>
+	<script src="javascript/script_barra.js"></script>
+
+	<!-- Mensajería ligera (opcional) -->
+	<div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+</body>
+</html>

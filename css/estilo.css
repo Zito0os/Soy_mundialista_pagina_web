@@ -15,7 +15,7 @@ body {
 /*oliver*/
 
 #Filtros {
-    background: var(--header-bg);
+    background: rgb(8, 8, 48);
     padding: 1.5em 0; /* padding arriba y abajo */
     display: flex;
     justify-content: center;
@@ -68,7 +68,7 @@ body {
 
 #Buscar_boton {
     background: var(--button-bg);
-    color: var(--button-text);
+    color: white;
     font-weight: bold;
     padding: 0.6em 1.5em;
     border-radius: 8px;

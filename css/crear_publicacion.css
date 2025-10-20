@@ -1,0 +1,174 @@
+/*
+  CSS específico para la pantalla Crear publicación
+  Mantiene la coherencia con crearPubli.css y agrega pequeños ajustes
+*/
+
+/* Contenedor principal */
+.crear-publicacion .container {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: 1.5rem 1.25rem;
+}
+
+/* Título */
+.crear-publicacion .page-title {
+  font-size: clamp(1.6rem, 1.2rem + 1.5vw, 2.4rem);
+  margin: 0 0 1rem 0;
+}
+
+/* Asegura que el contenido no quede debajo del header fijo */
+.crear-page.crear-publicacion {
+  /* valor por defecto si no se calcula por JS */
+  padding-top: calc(var(--header-h, 80px) + 24px) !important;
+}
+
+/* Grid del formulario (reutiliza estilos de crearPubli, aquí solo ajustes) */
+.form-publicacion .form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem 2rem;
+  align-items: start;
+}
+
+/* Pequeño margen interno en la columna derecha para evitar que los inputs queden pegados al borde del card */
+.form-publicacion .right-column { padding-right: 12px; }
+
+@media (max-width: 920px) {
+  .form-publicacion .form-grid { grid-template-columns: 1fr; }
+  .form-publicacion .right-column { padding-right: 0; }
+}
+
+/* Área de carga y vista previa de imagen */
+.upload-group .upload-area {
+  position: relative;
+  background: var(--card-bg, #f3f5f7);
+  border: 2px dashed var(--card-border, #cbd5e1);
+  border-radius: 14px;
+  min-height: 260px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.upload-group .upload-area.small { min-height: 170px; }
+
+.upload-group .upload-area:hover {
+  border-color: var(--primary, #0ea5e9);
+  box-shadow: 0 8px 20px rgba(2, 132, 199, .12);
+}
+.upload-group .upload-area.is-dragging { border-color: #22c55e; box-shadow: 0 8px 22px rgba(34,197,94,.18); }
+
+.upload-placeholder { text-align: center; color: #6b7280; }
+.upload-placeholder .upload-icon { font-size: 2rem; display: block; margin-bottom: .35rem; }
+
+.upload-preview {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: none; /* se muestra al cargar una imagen */
+}
+
+/* Inputs y selects (siguen la línea visual del proyecto) */
+.form-publicacion .campo input[type="text"],
+.form-publicacion .campo textarea,
+.form-publicacion .campo select {
+  width: 100%;
+  padding: .8rem 1rem;
+  border-radius: 12px;
+  border: 1.5px solid var(--input-border, #cbd5e1);
+  background: var(--input-bg, #ffffff);
+  color: var(--text, #0f172a);
+  outline: none;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.form-publicacion .campo textarea { resize: vertical; min-height: 160px; }
+
+.form-publicacion .campo input:focus,
+.form-publicacion .campo textarea:focus,
+.form-publicacion .campo select:focus {
+  border-color: var(--primary, #0ea5e9);
+  box-shadow: 0 0 0 4px rgba(14,165,233,.15);
+}
+
+/* Estado inválido simple */
+.form-publicacion .campo .is-invalid,
+.form-publicacion .is-invalid {
+  border-color: #ef4444 !important;
+  box-shadow: 0 0 0 4px rgba(239,68,68,.12) !important;
+}
+
+/* Botón para abrir el input file */
+.btn-upload {
+  margin-top: .75rem;
+  padding: .65rem 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--input-border, #cbd5e1);
+  background: var(--btn-bg, #ffffff);
+  color: var(--text, #0f172a);
+  cursor: pointer;
+  transition: transform .06s ease, background .2s ease, box-shadow .2s ease;
+}
+.btn-upload:hover { background: #f8fafc; box-shadow: 0 4px 12px rgba(0,0,0,.06); }
+.btn-upload:active { transform: translateY(1px); }
+
+/* Grupo de checkboxes */
+.checkbox-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+.checkbox-item { display: inline-flex; gap: .5rem; align-items: center; cursor: pointer; }
+.checkbox-item input { accent-color: var(--primary, #0ea5e9); width: 18px; height: 18px; }
+
+/* Acciones del formulario */
+.form-actions { display: flex; gap: .75rem; justify-content: flex-end; margin-top: .5rem; }
+.btn { border-radius: 12px; padding: .8rem 1.2rem; border: none; cursor: pointer; transition: transform .06s ease, filter .2s ease, box-shadow .2s ease; }
+.btn-primary { background: var(--primary, #0ea5e9); color: #fff; }
+.btn-primary:hover { filter: brightness(1.05); box-shadow: 0 10px 24px rgba(14,165,233,.25); }
+.btn-secondary { background: var(--muted, #e2e8f0); color: #0f172a; }
+.btn-secondary:hover { filter: brightness(1.02); box-shadow: 0 6px 18px rgba(15,23,42,.12); }
+.btn:active { transform: translateY(1px); }
+
+/* Toast simple (mensajito) */
+.toast {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  background: #111827;
+  color: #fff;
+  padding: .75rem 1rem;
+  border-radius: 10px;
+  box-shadow: 0 10px 24px rgba(0,0,0,.25);
+  z-index: 60;
+}
+
+/* Ocultar input file nativo pero accesible */
+.file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+/* =========================
+   Ajustes responsive extras
+   ========================= */
+/* Permite que las columnas del grid se encojan sin desbordar */
+.form-publicacion .form-column { min-width: 0; }
+
+/* Asegura que los campos no se salgan horizontalmente */
+.form-publicacion .campo input[type="text"],
+.form-publicacion .campo textarea,
+.form-publicacion .campo select {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+@media (max-width: 920px) {
+  /* Pequeños gutters laterales para que los campos no queden pegados al borde del card */
+  .form-publicacion .form-column { padding-inline: 10px; }
+  /* Reduce la separación vertical para compactar en móvil */
+  .form-publicacion .form-grid { gap: 1rem; }
+}
