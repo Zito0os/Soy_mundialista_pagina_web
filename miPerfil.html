@@ -27,9 +27,8 @@
             </span>
         </button>
 
-
         <nav class="menu">
-            <ul class="header-menu" id = "header-menu">
+            <ul class="header-menu" id="header-menu">
                 <li class="submenu">
                     <a class="menu-item" href="Mundial_main.html">
                         <span class="arrow" style="opacity:0;">&#9662;</span>Mundiales
@@ -37,18 +36,14 @@
                     
                 </li>
                 <li class="submenu">
-                    <a href="#" class="menu-item">Publicaciones <span class="arrow">&#9662;</span></a>
-                    <ul class="dropdown">
-                        <li><a href="#">Noticias</a></li>
-                        <li><a href="#">Opiniones</a></li>
-                    </ul>
+                    <a class="menu-item" href="publicaciones_main.html">
+                        <span class="arrow" style="opacity:0;">&#9662;</span>Publicaciones
+                    </a>
                 </li>
                 <li class="submenu" >
-                    <a href="#" class="menu-item">Leyendas <span class="arrow">&#9662;</span></a>
-                    <ul class="dropdown">
-                        <li><a href="#">Pelé</a></li>
-                        <li><a href="#">Maradona</a></li>
-                    </ul>
+                    <a class="menu-item" href="leyendas.html">
+                        <span class="arrow" style="opacity:0;">&#9662;</span>Leyendas
+                    </a>
                 </li>
             </ul>
         </nav>
@@ -206,14 +201,61 @@
                     <div class="post-media"><img src="imagenes/noticia_1_img.jpg" alt="Gol inolvidable"></div>
                     <div class="post-body">
                         <h3 class="post-title">Gol inolvidable</h3>
+                        <div class="post-category"><span class="label">Categoría:</span> Gol</div>
                         <p class="post-text">Análisis del gol que cambió la historia del torneo y la táctica detrás del momento.</p>
                         <div class="post-meta">
                             <div class="meta-left">
                                 <button class="icon-btn like-btn" aria-pressed="false" data-count="10">❤ <span class="count">10</span></button>
-                                <button class="icon-btn comment-btn">💬 <span class="count">5</span></button>
+                                <button class="icon-btn comment-btn" data-comments="5">💬 <span class="count">5</span></button>
                             </div>
                             <div class="meta-right">
                                 <button class="icon-btn fav-btn" aria-pressed="false">★ <span class="count">2</span></button>
+                            </div>
+                        </div>
+
+                        <!-- Sección de comentarios (oculta por defecto) -->
+                        <div class="comments-section" style="display: none;">
+                            <div class="comments-list">
+                                <!-- Comentarios prototipados -->
+                                <div class="comment-item">
+                                    <img src="imagenes/icono_perfil.png" alt="Usuario" class="comment-avatar">
+                                    <div class="comment-content">
+                                        <div class="comment-header">
+                                            <span class="comment-author">@maria_gomez</span>
+                                            <span class="comment-time">Hace 2 horas</span>
+                                        </div>
+                                        <p class="comment-text">¡Increíble análisis! Ese gol fue histórico.</p>
+                                    </div>
+                                </div>
+                                <div class="comment-item">
+                                    <img src="imagenes/icono_perfil.png" alt="Usuario" class="comment-avatar">
+                                    <div class="comment-content">
+                                        <div class="comment-header">
+                                            <span class="comment-author">@carlos_futbol</span>
+                                            <span class="comment-time">Hace 5 horas</span>
+                                        </div>
+                                        <p class="comment-text">La táctica que usaron fue perfecta, muy buena explicación.</p>
+                                    </div>
+                                </div>
+                                <div class="comment-item">
+                                    <img src="imagenes/icono_perfil.png" alt="Usuario" class="comment-avatar">
+                                    <div class="comment-content">
+                                        <div class="comment-header">
+                                            <span class="comment-author">@futbol_lover</span>
+                                            <span class="comment-time">Hace 1 día</span>
+                                        </div>
+                                        <p class="comment-text">Ese momento cambió el partido completamente 🔥</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Formulario para nuevo comentario -->
+                            <div class="comment-form">
+                                <img src="imagenes/icono_perfil.png" alt="Tu foto" class="comment-avatar">
+                                <div class="comment-input-wrapper">
+                                    <textarea class="comment-input" placeholder="Escribe un comentario..." rows="2"></textarea>
+                                    <button class="btn-send-comment">Enviar</button>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -224,14 +266,116 @@
                     <div class="post-media"><img src="imagenes/noticia_1_img.jpg" alt="Resumen del partido"></div>
                     <div class="post-body">
                         <h3 class="post-title">Resumen del partido</h3>
+                        <div class="post-category"><span class="label">Categoría:</span> Momento</div>
                         <p class="post-text">Crónica y mejores momentos del último encuentro, con estadísticas y curiosidades.</p>
                         <div class="post-meta">
                             <div class="meta-left">
                                 <button class="icon-btn like-btn" aria-pressed="false" data-count="24">❤ <span class="count">24</span></button>
-                                <button class="icon-btn comment-btn">💬 <span class="count">8</span></button>
+                                <button class="icon-btn comment-btn" data-comments="8">💬 <span class="count">8</span></button>
                             </div>
                             <div class="meta-right">
                                 <button class="icon-btn fav-btn" aria-pressed="false">★ <span class="count">6</span></button>
+                            </div>
+                        </div>
+
+                        <!-- Sección de comentarios (oculta por defecto) -->
+                        <div class="comments-section" style="display: none;">
+                            <div class="comments-list">
+                                <!-- Comentarios prototipados -->
+                                <div class="comment-item">
+                                    <img src="imagenes/icono_perfil.png" alt="Usuario" class="comment-avatar">
+                                    <div class="comment-content">
+                                        <div class="comment-header">
+                                            <span class="comment-author">@pedro_analyst</span>
+                                            <span class="comment-time">Hace 1 hora</span>
+                                        </div>
+                                        <p class="comment-text">Excelente resumen, muy completo con las estadísticas.</p>
+                                    </div>
+                                </div>
+                                <div class="comment-item">
+                                    <img src="imagenes/icono_perfil.png" alt="Usuario" class="comment-avatar">
+                                    <div class="comment-content">
+                                        <div class="comment-header">
+                                            <span class="comment-author">@ana_deportes</span>
+                                            <span class="comment-time">Hace 3 horas</span>
+                                        </div>
+                                        <p class="comment-text">Me encantaron las curiosidades que compartiste 👏</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Formulario para nuevo comentario -->
+                            <div class="comment-form">
+                                <img src="imagenes/icono_perfil.png" alt="Tu foto" class="comment-avatar">
+                                <div class="comment-input-wrapper">
+                                    <textarea class="comment-input" placeholder="Escribe un comentario..." rows="2"></textarea>
+                                    <button class="btn-send-comment">Enviar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Post ejemplo 3 (Favorito) -->
+                <article class="post-card" data-id="3" data-is-favorite="true">
+                    <div class="post-media"><img src="imagenes/noticia_1_img.jpg" alt="Historia del Mundial"></div>
+                    <div class="post-body">
+                        <h3 class="post-title">Historia del Mundial 1974</h3>
+                        <div class="post-category"><span class="label">Categoría:</span> Ganador</div>
+                        <p class="post-text">Un repaso por uno de los mundiales más emocionantes de la historia, con anécdotas y momentos inolvidables.</p>
+                        <div class="post-meta">
+                            <div class="meta-left">
+                                <button class="icon-btn like-btn liked" aria-pressed="true" data-count="45">❤ <span class="count">45</span></button>
+                                <button class="icon-btn comment-btn" data-comments="12">💬 <span class="count">12</span></button>
+                            </div>
+                            <div class="meta-right">
+                                <button class="icon-btn fav-btn favorited" aria-pressed="true">★ <span class="count">15</span></button>
+                            </div>
+                        </div>
+
+                        <!-- Sección de comentarios (oculta por defecto) -->
+                        <div class="comments-section" style="display: none;">
+                            <div class="comments-list">
+                                <!-- Comentarios prototipados -->
+                                <div class="comment-item">
+                                    <img src="imagenes/icono_perfil.png" alt="Usuario" class="comment-avatar">
+                                    <div class="comment-content">
+                                        <div class="comment-header">
+                                            <span class="comment-author">@historia_futbol</span>
+                                            <span class="comment-time">Hace 30 min</span>
+                                        </div>
+                                        <p class="comment-text">¡Qué buen artículo! El mundial del 74 fue épico.</p>
+                                    </div>
+                                </div>
+                                <div class="comment-item">
+                                    <img src="imagenes/icono_perfil.png" alt="Usuario" class="comment-avatar">
+                                    <div class="comment-content">
+                                        <div class="comment-header">
+                                            <span class="comment-author">@futbol_retro</span>
+                                            <span class="comment-time">Hace 2 horas</span>
+                                        </div>
+                                        <p class="comment-text">Las anécdotas que compartiste son increíbles, no las conocía.</p>
+                                    </div>
+                                </div>
+                                <div class="comment-item">
+                                    <img src="imagenes/icono_perfil.png" alt="Usuario" class="comment-avatar">
+                                    <div class="comment-content">
+                                        <div class="comment-header">
+                                            <span class="comment-author">@alemania_fan</span>
+                                            <span class="comment-time">Hace 4 horas</span>
+                                        </div>
+                                        <p class="comment-text">Ese mundial lo ganó mi selección, grandes recuerdos ⚽</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Formulario para nuevo comentario -->
+                            <div class="comment-form">
+                                <img src="imagenes/icono_perfil.png" alt="Tu foto" class="comment-avatar">
+                                <div class="comment-input-wrapper">
+                                    <textarea class="comment-input" placeholder="Escribe un comentario..." rows="2"></textarea>
+                                    <button class="btn-send-comment">Enviar</button>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -239,6 +383,7 @@
             </div>
         </section>
     </main>
+
 
     <footer class="site-footer">
         <div class="container"><p>Copyright &copy; 2025, Soy Mundialista</p></div>

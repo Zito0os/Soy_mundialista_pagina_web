@@ -61,8 +61,10 @@ document.addEventListener('DOMContentLoaded', () => {
     postsGrid && postsGrid.addEventListener('click', (e) => {
         const likeBtn = e.target.closest('.like-btn');
         const favBtn = e.target.closest('.fav-btn');
+        const commentBtn = e.target.closest('.comment-btn');
         if (likeBtn) toggleLike(likeBtn);
         if (favBtn) toggleFav(favBtn);
+        if (commentBtn) toggleComments(commentBtn);
     });
 
     // Toggle like
@@ -88,8 +90,119 @@ document.addEventListener('DOMContentLoaded', () => {
         let count = parseInt(countEl.textContent || '0', 10);
         const fav = btn.classList.toggle('favorited');
         btn.setAttribute('aria-pressed', fav ? 'true' : 'false');
-        if (fav) { count += 1; animatePulse(btn); } else { count = Math.max(0, count - 1); }
+        
+        // Marcar la tarjeta como favorita o no
+        const postCard = btn.closest('.post-card');
+        if (postCard) {
+            if (fav) {
+                postCard.dataset.isFavorite = 'true';
+                count += 1;
+                animatePulse(btn);
+                showToast('Agregado a favoritos ⭐');
+            } else {
+                postCard.dataset.isFavorite = 'false';
+                count = Math.max(0, count - 1);
+                showToast('Removido de favoritos');
+            }
+        }
+        
         countEl.textContent = count;
+    }
+
+    // Toggle comments section
+    function toggleComments(btn) {
+        const postCard = btn.closest('.post-card');
+        if (!postCard) return;
+        
+        const commentsSection = postCard.querySelector('.comments-section');
+        if (!commentsSection) return;
+
+        const isVisible = commentsSection.style.display !== 'none';
+        
+        if (isVisible) {
+            // Hide comments
+            commentsSection.style.display = 'none';
+        } else {
+            // Show comments
+            commentsSection.style.display = 'block';
+            // Scroll to comments smoothly
+            setTimeout(() => {
+                commentsSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 100);
+        }
+    }
+
+    // Handle comment submission
+    postsGrid && postsGrid.addEventListener('click', (e) => {
+        const sendBtn = e.target.closest('.btn-send-comment');
+        if (sendBtn) handleCommentSubmit(sendBtn);
+    });
+
+    function handleCommentSubmit(btn) {
+        const commentForm = btn.closest('.comment-form');
+        if (!commentForm) return;
+
+        const textarea = commentForm.querySelector('.comment-input');
+        const commentText = textarea.value.trim();
+
+        if (!commentText) {
+            showToast('Por favor escribe un comentario');
+            return;
+        }
+
+        // Get the post card and comments list
+        const postCard = btn.closest('.post-card');
+        const commentsList = postCard.querySelector('.comments-list');
+        const commentBtn = postCard.querySelector('.comment-btn');
+
+        // Create new comment element
+        const newComment = document.createElement('div');
+        newComment.className = 'comment-item';
+        newComment.style.opacity = '0';
+        newComment.innerHTML = `
+            <img src="imagenes/icono_perfil.png" alt="Usuario" class="comment-avatar">
+            <div class="comment-content">
+                <div class="comment-header">
+                    <span class="comment-author">@juan_perez</span>
+                    <span class="comment-time">Justo ahora</span>
+                </div>
+                <p class="comment-text">${escapeHtml(commentText)}</p>
+            </div>
+        `;
+
+        // Add comment to the list
+        commentsList.insertBefore(newComment, commentsList.firstChild);
+
+        // Animate the new comment
+        setTimeout(() => {
+            newComment.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+            newComment.style.opacity = '1';
+        }, 10);
+
+        // Update comment count
+        const countEl = commentBtn.querySelector('.count');
+        let currentCount = parseInt(commentBtn.dataset.comments || countEl.textContent || '0', 10);
+        currentCount += 1;
+        commentBtn.dataset.comments = currentCount;
+        countEl.textContent = currentCount;
+
+        // Clear textarea
+        textarea.value = '';
+
+        // Show success message
+        showToast('Comentario publicado ✓');
+
+        // Scroll to new comment
+        setTimeout(() => {
+            newComment.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }, 100);
+    }
+
+    // Escape HTML to prevent XSS
+    function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
     }
 
     // Pulse animation
@@ -115,10 +228,24 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function filterPosts(filter) {
         document.querySelectorAll('.post-card').forEach(card => {
-            const favCount = parseInt(card.querySelector('.fav-btn .count')?.textContent || '0', 10);
-            if (filter === 'all') card.style.display = '';
-            else if (filter === 'fav') card.style.display = favCount > 0 ? '' : 'none';
+            if (filter === 'all') {
+                card.style.display = '';
+            } else if (filter === 'fav') {
+                // Mostrar solo las publicaciones marcadas como favoritas
+                const isFavorite = card.dataset.isFavorite === 'true';
+                card.style.display = isFavorite ? '' : 'none';
+            }
         });
+        
+        // Mostrar mensaje si no hay favoritos
+        if (filter === 'fav') {
+            const visibleCards = Array.from(document.querySelectorAll('.post-card'))
+                .filter(card => card.style.display !== 'none');
+            
+            if (visibleCards.length === 0) {
+                showToast('No tienes publicaciones en favoritos');
+            }
+        }
     }
 
     // Change photo
