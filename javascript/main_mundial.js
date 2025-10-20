@@ -23,3 +23,7 @@ document.querySelectorAll('.barra').forEach(barra => {
     info.innerHTML = `<p>${ganador}</p><img src="${bandera}" alt="Bandera">`;
 });
 
+
+
+//DIFUMINADO
+

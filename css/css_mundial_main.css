@@ -147,114 +147,140 @@ h1::after {
 /* --- SECCIÓN DE GANADORES --- */
 .ganadores-section {
     text-align: center;
-    padding: 100px 0;
-    background: #f2f2f2;
-    transition: background 0.5s ease;
+    margin-top: 100px;
+    padding: 40px 20px;
 }
 
 .ganadores-section h2 {
-    font-size: 2.5rem;
-    margin-bottom: 60px;
-    color: #333;
-    font-weight: 700;
-    letter-spacing: 1px;
+    font-size: 2.2rem;
+    color: #0b2e59;
+    margin-bottom: 50px;
+    position: relative;
 }
 
-/* Contenedor de barras */
+.ganadores-section h2::after {
+    content: "";
+    display: block;
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(90deg, #d4af37, #f5d06f);
+    margin: 10px auto 0;
+    border-radius: 2px;
+}
+
 .ganadores-container {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr); /* 4 barras por fila */
-    gap: 60px; /* espacio entre barras */
-    justify-items: center; /* centrar cada barra en su celda */
-    margin: 0 auto;
-    max-width: 1000px; /* opcional para centrar todo el grid */
-    overflow: visible;
-    padding-bottom: 60px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
 }
 
+/* ====== BARRAS ====== */
 .barra {
     position: relative;
-    width: 140px;
-    height: 200px;
-    background: linear-gradient(180deg, #007bff, #0056b3);
-    border-radius: 20px;
-    display: flex;
-    justify-content: center;
-    align-items: flex-end;
-    cursor: pointer;
-    overflow: visible;
-    transition: transform 0.4s ease, box-shadow 0.4s ease;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
-    z-index: 1;
-}
-
-/* Hover: más ancha y más alta solo visual */
-.barra:hover {
-    transform: scaleY(1.6) scaleX(1.5);
-    z-index: 10;
-    box-shadow: 0 12px 30px rgba(0,0,0,0.35);
-}
-
-/* Contenedor de info (no escala) */
-.info-container {
-    position: absolute;
-    top: 0; /* referencia desde el top de la barra original */
-    left: 50%;
-    transform: translateX(-50%);
-    width: 100%;
-    text-align: center;
-    pointer-events: none; /* para que no interfiera con hover */
-}
-
-/* Año siempre visible */
-.anio {
-    font-weight: bold;
-    font-size: 1.6rem;
-    color: white;
-    display: block;
-    margin-top: 10px;
-    transition: opacity 0.3s ease;
-}
-
-/* Info ganador encima */
-.info-ganador {
-    opacity: 0;
-    font-weight: 700;
-    font-size: 1rem;
-    margin-bottom: 5px;
+    width: 200px;
+    height: 25vh; /* 🔹 más pequeña por defecto */
+    background: linear-gradient(135deg, #0b2e59, #163d73);
+    border-radius: 15px;
     color: #fff;
+    cursor: pointer;
+    transition: transform 0.4s ease, box-shadow 0.4s ease, width 0.4s ease, height 0.4s ease;
+    overflow: hidden;
+}
+
+.barra img{
+
+    width: 5vh;
+    
+}
+
+.barra:hover {
+    transform: scale(1.20);
+    width: 270px; /* 🔹 más ancha al hover */
+    height: 170px; /* 🔹 más alta al hover */
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    z-index: 10;
+}
+
+/* Contenedor interno */
+.info-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Año */
+.anio {
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* Información del ganador */
+/* Información del ganador */
+.info-ganador {
+    position: absolute;
+    top: 50%;              /* 🔹 Centra verticalmente */
+    left: 50%;             /* 🔹 Centra horizontalmente */
+    transform: translate(-50%, -50%); /* 🔹 Centrado perfecto */
+    opacity: 0;
+    text-align: center;
     transition: opacity 0.4s ease, transform 0.4s ease;
 }
 
+.info-ganador p {
+    font-weight: 700;
+    margin-bottom: 8px;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
 .info-ganador img {
-    width: 50px;
-    margin-top: 5px;
+    width: 45px;
+    height: 28px;
+    object-fit: cover;
     border-radius: 5px;
 }
 
-/* Hover: mostrar info-ganador */
-.barra:hover .anio {
-    opacity: 0;
-}
 
+
+/* Hover: mostrar info */
 .barra:hover .info-ganador {
     opacity: 1;
-    transform: translateY(-10px); /* aparece justo arriba del recuadro */
+    transform: translate(-50%, -50%) scale(1.05); /* 🔹 Pequeño zoom elegante */
 }
 
 
 
-/* Ajuste responsive: 2 por fila en pantallas medianas, 1 en pequeñas */
-@media (max-width: 1000px) {
-    .ganadores-container {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 40px;
+.barra:hover .anio {
+    transform: translateY(-40px);
+    opacity: 0; /* 🔹 Oculta totalmente el texto del año */
+    visibility: hidden; /* 🔹 Lo saca del flujo visual */
+}
+
+
+/*Difuminado*/
+
+
+
+
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 900px) {
+    .barra {
+        width: 45%;
+        height: 80px;
     }
-}
 
-@media (max-width: 600px) {
-    .ganadores-container {
-        grid-template-columns: 1fr;
-        gap: 30px;
+    .barra:hover {
+        width: 60%;
+        height: 150px;
     }
 }
