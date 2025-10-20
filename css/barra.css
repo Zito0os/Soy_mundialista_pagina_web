@@ -731,3 +731,23 @@ footer {
 .notif-text .title { font-weight: 700; }
 .notif-text .desc { color: var(--text); opacity: .9; }
 .notif-text .time { color: var(--text); opacity: .6; font-size: .85rem; }
+
+/* Accesibilidad: skip link visible al enfocar */
+.skip-link{
+    position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden
+}
+.skip-link:focus{left:12px;top:12px;width:auto;height:auto;background:#111;color:#fff;padding:10px 12px;border-radius:8px;z-index:2000;outline:2px solid #fff}
+
+/* ===== Modos de accesibilidad ===== */
+/* Modo daltónico: paleta con mayor contraste y menos dependencia del tono */
+body.daltonico{
+    --primary:#1b4f72; --accent:#2e86c1; --danger:#8a1c1c;
+    --bg:#ffffff; --text:#0a0a0a; --header-bg:#0a1a50; --header-text:#ffffff;
+    --panel-bg:#f0f2f6; --card-bg:#f9f9f9; --card-border:#9aa4b2; --posicion-bg:rgba(0,0,0,0.06);
+}
+/* Alto contraste: blancos/negros marcados */
+body.alto-contraste{
+    --bg:#000 !important; --text:#fff !important; --header-bg:#000 !important; --header-text:#fff !important;
+    --panel-bg:#000 !important; --card-bg:#000 !important; --card-border:#fff !important; --posicion-bg:rgba(255,255,255,0.12) !important;
+}
+body.alto-contraste *{outline-color:#fff}

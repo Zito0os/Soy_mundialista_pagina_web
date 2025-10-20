@@ -1,17 +1,17 @@
-// perfil menú desplegable
+// perfil menú desplegable (si existe en la página)
 const perfilIcon = document.querySelector('.perfil-icon');
 const perfilMenu = document.querySelector('.perfil-menu');
-
-perfilIcon.addEventListener('click', () => {
-    perfilMenu.style.display = perfilMenu.style.display === 'block' ? 'none' : 'block';
-});
-
-// Cerrar el menú si se hace clic fuera
-document.addEventListener('click', (e) => {
-    if (!perfilIcon.contains(e.target) && !perfilMenu.contains(e.target)) {
-        perfilMenu.style.display = 'none';
-    }
-});
+if (perfilIcon && perfilMenu) {
+    perfilIcon.addEventListener('click', () => {
+        perfilMenu.style.display = perfilMenu.style.display === 'block' ? 'none' : 'block';
+    });
+    // Cerrar el menú si se hace clic fuera
+    document.addEventListener('click', (e) => {
+        if (!perfilIcon.contains(e.target) && !perfilMenu.contains(e.target)) {
+            perfilMenu.style.display = 'none';
+        }
+    });
+}
 
 
 
@@ -36,24 +36,27 @@ if(buscarBtn && panelBusqueda && cerrarBusqueda && inputBusqueda){
 }
 
 
-//blur fondconst buscarBtn = document.getElementById("buscar-btn");
+// blur fondo del buscador (si existen los elementos)
 const overlayBlur = document.getElementById("overlay-blur");
+if (buscarBtn && panelBusqueda && overlayBlur) {
+    buscarBtn.addEventListener("click", () => {
+        panelBusqueda.classList.add("show");
+        overlayBlur.classList.add("show");
+    });
 
-buscarBtn.addEventListener("click", () => {
-    panelBusqueda.classList.add("show");
-    overlayBlur.classList.add("show");
-});
+    if (cerrarBusqueda) {
+        cerrarBusqueda.addEventListener("click", () => {
+            panelBusqueda.classList.remove("show");
+            overlayBlur.classList.remove("show");
+        });
+    }
 
-cerrarBusqueda.addEventListener("click", () => {
-    panelBusqueda.classList.remove("show");
-    overlayBlur.classList.remove("show");
-});
-
-// Cerrar también si el usuario hace clic fuera del panel
-overlayBlur.addEventListener("click", () => {
-    panelBusqueda.classList.remove("show");
-    overlayBlur.classList.remove("show");
-});
+    // Cerrar también si el usuario hace clic fuera del panel
+    overlayBlur.addEventListener("click", () => {
+        panelBusqueda.classList.remove("show");
+        overlayBlur.classList.remove("show");
+    });
+}
 
 // NOTIFICACIONES LATERALES (auto-inyección si falta en la página)
 document.addEventListener('DOMContentLoaded', () => {
@@ -278,6 +281,183 @@ document.addEventListener('click', (e) => {
 
     // por si la página ya está cargada antes de insertar el script
     window.addEventListener('load', closeAllMenus);
+})();
+
+
+// ===== ACCESIBILIDAD (TTS, daltónico, alto contraste) + I18N simple =====
+(function(){
+    const LS = window.localStorage;
+
+    function ensureMainAndSkipLink(){
+        let mainEl = document.querySelector('main');
+        if (mainEl && !mainEl.id) mainEl.id = 'main';
+        if (!document.querySelector('.skip-link')){
+            const skip = document.createElement('a');
+            skip.href = '#main';
+            skip.className = 'skip-link';
+            skip.textContent = 'Saltar al contenido';
+            document.body.insertBefore(skip, document.body.firstChild);
+        }
+    }
+
+    function applyToggleFromLS(key, className){
+        // ya no se usan modos visuales persistentes
+        return;
+    }
+
+    function insertAccButtons(){
+        let acciones = document.querySelector('.acciones');
+        if (!acciones){
+            const header = document.querySelector('header.navbar');
+            if (!header) return null;
+            acciones = document.createElement('div');
+            acciones.className = 'acciones';
+            header.appendChild(acciones);
+        }
+        // TTS
+        if (!document.getElementById('tts-btn')){
+            const ttsBtn = document.createElement('button');
+            ttsBtn.className = 'btn-icon';
+            ttsBtn.id = 'tts-btn';
+            ttsBtn.title = 'Leer página';
+            ttsBtn.setAttribute('aria-label','Leer página');
+            ttsBtn.innerHTML = '<span style="font-size:18px;line-height:1">🔊</span>';
+            acciones.insertBefore(ttsBtn, acciones.firstChild);
+        }
+        // Se eliminaron los botones de daltónico y alto contraste
+        return acciones;
+    }
+
+    function wireAccButtons(){
+        // TTS
+        const ttsBtn = document.getElementById('tts-btn');
+        if (ttsBtn){
+            const synth = window.speechSynthesis;
+            function getText(){
+                const sel = window.getSelection();
+                const s = sel && sel.toString().trim();
+                if (s) return s;
+                const main = document.getElementById('main') || document.body;
+                return (main.innerText || '').replace(/\s+/g,' ').trim().slice(0,8000);
+            }
+            ttsBtn.addEventListener('click', () => {
+                if (!('speechSynthesis' in window)) { alert('Tu navegador no soporta lectura de voz.'); return; }
+                if (synth.speaking) { synth.cancel(); return; }
+                const u = new SpeechSynthesisUtterance(getText());
+                const lang = (LS.getItem('lang') || 'es');
+                u.lang = lang === 'en' ? 'en-US' : lang === 'fr' ? 'fr-FR' : 'es-ES';
+                synth.speak(u);
+            });
+        }
+        // Atajo de teclado solo para lectura
+        document.addEventListener('keydown', (e) => {
+            if (e.altKey && e.shiftKey && e.key.toLowerCase() === 'l') ttsBtn?.click();
+        });
+    }
+
+    const I18N = {
+        es: {
+            'skip': 'Saltar al contenido',
+            'nav.worldcups': 'Mundiales',
+            'nav.posts': 'Publicaciones',
+            'nav.legends': 'Leyendas',
+            'nav.login': 'Inicio sesión /Registrarse',
+            'nav.search.title': '¿Qué estás buscando?',
+            'search.placeholder': 'Escribe aquí tu búsqueda...',
+            'nav.mode.title': 'Modo claro/oscuro',
+            'perfil.profile': 'Perfil',
+            'perfil.notifications': 'Notificaciones',
+            'perfil.myPosts': 'Publicaciones',
+            'perfil.admin': 'Admin',
+            'perfil.logout': 'Cerrar sesión',
+        },
+        en: {
+            'skip': 'Skip to content',
+            'nav.worldcups': 'World Cups',
+            'nav.posts': 'Posts',
+            'nav.legends': 'Legends',
+            'nav.login': 'Sign in / Sign up',
+            'nav.search.title': 'What are you looking for?',
+            'search.placeholder': 'Type your search here...',
+            'nav.mode.title': 'Light/Dark mode',
+            'perfil.profile': 'Profile',
+            'perfil.notifications': 'Notifications',
+            'perfil.myPosts': 'My posts',
+            'perfil.admin': 'Admin',
+            'perfil.logout': 'Log out',
+        },
+        fr: {
+            'skip': 'Aller au contenu',
+            'nav.worldcups': 'Coupes du monde',
+            'nav.posts': 'Publications',
+            'nav.legends': 'Légendes',
+            'nav.login': 'Se connecter / S’inscrire',
+            'nav.search.title': 'Que cherchez-vous ? ',
+            'search.placeholder': 'Tapez votre recherche ici...',
+            'nav.mode.title': 'Mode clair/sombre',
+            'perfil.profile': 'Profil',
+            'perfil.notifications': 'Notifications',
+            'perfil.myPosts': 'Mes publications',
+            'perfil.admin': 'Admin',
+            'perfil.logout': 'Se déconnecter',
+        }
+    };
+
+    function currentLang(){ try { return LS.getItem('lang') || 'es'; } catch { return 'es'; } }
+    function t(key, lang=currentLang()){ return (I18N[lang] && I18N[lang][key]) || (I18N.es[key] || key); }
+    function applyLang(lang=currentLang()){
+        // data-i18n
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+            const key = el.getAttribute('data-i18n');
+            const text = t(key, lang);
+            if (text) el.textContent = text;
+        });
+        document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+            const key = el.getAttribute('data-i18n-placeholder');
+            const text = t(key, lang);
+            if (text) el.setAttribute('placeholder', text);
+        });
+        // Navbar comunes
+        const wc = document.querySelector('a.menu-item[href="Mundial_main.html"]');
+        if (wc) wc.textContent = t('nav.worldcups', lang);
+        const posts = document.querySelector('a.menu-item[href="publicaciones_main.html"]');
+        if (posts) posts.textContent = t('nav.posts', lang);
+        const legends = document.querySelector('a.menu-item[href="leyendas.html"]');
+        if (legends) legends.textContent = t('nav.legends', lang);
+        const login = document.querySelector('a.login');
+        if (login) login.textContent = t('nav.login', lang);
+        // Search
+        const searchTitle = document.querySelector('#panel-busqueda .busqueda-header span');
+        if (searchTitle) searchTitle.textContent = t('nav.search.title', lang);
+        const input = document.getElementById('input-busqueda');
+        if (input) input.setAttribute('placeholder', t('search.placeholder', lang));
+        const modoBtnEl = document.getElementById('modo-btn');
+        if (modoBtnEl) modoBtnEl.title = t('nav.mode.title', lang);
+        // Skip link
+        const skip = document.querySelector('.skip-link');
+        if (skip) skip.textContent = t('skip', lang);
+    }
+
+    function wireLanguageMenu(){
+        const items = document.querySelectorAll('.idioma-menu a');
+        items.forEach(a => {
+            a.addEventListener('click', (e) => {
+                e.preventDefault();
+                const txt = (a.textContent || '').toLowerCase();
+                const lang = txt.includes('ingl') ? 'en' : txt.includes('franc') ? 'fr' : 'es';
+                try { LS.setItem('lang', lang); } catch {}
+                applyLang(lang);
+            });
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        ensureMainAndSkipLink();
+        insertAccButtons();
+        wireAccButtons();
+        applyLang(currentLang());
+        wireLanguageMenu();
+    });
 })();
 
 
