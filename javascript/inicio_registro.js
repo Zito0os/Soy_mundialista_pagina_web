@@ -10,6 +10,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Utilidades para mensajes de error/success
   const createErrorEl = () => {
+    // Crea y retorna un elemento <small> para mostrar mensajes de error.
     const el = document.createElement("small");
     el.className = "error-text";
     el.setAttribute("aria-live", "polite");
@@ -17,6 +18,7 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   const showError = (input, message) => {
+    // Muestra un mensaje de error junto al input correspondiente y marca el campo como inválido.
     if (!input) return false;
     input.classList.remove("input-valid");
     input.classList.add("input-error");
@@ -33,6 +35,7 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   const clearError = (input, markValid = true) => {
+    // Limpia el mensaje de error de un input y opcionalmente lo marca como válido.
     if (!input) return true;
     input.classList.remove("input-error");
     if (markValid) input.classList.add("input-valid");
@@ -46,10 +49,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Validadores
   const isEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test((v || "").trim());
+    // Valida si el valor es un email válido.
   const hasMinLen = (v, n) => (v || "").trim().length >= n;
+    // Valida si el valor tiene una longitud mínima.
   const lettersSpaces = (v) => /^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ\s'.-]{2,60}$/.test((v || "").trim());
+    // Valida si el valor contiene solo letras y espacios.
 
   const validateEdad12 = (dateStr) => {
+    // Valida que la fecha de nacimiento corresponda a una edad mínima de 12 años.
     if (!dateStr) return { ok: false, msg: "Selecciona tu fecha de nacimiento" };
     const fecha = new Date(dateStr);
     if (Number.isNaN(fecha.getTime())) return { ok: false, msg: "Fecha inválida" };
@@ -61,6 +68,7 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   const validateFile = (file) => {
+    // Valida el archivo de imagen subido (tipo y tamaño).
     if (!file) return { ok: false, msg: "Selecciona una imagen" };
     const allowed = ["image/jpeg", "image/png", "image/webp", "image/gif"];
     const maxMB = 2;
@@ -79,12 +87,14 @@ document.addEventListener("DOMContentLoaded", () => {
     const loginPass = formLogin.querySelector('input[type="password"]');
 
     const validateLoginEmail = () => {
+      // Valida el campo de email en el formulario de login.
       if (!loginEmail || !loginEmail.value) return showError(loginEmail, "Ingresa tu correo");
       if (!isEmail(loginEmail.value)) return showError(loginEmail, "Correo inválido");
       return clearError(loginEmail);
     };
 
     const validateLoginPass = () => {
+      // Valida el campo de contraseña en el formulario de login.
       if (!loginPass || !loginPass.value) return showError(loginPass, "Ingresa tu contraseña");
       if (!hasMinLen(loginPass.value, 8)) return showError(loginPass, "Mínimo 8 caracteres");
       return clearError(loginPass);
@@ -92,11 +102,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Eventos en tiempo real
     ["input", "blur"].forEach((ev) => {
+      // Asocia validaciones en tiempo real a los campos de login.
       if (loginEmail) loginEmail.addEventListener(ev, validateLoginEmail);
       if (loginPass) loginPass.addEventListener(ev, validateLoginPass);
     });
 
     formLogin.addEventListener("submit", (e) => {
+      // Valida los campos al enviar el formulario de login.
       const okEmail = validateLoginEmail();
       const okPass = validateLoginPass();
       if (!okEmail || !okPass) e.preventDefault();
@@ -115,39 +127,46 @@ document.addEventListener("DOMContentLoaded", () => {
     const pass = formRegistro.querySelector('input[name="contraseña"]');
 
     const validateNombre = () => {
+      // Valida el campo de nombre en el formulario de registro.
       if (!nombre || !nombre.value) return showError(nombre, "Ingresa tu nombre");
       if (!lettersSpaces(nombre.value)) return showError(nombre, "Solo letras y espacios (2-60)");
       return clearError(nombre);
     };
 
     const validateFecha = () => {
+      // Valida la fecha de nacimiento en el formulario de registro.
       const res = validateEdad12(fechaNacimiento && fechaNacimiento.value);
       return res.ok ? clearError(fechaNacimiento) : showError(fechaNacimiento, res.msg);
     };
 
     const validateFoto = () => {
+      // Valida el archivo de foto en el formulario de registro.
       const file = foto && foto.files && foto.files[0];
       const res = validateFile(file);
       return res.ok ? clearError(foto) : showError(foto, res.msg);
     };
 
     const validateSelect = (sel, msg) => {
+      // Valida que un campo select tenga un valor seleccionado.
       if (!sel || !sel.value) return showError(sel, msg || "Selecciona una opción");
       return clearError(sel);
     };
 
     const validateNoEmpty = (input, msg) => {
+      // Valida que un campo de texto no esté vacío.
       if (!input || !hasMinLen(input.value, 2)) return showError(input, msg || "Completa este campo");
       return clearError(input);
     };
 
     const validateCorreo = () => {
+      // Valida el campo de correo electrónico en el formulario de registro.
       if (!correo || !correo.value) return showError(correo, "Ingresa tu correo");
       if (!isEmail(correo.value)) return showError(correo, "Correo inválido");
       return clearError(correo);
     };
 
     const validatePass = () => {
+      // Valida el campo de contraseña en el formulario de registro.
       if (!pass || !pass.value) return showError(pass, "Crea una contraseña");
       if (!hasMinLen(pass.value, 8)) return showError(pass, "Mínimo 8 caracteres");
       return clearError(pass);

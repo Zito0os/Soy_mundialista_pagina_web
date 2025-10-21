@@ -2,6 +2,7 @@
 // Importante: no se crean elementos, solo se muestran/ocultan los que ya existen en el HTML.
 
 (function(){
+  // Módulo de manejo de publicaciones: carga perezosa y filtros por categoría
   'use strict';
 
   // Utilidades
@@ -9,6 +10,7 @@
     // Solo considerar tarjetas actualmente "filtradas" (display != 'none')
     const hidden = Array.from(container.querySelectorAll('.post-card.is-hidden'))
       .filter(el => el.style.display !== 'none');
+    // Muestra el siguiente grupo de tarjetas de publicaciones ocultas (lazy loading), quitando la clase 'is-hidden' hasta el batchSize indicado.
     hidden.slice(0, batchSize).forEach(el => el.classList.remove('is-hidden'));
     return hidden.length - batchSize; // restantes
   };
@@ -16,6 +18,7 @@
   const wireLoadMore = (btn, container) => {
     if(!btn || !container) return;
     btn.addEventListener('click', () => {
+      // Asocia el botón "Cargar más" para mostrar más publicaciones al hacer click, usando showNextBatch.
       const remaining = showNextBatch(container, 4);
       if(remaining <= 0) btn.setAttribute('disabled', 'true');
     });
@@ -26,6 +29,7 @@
     if(!container) return;
     const cards = Array.from(container.querySelectorAll('.post-card'))
       .filter(el => el.style.display !== 'none');
+    // Asegura que solo queden visibles exactamente N tarjetas de publicaciones; el resto se oculta con 'is-hidden'.
     cards.forEach((card, idx) => {
       if (idx < visible) card.classList.remove('is-hidden');
       else card.classList.add('is-hidden');
@@ -83,6 +87,7 @@
 
   // Inicialización
   document.addEventListener('DOMContentLoaded', () => {
+    // Inicializa la página de publicaciones: inyecta comentarios, configura lazy loading, scroll infinito y filtros al cargar el DOM.
     // Inyectar secciones de comentarios en todas las tarjetas existentes
     injectCommentsToAllCards();
 

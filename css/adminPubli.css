@@ -343,3 +343,65 @@ body.light-mode .admin-header,
 html:not(.dark) .admin-header {
     background: var(--bg);
 }
+
+/* ===== MODO OSCURO ===== */
+body.modo-oscuro .admin-header {
+    background: #161a22;
+    border: 1px solid #232836;
+}
+
+body.modo-oscuro .admin-header h1 {
+    color: #e7eaf0;
+}
+
+body.modo-oscuro .admin-filtros select {
+    background: #161a22;
+    border-color: #232836;
+    color: #e7eaf0;
+}
+
+body.modo-oscuro .pub-card {
+    background: #161a22;
+    border: 1px solid #232836;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.35);
+}
+
+body.modo-oscuro .pub-title {
+    color: #e7eaf0;
+}
+
+body.modo-oscuro .pub-desc,
+body.modo-oscuro .pub-meta {
+    color: #9aa3b2;
+}
+
+body.modo-oscuro .btn-editar {
+    background: #1f6feb;
+    border-color: rgba(255,255,255,0.1);
+}
+
+body.modo-oscuro .btn-editar:hover {
+    background: #1a61d0;
+    box-shadow: 0 6px 18px rgba(31,111,235,0.25);
+}
+
+body.modo-oscuro .btn-eliminar {
+    background: #161a22;
+    border-color: #ef4444;
+    color: #ef4444;
+}
+
+body.modo-oscuro .btn-eliminar:hover {
+    background: #ef4444;
+    color: #ffffff;
+}
+
+body.modo-oscuro .separador {
+    background: linear-gradient(90deg, transparent, #232836, transparent);
+}
+
+body.modo-oscuro .confirm-box {
+    background: #161a22;
+    border-color: #232836;
+    color: #e7eaf0;
+}

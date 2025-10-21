@@ -1,4 +1,5 @@
 const elements = document.querySelectorAll('main span, main img, main h2');
+// Observa elementos para animarlos cuando entran en el viewport (scroll reveal).
 const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -37,6 +38,7 @@ document.querySelectorAll('.barra').forEach(barra => {
     const nextBtn = wrapper.querySelector('.carousel-btn.next');
 
     // cantidad a desplazar por clic: ancho de un elemento (aprox.)
+    // Desplaza el carrusel de ganadores una posición a la izquierda o derecha.
     function scrollByItem(direction = 1) {
         const item = container.querySelector('.barra');
         if (!item) return;
@@ -49,6 +51,7 @@ document.querySelectorAll('.barra').forEach(barra => {
     if (nextBtn) nextBtn.addEventListener('click', () => scrollByItem(1));
 
     // desplazamiento con rueda: convertir rueda vertical en desplazamiento horizontal
+    // Permite desplazar el carrusel horizontalmente usando la rueda del mouse.
     container.addEventListener('wheel', (e) => {
         if (Math.abs(e.deltaY) < Math.abs(e.deltaX)) return; // permitir desplazamiento horizontal nativo si ya ocurre
         e.preventDefault();
@@ -57,6 +60,7 @@ document.querySelectorAll('.barra').forEach(barra => {
 
     // teclado
     container.setAttribute('tabindex', '0');
+    // Permite navegar el carrusel con las flechas del teclado.
     container.addEventListener('keydown', (e) => {
         if (e.key === 'ArrowRight') { e.preventDefault(); scrollByItem(1); }
         if (e.key === 'ArrowLeft') { e.preventDefault(); scrollByItem(-1); }
@@ -68,6 +72,7 @@ document.querySelectorAll('.barra').forEach(barra => {
     let scrollLeft = 0;
     let startTime = 0;
 
+    // Inicia el arrastre táctil del carrusel con el mouse.
     container.addEventListener('mousedown', (e) => {
         isDragging = false;
         startX = e.pageX - container.offsetLeft;
@@ -75,6 +80,7 @@ document.querySelectorAll('.barra').forEach(barra => {
         startTime = Date.now();
     });
 
+    // Actualiza la posición del carrusel durante el arrastre con el mouse.
     container.addEventListener('mousemove', (e) => {
         if (startTime === 0) return;
         
@@ -89,6 +95,7 @@ document.querySelectorAll('.barra').forEach(barra => {
         }
     });
 
+    // Finaliza el arrastre y elimina el estado de dragging.
     container.addEventListener('mouseup', () => {
         startTime = 0;
         setTimeout(() => {
@@ -97,6 +104,7 @@ document.querySelectorAll('.barra').forEach(barra => {
         }, 50);
     });
 
+    // Elimina el estado de dragging si el mouse sale del contenedor.
     container.addEventListener('mouseleave', () => {
         startTime = 0;
         container.classList.remove('dragging');
@@ -104,6 +112,7 @@ document.querySelectorAll('.barra').forEach(barra => {
     });
 
     // Prevenir clicks en enlaces solo cuando hubo drag
+    // Previene el click en enlaces si hubo arrastre (drag) en el carrusel.
     container.addEventListener('click', (e) => {
         if (isDragging) {
             e.preventDefault();

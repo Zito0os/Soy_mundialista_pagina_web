@@ -172,3 +172,58 @@
   /* Reduce la separación vertical para compactar en móvil */
   .form-publicacion .form-grid { gap: 1rem; }
 }
+
+/* ===== MODO OSCURO ===== */
+body.modo-oscuro .crear-publicacion .page-title {
+  color: #e7eaf0;
+}
+
+body.modo-oscuro .upload-group .upload-area {
+  background: #161a22;
+  border-color: #232836;
+}
+
+body.modo-oscuro .upload-group .upload-area:hover {
+  border-color: #1f6feb;
+  box-shadow: 0 8px 20px rgba(31,111,235,.25);
+}
+
+body.modo-oscuro .upload-placeholder {
+  color: #9aa3b2;
+}
+
+body.modo-oscuro .form-publicacion .campo input[type="text"],
+body.modo-oscuro .form-publicacion .campo textarea,
+body.modo-oscuro .form-publicacion .campo select {
+  background: #161a22;
+  border-color: #232836;
+  color: #e7eaf0;
+}
+
+body.modo-oscuro .form-publicacion .campo input:focus,
+body.modo-oscuro .form-publicacion .campo textarea:focus,
+body.modo-oscuro .form-publicacion .campo select:focus {
+  border-color: #1f6feb;
+  box-shadow: 0 0 0 4px rgba(31,111,235,.25);
+}
+
+body.modo-oscuro .btn-upload {
+  background: #161a22;
+  border-color: #232836;
+  color: #e7eaf0;
+}
+
+body.modo-oscuro .btn-upload:hover {
+  background: #1d2230;
+  box-shadow: 0 4px 12px rgba(0,0,0,.35);
+}
+
+body.modo-oscuro .btn-secondary {
+  background: #232836;
+  color: #e7eaf0;
+}
+
+body.modo-oscuro .btn-secondary:hover {
+  filter: brightness(1.15);
+  box-shadow: 0 6px 18px rgba(0,0,0,.35);
+}

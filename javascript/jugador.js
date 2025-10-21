@@ -1,4 +1,4 @@
-// ===== ANIMACIÓN DE NÚMEROS =====
+// Anima los números de estadísticas incrementando su valor hasta el objetivo.
 function animateNumbers() {
     const statNumbers = document.querySelectorAll('.stat-number');
     
@@ -22,7 +22,7 @@ function animateNumbers() {
     });
 }
 
-// ===== ANIMACIÓN DE BARRAS DE PROGRESO =====
+// Anima las barras de progreso de estadísticas expandiendo su ancho hasta el valor objetivo.
 function animateProgressBars() {
     const bars = document.querySelectorAll('.stat-bar');
     
@@ -34,7 +34,7 @@ function animateProgressBars() {
     });
 }
 
-// ===== ANIMACIÓN AL HACER SCROLL =====
+// Observa elementos con animaciones al hacer scroll y activa animaciones cuando son visibles.
 function handleScrollAnimations() {
     const elements = document.querySelectorAll('.animate-on-scroll');
     
@@ -59,7 +59,7 @@ function handleScrollAnimations() {
     });
 }
 
-// ===== INICIALIZAR AL CARGAR =====
+// Inicializa las animaciones y el efecto parallax al cargar el DOM.
 document.addEventListener('DOMContentLoaded', () => {
     handleScrollAnimations();
     

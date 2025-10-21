@@ -15,7 +15,7 @@
   const btnCancelar = document.getElementById('btnCancelar');
   const toast = document.getElementById('toast');
 
-  // Utilidad: mostrar un mensaje ligero
+  // Muestra un mensaje temporal tipo toast en la interfaz para notificar al usuario.
   function showToast(message, ms = 2600) {
     if (!toast) return;
     toast.textContent = message;
@@ -50,12 +50,13 @@
     }
   });
 
-  // Vista previa al seleccionar archivo
+  // Evento: Al seleccionar un archivo, genera la vista previa de la imagen.
   inputFile?.addEventListener('change', () => {
     const file = inputFile.files?.[0];
     if (file) handlePreview(file);
   });
 
+  // Genera la vista previa de la imagen seleccionada, validando el tipo de archivo.
   function handlePreview(file) {
     if (!file || !previewImg) return;
     const valid = /^image\//.test(file.type);
@@ -73,13 +74,13 @@
     reader.readAsDataURL(file);
   }
 
-  // Cancelar: regresar a la lista de publicaciones
+  // Evento: Al hacer clic en Cancelar, regresa a la lista de publicaciones.
   btnCancelar?.addEventListener('click', () => {
     // Usa una ruta relativa existente en el proyecto
     window.location.href = 'publicaciones_main.html';
   });
 
-  // Validación y simulación de publicación
+  // Evento: Al enviar el formulario, valida los campos requeridos y simula la creación de la publicación.
   form?.addEventListener('submit', e => {
     e.preventDefault();
 

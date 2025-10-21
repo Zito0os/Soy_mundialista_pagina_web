@@ -119,3 +119,51 @@
   outline: 2px solid #52a3ff;
   outline-offset: 2px;
 }
+
+/* ===== MODO OSCURO ===== */
+body.modo-oscuro .section-title {
+  color: #e7eaf0;
+}
+
+body.modo-oscuro .section-sep {
+  border-top-color: #232836;
+}
+
+body.modo-oscuro .form-banner.success {
+  background: #064e3b;
+  color: #34d399;
+  border-color: #059669;
+}
+
+body.modo-oscuro .form-banner.error {
+  background: #7f1d1d;
+  color: #fca5a5;
+  border-color: #dc2626;
+}
+
+body.modo-oscuro .form-categorias .campo input[type="text"],
+body.modo-oscuro .form-categorias .campo select {
+  background: #161a22;
+  border-color: #232836;
+  color: #e7eaf0;
+}
+
+body.modo-oscuro .form-categorias .campo input[type="text"]:focus,
+body.modo-oscuro .form-categorias .campo select:focus {
+  border-color: #1f6feb;
+  box-shadow: 0 0 0 4px rgba(31,111,235,.25);
+}
+
+body.modo-oscuro .field-msg.error {
+  color: #fca5a5;
+}
+
+body.modo-oscuro .crear-page.crear-categorias .btn-primary {
+  background: linear-gradient(135deg, #1f6feb, #1a61d0);
+  border-color: rgba(255,255,255,0.1);
+  box-shadow: 0 6px 16px rgba(31,111,235,0.25);
+}
+
+body.modo-oscuro .crear-page.crear-categorias .btn-primary:hover {
+  box-shadow: 0 10px 24px rgba(31,111,235,0.35);
+}

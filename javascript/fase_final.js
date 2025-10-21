@@ -27,6 +27,7 @@ const modal = document.getElementById('modalKO');
 const closeBtn = modal.querySelector('[data-close]');
 const content = document.getElementById('contenidoKO');
 
+// Renderiza el bracket de la fase final, creando columnas y partidos por ronda.
 function renderKO() {
   grid.innerHTML = '';
   Object.entries(FASE).forEach(([ronda, partidos]) => {
@@ -52,6 +53,7 @@ function renderKO() {
   });
 }
 
+// Abre el modal mostrando las estadísticas demo del partido seleccionado.
 function openModal(m) {
   modal.classList.remove('oculto');
   modal.setAttribute('aria-hidden', 'false');
@@ -74,6 +76,7 @@ function openModal(m) {
 closeBtn.addEventListener('click', closeModal);
 modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
 
+// Cierra el modal de estadísticas de partido.
 function closeModal(){
   modal.classList.add('oculto');
   modal.setAttribute('aria-hidden', 'true');

@@ -12,11 +12,11 @@
 }
 
 body.modo-oscuro {
-    --input-bg: #0b234a;
-    --input-border: #24406f;
-    --input-focus: #667eea;
-    --upload-bg: #071033;
-    --upload-border: #24406f;
+    --input-bg: #161a22;
+    --input-border: #232836;
+    --input-focus: #1f6feb;
+    --upload-bg: #0f1115;
+    --upload-border: #232836;
 }
 
 /* Page container */

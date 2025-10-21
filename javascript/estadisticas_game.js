@@ -1,4 +1,4 @@
-// Lee parámetros del URL para poblar la vista
+// Obtiene los parámetros de la URL para poblar la vista de estadísticas del partido.
 function getParams(){
   const p = new URLSearchParams(location.search);
   return {
@@ -12,6 +12,7 @@ function getParams(){
   };
 }
 
+// Renderiza la información del partido y las métricas en la página usando los parámetros obtenidos.
 function render(){
   const {a,b,r,fecha,hora,estadio,liga} = getParams();
   // Solo actualizamos textos; las banderas quedan fijas en HTML
@@ -53,7 +54,7 @@ function render(){
 
 window.addEventListener('DOMContentLoaded', render);
 
-// Convierte '56%' o '19' a número comparable
+// Convierte un valor de string (como '56%' o '19') a un número para comparación de métricas.
 function parseVal(v){
   if(typeof v !== 'string') return Number(v);
   if(v.endsWith('%')) return Number(v.replace('%',''));

@@ -154,21 +154,21 @@ body.modo-oscuro .posts-header,
 body.modo-oscuro .posts-filter,
 body.modo-oscuro .chip,
 body.modo-oscuro .chip:hover {
-    color: var(--header-text, #e6eefc);
+    color: #e7eaf0;
 }
 
 body.modo-oscuro .chip {
-    background: rgba(255,255,255,0.02);
-    border-color: rgba(255,255,255,0.08);
-    color: rgba(255,255,255,0.9);
+    background: #1d2230;
+    border-color: #232836;
+    color: #e7eaf0;
     box-shadow: none;
 }
 
 body.modo-oscuro .chip.active {
-    background: linear-gradient(90deg, var(--primary, #667eea), var(--accent, #764ba2));
-    color: #fff;
+    background: linear-gradient(90deg, #1f6feb, #1a61d0);
+    color: #ffffff;
     border: 0;
-    box-shadow: 0 8px 22px rgba(102,126,234,0.18);
+    box-shadow: 0 8px 22px rgba(31,111,235,0.25);
 }
 
 /* Posts grid on perfil */
@@ -413,37 +413,40 @@ body.modo-oscuro .chip.active {
 
 /* Dark mode adjustments for comments */
 body.modo-oscuro .comments-section {
-    border-top-color: rgba(255,255,255,0.08);
+    border-top-color: #232836;
 }
 
 body.modo-oscuro .comment-item {
-    background: rgba(255,255,255,0.03);
+    background: #1d2230;
+    border: 1px solid #232836;
 }
 
 body.modo-oscuro .comment-item:hover {
-    background: rgba(255,255,255,0.06);
+    background: #24304a;
 }
 
 body.modo-oscuro .comment-form {
-    background: rgba(255,255,255,0.03);
+    background: #1d2230;
+    border: 1px solid #232836;
 }
 
 body.modo-oscuro .comment-form:focus-within {
-    background: rgba(255,255,255,0.06);
+    background: #24304a;
+    border-color: #1f6feb;
 }
 
 body.modo-oscuro .comment-input {
-    background: rgba(255,255,255,0.05);
-    border-color: rgba(255,255,255,0.1);
-    color: rgba(255,255,255,0.9);
+    background: #161a22;
+    border-color: #232836;
+    color: #e7eaf0;
 }
 
 body.modo-oscuro .comment-input:focus {
-    border-color: var(--primary);
+    border-color: #1f6feb;
 }
 
 body.modo-oscuro .comment-text {
-    color: rgba(255,255,255,0.85);
+    color: #e7eaf0;
 }
 
 /* Responsive adjustments for comments */

@@ -4,10 +4,16 @@
     --card-hover-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
     --transition-smooth: all 0.4s cubic-bezier(0.2, 0.9, 0.3, 1);
     --transition-bounce: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    --leyenda-bg: #ffffff;
+    --leyenda-text: #0f172a;
+    --leyenda-border: #e5e7eb;
 }
 
 body.modo-oscuro {
-    --hero-bg: #000a33; /* Azul más oscuro para modo oscuro */
+    --hero-bg: #0b234a;
+    --leyenda-bg: #161a22;
+    --leyenda-text: #e7eaf0;
+    --leyenda-border: #232836;
 }
 
 /* ===== HERO SECTION ===== */
@@ -302,13 +308,29 @@ body.modo-oscuro {
 
 .player-stats {
     font-size: 1rem;
-    color: #6b7280; /* Color gris específico */
+    color: #6b7280;
     font-weight: 600;
 }
 
 /* Para modo oscuro también */
 body.modo-oscuro .player-stats {
-    color: #9ca3af; /* Gris más claro para modo oscuro */
+    color: #9aa3b2;
+}
+
+body.modo-oscuro .leyenda-card {
+    background: var(--leyenda-bg);
+    border-color: var(--leyenda-border);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+}
+
+body.modo-oscuro .leyenda-card.champion {
+    border-color: #ffd700;
+}
+
+body.modo-oscuro .player-name,
+body.modo-oscuro .card-content h3,
+body.modo-oscuro .card-content p {
+    color: var(--leyenda-text);
 }
 
 /* Overlay */

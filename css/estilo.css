@@ -462,17 +462,18 @@ body {
 
 /* ===== MODO OSCURO ===== */
 /* Ya manejado por variables globales en barra.css. Aquí solo ajustes finos si aplica */
-/* Fondo general gris en modo oscuro */
-body.modo-oscuro { --bg: #161622; --divider: #161622; background: #12121c; }
-/* Secciones de fondo deben respetar el gris */
-body.modo-oscuro #Mundiales { background: #12121c; }
-body.modo-oscuro .Articulo_secundario { background: var(--card); color: var(--text); }
-/* Contenedor principal más oscuro en modo oscuro */
-body.modo-oscuro #Articulo_principal { background: #010920; color: #fff; }
-/* Botón en modo oscuro: gradiente más profundo */
+/* Fondo general en modo oscuro */
+body.modo-oscuro { --bg: #0f1115; --divider: #232836; background: #0d1016; }
+/* Secciones de fondo deben respetar el oscuro */
+body.modo-oscuro #Mundiales { background: #0d1016; }
+body.modo-oscuro .Articulo_secundario { background: #161a22; color: #e7eaf0; border: 1px solid #232836; }
+/* Contenedor principal en modo oscuro */
+body.modo-oscuro #Articulo_principal { background: #161a22; color: #e7eaf0; border: 1px solid #232836; }
+/* Botón en modo oscuro: gradiente azul estándar */
 body.modo-oscuro #Articulo_principal button {
-    background: linear-gradient(135deg, #1f4db8, #1a6bb3);
-    border-color: rgba(255,255,255,0.18);
+    background: linear-gradient(135deg, #1f6feb, #1a61d0);
+    border-color: rgba(255,255,255,0.1);
+    color: #ffffff;
 }
 
 

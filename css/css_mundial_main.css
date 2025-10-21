@@ -11,13 +11,13 @@
 
 /* ====== Overrides modo oscuro (AZULADOS/NEGROS) ====== */
 body.modo-oscuro{
-    --main-bg: linear-gradient(180deg, #0d111a 0%, #0a0f18 100%);
+    --main-bg: linear-gradient(180deg, #0d1016 0%, #0a0c11 100%);
     --page-text: #e7eaf0;
     --heading: #5ea8ff;
-    --text-muted: #cbd5e1;
-    --text-muted-2: #b6c2d6;
-    --bar-gradient: linear-gradient(135deg, #0e2750, #102a59);
-    --carousel-btn-bg: rgba(24,40,80,0.9);
+    --text-muted: #9aa3b2;
+    --text-muted-2: #9aa3b2;
+    --bar-gradient: linear-gradient(135deg, #1f6feb, #1a61d0);
+    --carousel-btn-bg: rgba(22,26,34,0.9);
 }
 
 /* ====== ESTILO GENERAL ====== */

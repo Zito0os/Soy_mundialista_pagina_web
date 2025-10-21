@@ -18,6 +18,7 @@ const anioSelect = document.getElementById('anio-select');
 const formFiltros = document.getElementById('form-filtros');
 let filtrosSubmitted = false;
 
+// Llena el selector de sedes con las opciones disponibles.
 function poblarSedes() {
     if (!sedeSelect) return;
     sedeSelect.innerHTML = '<option value="">Selecciona una sede</option>';
@@ -29,6 +30,7 @@ function poblarSedes() {
     });
 }
 
+// Llena el selector de años según la sede seleccionada.
 function poblarAnios(sede) {
     if (!anioSelect) return;
     anioSelect.innerHTML = '<option value="">Selecciona un año</option>';
@@ -86,6 +88,7 @@ if (buscarBoton) {
     // no mostrar errores por defecto
 }
 
+// Actualiza el estado visual de los errores en los campos del formulario de filtros.
 function actualizarErrores({ force = false } = {}) {
     if (!formFiltros) return;
     const labels = formFiltros.querySelectorAll('label');
@@ -139,6 +142,7 @@ const imgCount = document.querySelectorAll('.grande img').length;
 let currentIndex = 0;
 const visible = 4;
 
+// Posiciona el carrusel de imágenes en el índice especificado.
 function setCarouselPosition(index) {
     if (!grande) return;
     const operacion = index * (-100 / visible);

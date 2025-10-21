@@ -8,8 +8,8 @@
 }
 
 body.modo-oscuro {
-    --gradient-primary: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
-    --gradient-secondary: linear-gradient(135deg, #134e5e 0%, #71b280 100%);
+    --gradient-primary: linear-gradient(135deg, #1f6feb 0%, #1a61d0 100%);
+    --gradient-secondary: linear-gradient(135deg, #21c996 0%, #1aa876 100%);
 }
 
 /* ===== CONTENEDOR PRINCIPAL ===== */

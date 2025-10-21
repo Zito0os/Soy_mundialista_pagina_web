@@ -1,5 +1,6 @@
 // Validaciones con mensajes CSS (inline) y banners animados; Crear y Editar son independientes
 (function(){
+  // Muestra un banner animado con el mensaje y tipo (éxito o error) indicado.
   function showBanner(bannerEl, type, msg){
     if(!bannerEl) return;
     bannerEl.className = `form-banner show ${type}`;
@@ -61,6 +62,7 @@
   const btnIniciarEditar = document.getElementById('btnIniciarEditar');
   const btnCancelarEditar = document.getElementById('btnCancelarEditar');
 
+  // Carga el nombre anterior de la categoría seleccionada en el campo correspondiente.
   function cargarNombreAnterior(){
     const sel = categoriaEditar.value;
     nombreAnterior.value = sel || '';
