@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Soy Mundialista</title>
+    <link href="css/estilo.css" rel="stylesheet">
+    <link href="css/barra.css" rel="stylesheet">
+    <style>
+        /* Estilos para página de noticia con énfasis visual */
+        .noticia-page { padding: 32px 16px; }
+        .noticia-page .container { max-width: 1200px; margin: 0 auto; }
+        .noticia-titulo { margin: 0 0 20px; font-size: clamp(2.2rem, 4vw, 3rem); line-height: 1.15; letter-spacing: -0.02em; }
+    /* Grid de 2 columnas: izquierda (imagen) y derecha (texto). Segundo bloque queda bajo la imagen. */
+    .noticia-layout { display: grid; grid-template-columns: 66% 1fr; column-gap: 28px; align-items: stretch; min-height: 520px; }
+    .noticia-imagen { grid-column: 1; grid-row: 1; width: 100%; height: 100%; object-fit: cover; border-radius: 18px; border: 1px solid var(--card-border, #e2e2e2); box-shadow: 0 8px 28px rgba(0,0,0,0.12); }
+    .noticia-texto { grid-column: 2; grid-row: 1; font-size: 1.15rem; line-height: 1.8; }
+    .noticia-texto-secundaria { grid-column: 1; grid-row: 2; margin-top: 16px; font-size: 1.12rem; line-height: 1.9; max-width: 90ch; }
+        .noticia-texto p { margin: 0 0 14px; }
+        .noticia-texto-secundaria { margin-top: 28px; font-size: 1.12rem; line-height: 1.9; max-width: 90ch; }
+        @media (max-width: 1000px) {
+            .noticia-layout { grid-template-columns: 1fr; grid-auto-rows: auto; row-gap: 16px; min-height: 0; }
+            .noticia-imagen { grid-column: 1; grid-row: 1; width: 100%; height: auto; }
+            .noticia-texto-secundaria { grid-column: 1; grid-row: 2; margin-top: 0; }
+            .noticia-texto { grid-column: 1; grid-row: 3; }
+        }
+        @media (max-width: 600px) {
+            .noticia-titulo { font-size: clamp(1.9rem, 6vw, 2.2rem); }
+            .noticia-texto, .noticia-texto-secundaria { font-size: 1.05rem; }
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <a href="pagina.html" class="logo">
+            <img src="imagenes/logo_1.png" alt="logo">
+            <span>Soy Mundialista</span>
+        </a>
+
+        <!-- HAMBURGER (visible solo en pantallas pequeñas) -->
+        <button class="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="header-menu">
+            <span class="hamburger-box">
+                <span class="hamburger-inner"></span>
+            </span>
+        </button>
+
+
+        <nav class="menu">
+            <ul class="header-menu" id="header-menu">
+                <li class="submenu">
+                    <a class="menu-item" href="Mundial_main.html">
+                        <span class="arrow" style="opacity:0;">&#9662;</span>Mundiales
+                    </a>
+                    
+                </li>
+                <li class="submenu">
+                    <a class="menu-item" href="publicaciones_main.html">
+                        <span class="arrow" style="opacity:0;">&#9662;</span>Publicaciones
+                    </a>
+                </li>
+                <li class="submenu" >
+                    <a class="menu-item" href="leyendas.html">
+                        <span class="arrow" style="opacity:0;">&#9662;</span>Leyendas
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="acciones">
+            <!-- Botón de búsqueda -->
+        <button class="btn-icon" id="buscar-btn" title="Buscar">
+            <img src="imagenes/lupa.png" alt="Buscar">
+        </button>
+
+
+        <div id="overlay-blur" class="overlay-blur"></div>
+
+        <!-- Panel de búsqueda -->
+        <div id="panel-busqueda" class="panel-busqueda">
+            <div class="busqueda-header">
+                <span>¿Qué estás buscando?</span>
+                <button id="cerrar-busqueda" class="cerrar-btn">✖</button>
+            </div>
+
+            <div class="contenedor-input">
+                <img src="imagenes/lupa.png" alt="Buscar" class="icono-lupa">
+                <input type="text" placeholder="Escribe aquí tu búsqueda..." id="input-busqueda">
+            </div>
+        </div>
+
+
+
+
+        
+
+                <!-- Botón de idioma -->
+        <div class="idioma-container">
+            <button class="btn-icon" id="idioma-btn" title="Idioma">
+                <img src="imagenes/idioma.png" alt="Idioma">
+            </button>
+
+            <!-- Menú desplegable -->
+            <div class="idioma-menu">
+                <ul>
+                    <li><a href="#">Español</a></li>
+                    <li><a href="#">Inglés</a></li>
+                    <li><a href="#">Francés</a></li>
+                </ul>
+            </div>
+        </div>
+
+
+
+
+
+        <button class="btn-icon" id="modo-btn" title="Modo claro/oscuro">
+            <img id="modo-icon" src="imagenes/luna.png" alt="Modo claro/oscuro">
+        </button>
+
+
+
+            <a href="login.html" class="login">Inicio sesión /Registrarse</a>
+            
+            <div class="perfil-container">
+                <img src="imagenes/imagen_perfil.png" alt="icono perfil" class="perfil-icon">
+                <div class="perfil-menu">
+                    <div class="perfil-header">
+                        <div class="perfil-img"><img src="imagenes/imagen_perfil.png" alt="Perfil"></div>
+                        <span>Nombre</span>
+                    </div>
+                    <ul>
+                        <li><a href="miPerfil.html"><img src="imagenes/imagen_perfil.png" alt=""> Perfil</a></li>
+                        <li><a href="#" id="open-notifs"><img src="imagenes/campanita.png" alt=""> Notificaciones</a></li>
+                        <li><a class ="menu-item" href="miPerfil.html#postsSection"><img src="imagenes/lapiz.png" alt=""> Publicaciones</a></li>
+                        <li><a href="crearPubli.html" style="color: white;"><img src="imagenes/admin.png" alt="">Admin</a></li>
+
+                        <li><a href="#" class="cerrar-sesion"><img src="imagenes/cerra_sesion.png" alt=""> Cerrar sesión</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+    </header>
+
+    <!-- Panel lateral de notificaciones -->
+    <aside class="notif-panel" id="notifPanel" aria-hidden="true" aria-label="Notificaciones">
+        <div class="notif-header">
+            <div class="notif-title">Notificaciones</div>
+            <button class="notif-close" id="closeNotifs" aria-label="Cerrar">✖</button>
+        </div>
+        <ul class="notif-list">
+            <li class="notif-item">
+                <div class="notif-icon">✅</div>
+                <div class="notif-text">
+                    <span class="title">Publicación aceptada</span>
+                    <span class="desc">Tu publicación "Resumen del partido" fue aprobada por el moderador.</span>
+                    <span class="time">Hace 10 min</span>
+                </div>
+            </li>
+            <li class="notif-item">
+                <div class="notif-icon">❤️</div>
+                <div class="notif-text">
+                    <span class="title">Nuevo like</span>
+                    <span class="desc">A tu publicación "Gol inolvidable" le dieron like.</span>
+                    <span class="time">Hace 1 h</span>
+                </div>
+            </li>
+            <li class="notif-item">
+                <div class="notif-icon">💬</div>
+                <div class="notif-text">
+                    <span class="title">Nuevo comentario</span>
+                    <span class="desc">@ana_deportes comentó en "Resumen del partido".</span>
+                    <span class="time">Hace 2 h</span>
+                </div>
+            </li>
+        </ul>
+    </aside>
+
+    <main class="noticia-page" role="main">
+        <div class="container">
+            <h1 class="noticia-titulo">Mundial 2026: A la vuelta de la esquina</h1>
+            <section class="noticia-layout">
+                <img src="imagenes/noticia_1_img.jpg" alt="Calendario y sedes del Mundial 2026 en Canadá, México y Estados Unidos" class="noticia-imagen">
+                <div class="noticia-texto">
+                    <p>El Mundial de 2026 será el primero con 48 selecciones y un total de 104 partidos, repartidos entre Canadá, México y Estados Unidos. El nuevo formato promete más emoción, más sedes y más historias para los aficionados.</p>
+                    <p>Las ciudades anfitrionas ya ultiman detalles para recibir a miles de seguidores. Se espera una logística coordinada entre los tres países para facilitar viajes, hospedaje y experiencias alrededor de cada sede.</p>
+                    <p>El calendario oficial distribuirá la fase de grupos y eliminatorias en múltiples estadios icónicos. La expectativa crece a medida que las selecciones definen sus plantillas y los aficionados planean sus rutas para vivir el torneo en vivo.</p>
+                </div>
+            </section>
+            <section class="noticia-texto-secundaria">
+                <p>Con una agenda repleta de partidos y una infraestructura de primer nivel, el Mundial 2026 también pondrá foco en la sostenibilidad y la experiencia del aficionado. Las sedes trabajan en movilidad, conectividad y servicios para que cada encuentro se viva con intensidad y comodidad.</p>
+                <p>Además, los organizadores han prometido activaciones culturales y tecnológicas alrededor de los estadios, creando un ambiente de celebración que trasciende lo deportivo.</p>
+            </section>
+        </div>
+    </main>
+
+    
+    <footer>
+        <p>Copyright &copy; 2025, Soy Mundialista</p>
+    </footer>
+
+<script src="javascript/script.js"></script>
+
+
+
+
+<script src="javascript/script_barra.js"></script>
+
+</body>
+</html>

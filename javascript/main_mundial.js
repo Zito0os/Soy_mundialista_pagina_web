@@ -63,25 +63,52 @@ document.querySelectorAll('.barra').forEach(barra => {
     });
 
     // soporte de arrastre táctil (simple)
-    let isDown = false, startX, scrollLeft;
-    container.addEventListener('pointerdown', (e) => {
-        isDown = true;
-        container.classList.add('dragging');
-        startX = e.clientX;
+    let isDragging = false;
+    let startX = 0;
+    let scrollLeft = 0;
+    let startTime = 0;
+
+    container.addEventListener('mousedown', (e) => {
+        isDragging = false;
+        startX = e.pageX - container.offsetLeft;
         scrollLeft = container.scrollLeft;
-        container.setPointerCapture(e.pointerId);
+        startTime = Date.now();
     });
-    container.addEventListener('pointermove', (e) => {
-        if (!isDown) return;
-        const x = e.clientX;
-        const walk = (startX - x); // positivo -> desplaza a la derecha
-        container.scrollLeft = scrollLeft + walk;
+
+    container.addEventListener('mousemove', (e) => {
+        if (startTime === 0) return;
+        
+        const x = e.pageX - container.offsetLeft;
+        const walk = (x - startX);
+        
+        // Si se movió más de 10px, activar modo drag
+        if (Math.abs(walk) > 10) {
+            isDragging = true;
+            container.classList.add('dragging');
+            container.scrollLeft = scrollLeft - walk;
+        }
     });
-    container.addEventListener('pointerup', (e) => {
-        isDown = false;
+
+    container.addEventListener('mouseup', () => {
+        startTime = 0;
+        setTimeout(() => {
+            container.classList.remove('dragging');
+            isDragging = false;
+        }, 50);
+    });
+
+    container.addEventListener('mouseleave', () => {
+        startTime = 0;
         container.classList.remove('dragging');
-        try { container.releasePointerCapture(e.pointerId); } catch (err) {}
+        isDragging = false;
     });
-    container.addEventListener('pointercancel', () => { isDown = false; container.classList.remove('dragging'); });
+
+    // Prevenir clicks en enlaces solo cuando hubo drag
+    container.addEventListener('click', (e) => {
+        if (isDragging) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+    }, true);
 })();
 

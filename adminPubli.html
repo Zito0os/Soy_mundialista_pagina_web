@@ -9,6 +9,7 @@
     <link href="css/barra.css" rel="stylesheet">
 </head>
 <body>
+<!-- NAVBAR (coherente con pagina.html) -->
     <header class="navbar">
         <a href="pagina.html" class="logo">
             <img src="imagenes/logo_1.png" alt="logo">
@@ -16,7 +17,7 @@
         </a>
 
         <!-- HAMBURGER (visible solo en pantallas pequeñas) -->
-        <button class="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="headerMenu">
+        <button class="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="header-menu">
             <span class="hamburger-box">
                 <span class="hamburger-inner"></span>
             </span>
@@ -24,27 +25,24 @@
 
 
         <nav class="menu">
-            <ul class="header-menu" id = "header-menu">
+            <ul class="header-menu" id="header-menu">
                 <li class="submenu">
-                    <a class="menu-item" href="Mundial_main.html">
-                        <span class="arrow" style="opacity:0;">&#9662;</span>Mundiales
+                    <a class="menu-item" href="crearPubli.html">
+                        <span class="arrow" style="opacity:0;">&#9662;</span>Paginas
                     </a>
                     
                 </li>
                 <li class="submenu">
-                    <a href="#" class="menu-item">Publicaciones <span class="arrow">&#9662;</span></a>
-                    <ul class="dropdown">
-                        <li><a href="#">Noticias</a></li>
-                        <li><a href="#">Opiniones</a></li>
-                    </ul>
+                    <a class="menu-item" href="crear_categoria.html">
+                        <span class="arrow" style="opacity:0;">&#9662;</span>Categorias
+                    </a>
                 </li>
-                <li class="submenu" >
-                    <a href="#" class="menu-item">Leyendas <span class="arrow">&#9662;</span></a>
-                    <ul class="dropdown">
-                        <li><a href="#">Pelé</a></li>
-                        <li><a href="#">Maradona</a></li>
-                    </ul>
+                <li class="submenu">
+                    <a class="menu-item" href="adminPubli.html">
+                        <span class="arrow" style="opacity:0;">&#9662;</span>Administrar
+                    </a>
                 </li>
+
             </ul>
         </nav>
 

@@ -83,6 +83,9 @@
 
   // Inicialización
   document.addEventListener('DOMContentLoaded', () => {
+    // Inyectar secciones de comentarios en todas las tarjetas existentes
+    injectCommentsToAllCards();
+
     // Tendencias
     const gridT = document.getElementById('gridTendencias');
     const btnT = document.getElementById('moreTendencias');
@@ -120,28 +123,217 @@
       });
     }
 
-    // Interacciones de like/fav para que coincida con miPerfil (solo UI)
+    // Interacciones completas: like, fav, comment (igual que miPerfil)
     function onMetaClick(e){
       const likeBtn = e.target.closest('.like-btn');
       const favBtn = e.target.closest('.fav-btn');
-      if(likeBtn){
-        const countEl = likeBtn.querySelector('.count');
-        let count = parseInt(countEl?.textContent || '0', 10);
-        const liked = likeBtn.classList.toggle('liked');
-        likeBtn.setAttribute('aria-pressed', liked ? 'true' : 'false');
-        count = Math.max(0, count + (liked ? 1 : -1));
-        if(countEl) countEl.textContent = String(count);
-      }
-      if(favBtn){
-        const countEl = favBtn.querySelector('.count');
-        let count = parseInt(countEl?.textContent || '0', 10);
-        const fav = favBtn.classList.toggle('favorited');
-        favBtn.setAttribute('aria-pressed', fav ? 'true' : 'false');
-        count = Math.max(0, count + (fav ? 1 : -1));
-        if(countEl) countEl.textContent = String(count);
-      }
+      const commentBtn = e.target.closest('.comment-btn');
+      const sendBtn = e.target.closest('.btn-send-comment');
+      
+      if(likeBtn) toggleLike(likeBtn);
+      if(favBtn) toggleFav(favBtn);
+      if(commentBtn) toggleComments(commentBtn);
+      if(sendBtn) handleCommentSubmit(sendBtn);
     }
+    
     document.getElementById('gridTendencias')?.addEventListener('click', onMetaClick);
     document.getElementById('gridTodas')?.addEventListener('click', onMetaClick);
   });
+
+  // ===== FUNCIONES DE INTERACCIÓN (miPerfil-style) =====
+
+  // Comentarios de muestra para poblar la UI
+  const SAMPLE_AUTHORS = ['@maria_gomez','@carlos_futbol','@ana_deportes','@pedro_analyst','@futbol_lover','@historia_futbol'];
+  const SAMPLE_TEXTS = [
+    '¡Increíble análisis! Ese gol fue histórico.',
+    'La táctica que usaron fue perfecta, muy buena explicación.',
+    'Excelente resumen, muy completo con las estadísticas.',
+    'Me encantaron las curiosidades que compartiste 👏',
+    'Ese momento cambió el partido completamente 🔥',
+    'Las anécdotas que compartiste son increíbles, no las conocía.'
+  ];
+  const SAMPLE_TIMES = ['Hace 30 min', 'Hace 1 hora', 'Hace 3 horas', 'Hace 1 día'];
+
+  function sampleCommentsHTML(seed = 0) {
+    const n = 2 + (seed % 2); // 2 o 3 comentarios
+    let html = '';
+    for (let i = 0; i < n; i++) {
+      const a = SAMPLE_AUTHORS[(seed + i) % SAMPLE_AUTHORS.length];
+      const t = SAMPLE_TEXTS[(seed + i) % SAMPLE_TEXTS.length];
+      const time = SAMPLE_TIMES[i % SAMPLE_TIMES.length];
+      html += `
+        <div class="comment-item">
+          <img src="imagenes/messi.jpeg" alt="Usuario" class="comment-avatar">
+          <div class="comment-content">
+            <div class="comment-header">
+              <span class="comment-author">${a}</span>
+              <span class="comment-time">${time}</span>
+            </div>
+            <p class="comment-text">${t}</p>
+          </div>
+        </div>
+      `;
+    }
+    return html;
+  }
+
+  // Inyecta sección de comentarios a todas las tarjetas que no la tengan
+  function injectCommentsToAllCards() {
+    const allCards = document.querySelectorAll('.post-card');
+    allCards.forEach((card, idx) => {
+      // Si ya tiene comments-section, saltar
+      if (card.querySelector('.comments-section')) return;
+      
+      const postBody = card.querySelector('.post-body');
+      if (!postBody) return;
+
+      const commentsSection = document.createElement('div');
+      commentsSection.className = 'comments-section';
+      commentsSection.style.display = 'none';
+      commentsSection.innerHTML = `
+        <div class="comments-list">
+          ${sampleCommentsHTML(idx)}
+        </div>
+        <div class="comment-form">
+          <img src="imagenes/Ronaldo_Brasil.png" alt="Tu foto" class="comment-avatar">
+          <div class="comment-input-wrapper">
+            <textarea class="comment-input" placeholder="Escribe un comentario..." rows="2"></textarea>
+            <button class="btn-send-comment">Enviar</button>
+          </div>
+        </div>
+      `;
+      postBody.appendChild(commentsSection);
+    });
+  }
+
+  // Toggle like
+  function toggleLike(btn) {
+    const countEl = btn.querySelector('.count');
+    let count = parseInt(btn.dataset.count || countEl.textContent || '0', 10);
+    const liked = btn.classList.toggle('liked');
+    btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+    if (liked) {
+      count += 1;
+      btn.dataset.count = count;
+      animatePulse(btn);
+    } else {
+      count = Math.max(0, count - 1);
+      btn.dataset.count = count;
+    }
+    countEl.textContent = count;
+  }
+
+  // Toggle favorite
+  function toggleFav(btn) {
+    const countEl = btn.querySelector('.count');
+    let count = parseInt(countEl.textContent || '0', 10);
+    const fav = btn.classList.toggle('favorited');
+    btn.setAttribute('aria-pressed', fav ? 'true' : 'false');
+    const postCard = btn.closest('.post-card');
+    if (postCard) {
+      if (fav) {
+        postCard.dataset.isFavorite = 'true';
+        count += 1;
+        animatePulse(btn);
+        showToast('Agregado a favoritos ⭐');
+      } else {
+        postCard.dataset.isFavorite = 'false';
+        count = Math.max(0, count - 1);
+        showToast('Removido de favoritos');
+      }
+    }
+    countEl.textContent = count;
+  }
+
+  // Toggle comments section
+  function toggleComments(btn) {
+    const postCard = btn.closest('.post-card');
+    if (!postCard) return;
+    const commentsSection = postCard.querySelector('.comments-section');
+    if (!commentsSection) return;
+    const isVisible = commentsSection.style.display !== 'none';
+    if (isVisible) {
+      commentsSection.style.display = 'none';
+    } else {
+      commentsSection.style.display = 'block';
+      setTimeout(() => {
+        commentsSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, 100);
+    }
+  }
+
+  // Handle comment submission
+  function handleCommentSubmit(btn) {
+    const commentForm = btn.closest('.comment-form');
+    if (!commentForm) return;
+    const textarea = commentForm.querySelector('.comment-input');
+    const commentText = textarea.value.trim();
+    if (!commentText) {
+      showToast('Por favor escribe un comentario');
+      return;
+    }
+    const postCard = btn.closest('.post-card');
+    const commentsList = postCard.querySelector('.comments-list');
+    const commentBtn = postCard.querySelector('.comment-btn');
+    const newComment = document.createElement('div');
+    newComment.className = 'comment-item';
+    newComment.style.opacity = '0';
+    newComment.innerHTML = `
+      <img src="imagenes/Ronaldo_Brasil.png" alt="Usuario" class="comment-avatar">
+      <div class="comment-content">
+        <div class="comment-header">
+          <span class="comment-author">@juan_perez</span>
+          <span class="comment-time">Justo ahora</span>
+        </div>
+        <p class="comment-text">${escapeHtml(commentText)}</p>
+      </div>
+    `;
+    commentsList.insertBefore(newComment, commentsList.firstChild);
+    setTimeout(() => {
+      newComment.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+      newComment.style.opacity = '1';
+    }, 10);
+    const countEl = commentBtn.querySelector('.count');
+    let currentCount = parseInt(commentBtn.dataset.comments || countEl.textContent || '0', 10);
+    currentCount += 1;
+    commentBtn.dataset.comments = currentCount;
+    countEl.textContent = currentCount;
+    textarea.value = '';
+    showToast('Comentario publicado ✓');
+    setTimeout(() => {
+      newComment.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 100);
+  }
+
+  // Escape HTML to prevent XSS
+  function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+  }
+
+  // Pulse animation
+  function animatePulse(el) {
+    if (el.animate) {
+      el.animate([
+        { transform: 'scale(1)', opacity: 1 },
+        { transform: 'scale(1.12)', opacity: 1 },
+        { transform: 'scale(1)', opacity: 1 }
+      ], { duration: 340, easing: 'cubic-bezier(.2,.9,.2,1)' });
+    }
+  }
+
+  // Toast notification
+  function showToast(text) {
+    const t = document.createElement('div');
+    t.className = 'mini-toast';
+    t.textContent = text;
+    document.body.appendChild(t);
+    t.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 260, easing: 'ease-out' });
+    setTimeout(() => {
+      const anim = t.animate([{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(6px)' }], { duration: 260, easing: 'ease-in' });
+      anim.onfinish = () => t.remove();
+    }, 1600);
+  }
+
 })();

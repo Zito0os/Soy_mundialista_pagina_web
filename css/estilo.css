@@ -56,8 +56,16 @@ body {
     border: none;
     font-size: 1rem;
     min-width: 200px; /* select más largo */
-    background-color: var(--chip-bg);
-    color: var(--chip-text);
+    background-color: #0a2ba1; /* azul fuerte */
+    color: #fff; /* blanco */
+    font-weight: bold;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+#Filtros select option {
+    background-color: #0a2ba1;
+    color: #fff;
+}
     cursor: pointer;
     transition: all 0.3s ease;
 }
@@ -278,7 +286,7 @@ body {
 }
 
 /* Botón dentro del artículo principal */
-#Articulo_principal button {
+#Articulo_principal button, #Articulo_principal .btn {
     margin-top: auto; /* empuja el botón hacia abajo */
     width: clamp(260px, 80%, 520px);
     background: linear-gradient(135deg, #07132d, #082538);
@@ -299,21 +307,22 @@ body {
     transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease, background-position 0.3s ease;
     background-size: 200% 200%;
     background-position: 0% 50%;
+    text-decoration: none; /* para enlaces */
 }
 
-#Articulo_principal button:hover {
+#Articulo_principal button:hover, #Articulo_principal .btn:hover {
     transform: translateY(-2px);
     box-shadow: 0 10px 24px rgba(0,0,0,0.35), 0 0 0 4px rgba(9, 22, 46, 0.18);
     background-position: 100% 50%;
 }
 
-#Articulo_principal button:active {
+#Articulo_principal button:active, #Articulo_principal .btn:active {
     transform: translateY(0);
     box-shadow: 0 6px 16px rgba(0,0,0,0.25);
     filter: brightness(0.95);
 }
 
-#Articulo_principal button:focus-visible {
+#Articulo_principal button:focus-visible, #Articulo_principal .btn:focus-visible {
     outline: 2px solid #52a3ff;
     outline-offset: 2px;
 }

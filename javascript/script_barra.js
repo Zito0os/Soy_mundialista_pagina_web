@@ -321,7 +321,8 @@ document.addEventListener('click', (e) => {
             ttsBtn.id = 'tts-btn';
             ttsBtn.title = 'Leer página';
             ttsBtn.setAttribute('aria-label','Leer página');
-            ttsBtn.innerHTML = '<span style="font-size:18px;line-height:1">🔊</span>';
+            // Reemplazar emoji por imagen; usa fallback al emoji si la imagen no carga
+            ttsBtn.innerHTML = '<img src="imagenes/bocina.png" alt="Leer en voz alta" style="width:28px;height:28px;object-fit:contain;vertical-align:middle" onerror="this.replaceWith(Object.assign(document.createElement(\'span\'),{textContent:\'🔊\'}))">';
             acciones.insertBefore(ttsBtn, acciones.firstChild);
         }
         // Se eliminaron los botones de daltónico y alto contraste

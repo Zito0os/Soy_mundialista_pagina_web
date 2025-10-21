@@ -105,10 +105,32 @@ body.modo-oscuro{
 .post-body{padding:14px 14px 12px;display:flex;flex-direction:column;gap:8px}
 .post-title{font-size:1.05rem}
 .post-text{color:var(--text-muted);font-size:.95rem;line-height:1.5}
+.post-category{margin-top:4px;font-size:.95rem;color:var(--primary);font-weight:600;display:flex;align-items:center;gap:6px}
+.post-category .label{color:var(--text-muted);font-weight:700;font-size:.92rem}
 .post-meta{margin-top:auto;display:flex;align-items:center;justify-content:space-between}
 .meta-left,.meta-right{display:flex;gap:8px}
 .icon-btn{background:transparent;color:var(--text-muted);border:1px solid var(--border);padding:6px 8px;border-radius:10px;cursor:pointer}
 .icon-btn:hover{border-color:var(--primary);color:var(--text)}
+.like-btn.liked{color:var(--danger);border-color:rgba(239,68,68,.35)}
+.fav-btn.favorited{color:#f1c40f;border-color:rgba(241,196,15,.35)}
+
+/* Comments (alineado con miPerfil) */
+.comments-section{margin-top:14px;padding-top:14px;border-top:1px solid var(--border)}
+.comments-list{display:flex;flex-direction:column;gap:12px;margin-bottom:12px;max-height:360px;overflow:auto;padding-right:6px}
+.comment-item{display:flex;gap:10px;padding:10px;border-radius:10px;background:rgba(16,24,40,0.02)}
+body.modo-oscuro .comment-item{background:rgba(255,255,255,0.03)}
+.comment-avatar{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.comment-content{flex:1;min-width:0}
+.comment-header{display:flex;align-items:center;gap:10px;margin-bottom:6px;flex-wrap:wrap}
+.comment-author{font-weight:700;color:var(--primary);font-size:.9rem}
+.comment-time{font-size:.8rem;color:var(--text-muted)}
+.comment-text{margin:0;color:var(--text);line-height:1.5;font-size:.95rem}
+.comment-form{display:flex;gap:10px;padding:12px;background:rgba(16,24,40,0.02);border-radius:10px}
+body.modo-oscuro .comment-form{background:rgba(255,255,255,0.03)}
+.comment-input-wrapper{flex:1;display:flex;flex-direction:column;gap:8px}
+.comment-input{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text)}
+.btn-send-comment{align-self:flex-end;padding:8px 14px;background:var(--primary);color:#fff;border:0;border-radius:8px;font-weight:700;cursor:pointer}
+.btn-send-comment:hover{background:var(--primary-600)}
 
 .acciones-grid{display:flex;justify-content:center;margin-top:18px}
 .btn{border:none;border-radius:12px;padding:12px 16px;cursor:pointer}
@@ -181,6 +203,9 @@ body.modo-oscuro{
 /* Botón Publicar */
 .btn-publicar{position:fixed;right:22px;bottom:22px;background:linear-gradient(135deg,var(--accent),#16a085);color:#071015;font-weight:700;border-radius:999px;padding:14px 18px;text-decoration:none;box-shadow:0 12px 24px rgba(0,0,0,.35);border:2px solid #14b99a;transition:transform .15s ease, filter .2s ease}
 .btn-publicar:hover{transform:translateY(-2px);filter:brightness(1.05)}
+
+/* Toast reutilizable */
+.mini-toast{position:fixed;right:18px;bottom:18px;background:rgba(3,18,58,0.94);color:#fff;padding:10px 14px;border-radius:10px;box-shadow:0 8px 24px rgba(3,18,58,0.2);z-index:2200;font-weight:700}
 
 /* Responsive */
 @media (max-width: 1024px){

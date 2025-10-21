@@ -99,3 +99,23 @@
   #nombreAnterior,
   #nombreNuevo { width: 100%; }
 }
+
+/* Botones "Aceptar" (solo en esta página): usa un azul acorde al header */
+.crear-page.crear-categorias .btn-primary {
+  background: linear-gradient(135deg, var(--header-bg, #03123a), var(--accent, #0a1a50));
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.18);
+  box-shadow: 0 6px 16px rgba(3,18,58,0.25);
+}
+.crear-page.crear-categorias .btn-primary:hover {
+  filter: brightness(1.05);
+  box-shadow: 0 10px 24px rgba(3,18,58,0.35);
+}
+.crear-page.crear-categorias .btn-primary:active {
+  transform: translateY(1px);
+  filter: brightness(0.98);
+}
+.crear-page.crear-categorias .btn-primary:focus-visible {
+  outline: 2px solid #52a3ff;
+  outline-offset: 2px;
+}

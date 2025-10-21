@@ -160,7 +160,7 @@ document.addEventListener('DOMContentLoaded', () => {
         newComment.className = 'comment-item';
         newComment.style.opacity = '0';
         newComment.innerHTML = `
-            <img src="imagenes/icono_perfil.png" alt="Usuario" class="comment-avatar">
+            <img src="imagenes/Ronaldo_Brasil.png" alt="Usuario" class="comment-avatar">
             <div class="comment-content">
                 <div class="comment-header">
                     <span class="comment-author">@juan_perez</span>

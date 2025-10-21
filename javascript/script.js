@@ -1,4 +1,65 @@
 // Modo claro/oscuro
+// --- FILTROS DE SEDE Y AÑO ---
+// Lista de sedes y años
+const sedes = {
+    "México": [1970, 1986],
+    "Estados Unidos": [1994, 2026],
+    "Brasil": [1950, 2014],
+    "Francia": [1938, 1998],
+    "Alemania": [1974, 2006],
+    "Sudáfrica": [2010],
+    "Rusia": [2018],
+    "Qatar": [2022],
+    "Corea": [2002]
+};
+
+const sedeSelect = document.getElementById('sede-select');
+const anioSelect = document.getElementById('anio-select');
+
+function poblarSedes() {
+    if (!sedeSelect) return;
+    sedeSelect.innerHTML = '<option>Selecciona una sede</option>';
+    Object.keys(sedes).forEach(sede => {
+        const option = document.createElement('option');
+        option.value = sede;
+        option.textContent = sede;
+        sedeSelect.appendChild(option);
+    });
+}
+
+function poblarAnios(sede) {
+    if (!anioSelect) return;
+    anioSelect.innerHTML = '<option>Selecciona un año</option>';
+    if (sedes[sede]) {
+        sedes[sede].forEach(anio => {
+            const option = document.createElement('option');
+            option.value = anio;
+            option.textContent = anio;
+            anioSelect.appendChild(option);
+        });
+    }
+}
+
+if (sedeSelect) {
+    sedeSelect.addEventListener('change', function() {
+        poblarAnios(this.value);
+    });
+}
+
+const buscarBoton = document.getElementById('Buscar_boton');
+if (buscarBoton) {
+    buscarBoton.addEventListener('click', function(e) {
+        e.preventDefault();
+        const sede = sedeSelect ? sedeSelect.value : "";
+        const anio = anioSelect ? anioSelect.value : "";
+        if (sede !== "Selecciona una sede" && anio !== "Selecciona un año") {
+            window.location.href = `Mundial_solo.html?sede=${encodeURIComponent(sede)}&anio=${encodeURIComponent(anio)}`;
+        } else {
+            alert("Selecciona una sede y un año.");
+        }
+    });
+    poblarSedes();
+}
 const modoBtn = document.getElementById("modo-btn");
 const modoIcon = document.getElementById("modo-icon"); // nuevo: el img dentro del botón
 

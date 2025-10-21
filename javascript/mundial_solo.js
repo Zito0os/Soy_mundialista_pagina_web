@@ -28,6 +28,41 @@ const POSTS = Array.from({ length: 40 }).map((_, i) => ({
   categoria: ['noticias', 'curiosidades', 'estadisticas'][i % 3],
 }));
 
+// Comentarios de muestra para poblar la UI (similar a miPerfil)
+const SAMPLE_AUTHORS = ['@maria_gomez','@carlos_futbol','@ana_deportes','@pedro_analyst','@futbol_lover','@historia_futbol'];
+const SAMPLE_TEXTS = [
+  '¡Increíble análisis! Ese gol fue histórico.',
+  'La táctica que usaron fue perfecta, muy buena explicación.',
+  'Excelente resumen, muy completo con las estadísticas.',
+  'Me encantaron las curiosidades que compartiste 👏',
+  'Ese momento cambió el partido completamente 🔥',
+  'Las anécdotas que compartiste son increíbles, no las conocía.'
+];
+const SAMPLE_TIMES = ['Hace 30 min', 'Hace 1 hora', 'Hace 3 horas', 'Hace 1 día'];
+
+function sampleCommentsHTML(seed = 0) {
+  const n = 2 + (seed % 2); // 2 o 3 comentarios
+  let html = '';
+  for (let i = 0; i < n; i++) {
+    const a = SAMPLE_AUTHORS[(seed + i) % SAMPLE_AUTHORS.length];
+    const t = SAMPLE_TEXTS[(seed + i) % SAMPLE_TEXTS.length];
+    const time = SAMPLE_TIMES[i % SAMPLE_TIMES.length];
+    html += `
+      <div class="comment-item">
+        <img src="imagenes/messi.jpeg" alt="Usuario" class="comment-avatar">
+        <div class="comment-content">
+          <div class="comment-header">
+            <span class="comment-author">${a}</span>
+            <span class="comment-time">${time}</span>
+          </div>
+          <p class="comment-text">${t}</p>
+        </div>
+      </div>
+    `;
+  }
+  return html;
+}
+
 // Datos de grupos con standings + partidos
 const GRUPOS = {
   A: {
@@ -79,6 +114,7 @@ function crearCard(post) {
     <div class="post-media"><img src="${post.img}" alt="${post.titulo}"></div>
     <div class="post-body">
       <h3 class="post-title">${post.titulo}</h3>
+      <div class="post-category"><span class="label">Categoría:</span> ${post.categoria}</div>
       <p class="post-text">${post.texto}</p>
       <div class="post-meta">
         <div class="meta-left">
@@ -87,6 +123,20 @@ function crearCard(post) {
         </div>
         <div class="meta-right">
           <button class="icon-btn fav-btn" aria-pressed="false">★ <span class="count">${post.favs}</span></button>
+        </div>
+      </div>
+
+      <!-- Sección de comentarios, igual que en miPerfil -->
+      <div class="comments-section" style="display: none;">
+        <div class="comments-list">
+          ${sampleCommentsHTML(post.id)}
+        </div>
+        <div class="comment-form">
+          <img src="imagenes/Ronaldo_Brasil.png" alt="Tu foto" class="comment-avatar">
+          <div class="comment-input-wrapper">
+            <textarea class="comment-input" placeholder="Escribe un comentario..." rows="2"></textarea>
+            <button class="btn-send-comment">Enviar</button>
+          </div>
         </div>
       </div>
     </div>
@@ -159,3 +209,140 @@ window.addEventListener('DOMContentLoaded', () => {
   buildCarousel();
   selectGroup('A');
 });
+
+// ----- Interacciones de publicaciones (tal cual miPerfil) -----
+if (grid) {
+  grid.addEventListener('click', (e) => {
+    const likeBtn = e.target.closest('.like-btn');
+    const favBtn = e.target.closest('.fav-btn');
+    const commentBtn = e.target.closest('.comment-btn');
+    const sendBtn = e.target.closest('.btn-send-comment');
+    if (likeBtn) toggleLike(likeBtn);
+    if (favBtn) toggleFav(favBtn);
+    if (commentBtn) toggleComments(commentBtn);
+    if (sendBtn) handleCommentSubmit(sendBtn);
+  });
+}
+
+function toggleLike(btn) {
+  const countEl = btn.querySelector('.count');
+  let count = parseInt(btn.dataset.count || countEl.textContent || '0', 10);
+  const liked = btn.classList.toggle('liked');
+  btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+  if (liked) {
+    count += 1;
+    btn.dataset.count = count;
+    animatePulse(btn);
+  } else {
+    count = Math.max(0, count - 1);
+    btn.dataset.count = count;
+  }
+  countEl.textContent = count;
+}
+
+function toggleFav(btn) {
+  const countEl = btn.querySelector('.count');
+  let count = parseInt(countEl.textContent || '0', 10);
+  const fav = btn.classList.toggle('favorited');
+  btn.setAttribute('aria-pressed', fav ? 'true' : 'false');
+  const postCard = btn.closest('.post-card');
+  if (postCard) {
+    if (fav) {
+      postCard.dataset.isFavorite = 'true';
+      count += 1;
+      animatePulse(btn);
+      showToast('Agregado a favoritos ⭐');
+    } else {
+      postCard.dataset.isFavorite = 'false';
+      count = Math.max(0, count - 1);
+      showToast('Removido de favoritos');
+    }
+  }
+  countEl.textContent = count;
+}
+
+function toggleComments(btn) {
+  const postCard = btn.closest('.post-card');
+  if (!postCard) return;
+  const commentsSection = postCard.querySelector('.comments-section');
+  if (!commentsSection) return;
+  const isVisible = commentsSection.style.display !== 'none';
+  if (isVisible) {
+    commentsSection.style.display = 'none';
+  } else {
+    commentsSection.style.display = 'block';
+    setTimeout(() => {
+      commentsSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 100);
+  }
+}
+
+function handleCommentSubmit(btn) {
+  const commentForm = btn.closest('.comment-form');
+  if (!commentForm) return;
+  const textarea = commentForm.querySelector('.comment-input');
+  const commentText = textarea.value.trim();
+  if (!commentText) {
+    showToast('Por favor escribe un comentario');
+    return;
+  }
+  const postCard = btn.closest('.post-card');
+  const commentsList = postCard.querySelector('.comments-list');
+  const commentBtn = postCard.querySelector('.comment-btn');
+  const newComment = document.createElement('div');
+  newComment.className = 'comment-item';
+  newComment.style.opacity = '0';
+  newComment.innerHTML = `
+    <img src="imagenes/Ronaldo_Brasil.png" alt="Usuario" class="comment-avatar">
+    <div class="comment-content">
+      <div class="comment-header">
+        <span class="comment-author">@juan_perez</span>
+        <span class="comment-time">Justo ahora</span>
+      </div>
+      <p class="comment-text">${escapeHtml(commentText)}</p>
+    </div>
+  `;
+  commentsList.insertBefore(newComment, commentsList.firstChild);
+  setTimeout(() => {
+    newComment.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+    newComment.style.opacity = '1';
+  }, 10);
+  const countEl = commentBtn.querySelector('.count');
+  let currentCount = parseInt(commentBtn.dataset.comments || countEl.textContent || '0', 10);
+  currentCount += 1;
+  commentBtn.dataset.comments = currentCount;
+  countEl.textContent = currentCount;
+  textarea.value = '';
+  showToast('Comentario publicado ✓');
+  setTimeout(() => {
+    newComment.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }, 100);
+}
+
+function escapeHtml(text) {
+  const div = document.createElement('div');
+  div.textContent = text;
+  return div.innerHTML;
+}
+
+function animatePulse(el) {
+  if (el.animate) {
+    el.animate([
+      { transform: 'scale(1)', opacity: 1 },
+      { transform: 'scale(1.12)', opacity: 1 },
+      { transform: 'scale(1)', opacity: 1 }
+    ], { duration: 340, easing: 'cubic-bezier(.2,.9,.2,1)' });
+  }
+}
+
+function showToast(text) {
+  const t = document.createElement('div');
+  t.className = 'mini-toast';
+  t.textContent = text;
+  document.body.appendChild(t);
+  t.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 260, easing: 'ease-out' });
+  setTimeout(() => {
+    const anim = t.animate([{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(6px)' }], { duration: 260, easing: 'ease-in' });
+    anim.onfinish = () => t.remove();
+  }, 1600);
+}

@@ -244,6 +244,9 @@ h1::after {
     cursor: pointer;
     transition: transform 0.25s ease, box-shadow 0.25s ease;
     overflow: hidden;
+    /* Estilos para que funcione como enlace sin subrayado */
+    text-decoration: none;
+    display: block;
 }
 
 .barra img{
@@ -256,6 +259,16 @@ h1::after {
     transform: scale(1.08);
     z-index: 10;
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* Prevenir selección de texto durante drag */
+.ganadores-container.dragging .barra {
+    user-select: none;
+    pointer-events: none;
+}
+
+.ganadores-container.dragging {
+    cursor: grabbing;
 }
 
 /* asegurar que cada elemento encaje en su lugar */
