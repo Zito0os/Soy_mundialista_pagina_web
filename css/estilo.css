@@ -66,12 +66,44 @@ body {
     background-color: #0a2ba1;
     color: #fff;
 }
-    cursor: pointer;
-    transition: all 0.3s ease;
-}
 
 #Filtros select:hover {
     filter: brightness(1.1); /* pequeño realce */
+}
+
+/* Validación bonita */
+#Filtros label {
+    position: relative;
+}
+
+#Filtros label.invalid select {
+    outline: 2px solid #ff6161;
+    box-shadow: 0 0 0 3px rgba(255, 97, 97, 0.25);
+}
+
+#Filtros .error-msg {
+    display: none;
+    position: absolute;
+    left: 0;
+    top: 100%;
+    margin-top: 6px;
+    font-size: 0.85rem;
+    color: #fff;
+    background: #e53935; /* rojo suave */
+    padding: 6px 10px;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    white-space: nowrap;
+}
+
+#Filtros .error-msg::after {
+    content: '';
+    position: absolute;
+    top: -6px;
+    left: 12px;
+    border-width: 6px;
+    border-style: solid;
+    border-color: transparent transparent #e53935 transparent;
 }
 
 #Buscar_boton {

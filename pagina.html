@@ -154,22 +154,24 @@
     </aside>
 
     <section id="Filtros">
-        <form>
+        <form id="form-filtros" novalidate>
             <label>
                 <span class="filtro-texto">Sede:</span>
-                <select id="sede-select">
-                    <option>Selecciona una sede</option>
+                <select id="sede-select" required>
+                    <option value="">Selecciona una sede</option>
                 </select>
+                <span class="error-msg" aria-live="polite">Elige una sede</span>
             </label>
 
             <label>
                 <span class="filtro-texto">Año:</span>
-                <select id="anio-select">
-                    <option>Selecciona un año</option>
+                <select id="anio-select" required disabled>
+                    <option value="">Selecciona un año</option>
                 </select>
+                <span class="error-msg" aria-live="polite">Elige un año</span>
             </label>
 
-            <button id="Buscar_boton">Buscar</button>
+            <button id="Buscar_boton" type="button">Buscar</button>
         </form>
     </section>
 

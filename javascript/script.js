@@ -15,10 +15,12 @@ const sedes = {
 
 const sedeSelect = document.getElementById('sede-select');
 const anioSelect = document.getElementById('anio-select');
+const formFiltros = document.getElementById('form-filtros');
+let filtrosSubmitted = false;
 
 function poblarSedes() {
     if (!sedeSelect) return;
-    sedeSelect.innerHTML = '<option>Selecciona una sede</option>';
+    sedeSelect.innerHTML = '<option value="">Selecciona una sede</option>';
     Object.keys(sedes).forEach(sede => {
         const option = document.createElement('option');
         option.value = sede;
@@ -29,7 +31,7 @@ function poblarSedes() {
 
 function poblarAnios(sede) {
     if (!anioSelect) return;
-    anioSelect.innerHTML = '<option>Selecciona un año</option>';
+    anioSelect.innerHTML = '<option value="">Selecciona un año</option>';
     if (sedes[sede]) {
         sedes[sede].forEach(anio => {
             const option = document.createElement('option');
@@ -42,23 +44,67 @@ function poblarAnios(sede) {
 
 if (sedeSelect) {
     sedeSelect.addEventListener('change', function() {
-        poblarAnios(this.value);
+        const sede = this.value;
+        poblarAnios(sede);
+        // habilitar/deshabilitar año y limpiar selección
+        if (sede) {
+            anioSelect.disabled = false;
+        } else {
+            anioSelect.disabled = true;
+        }
+        // actualizar estado visual de errores
+        actualizarErrores();
     });
+}
+
+if (anioSelect) {
+    anioSelect.addEventListener('change', actualizarErrores);
 }
 
 const buscarBoton = document.getElementById('Buscar_boton');
 if (buscarBoton) {
     buscarBoton.addEventListener('click', function(e) {
         e.preventDefault();
+        if (!formFiltros) return;
+        filtrosSubmitted = true;
+        actualizarErrores({ force: true });
         const sede = sedeSelect ? sedeSelect.value : "";
         const anio = anioSelect ? anioSelect.value : "";
-        if (sede !== "Selecciona una sede" && anio !== "Selecciona un año") {
+        if (sede && anio) {
             window.location.href = `Mundial_solo.html?sede=${encodeURIComponent(sede)}&anio=${encodeURIComponent(anio)}`;
         } else {
-            alert("Selecciona una sede y un año.");
+            // Enfocar el primer campo inválido
+            const firstInvalid = formFiltros.querySelector('label.invalid select');
+            if (firstInvalid) {
+                firstInvalid.focus();
+            }
         }
     });
     poblarSedes();
+    // estado inicial del año deshabilitado si no hay sede
+    if (anioSelect) anioSelect.disabled = !sedeSelect || !sedeSelect.value;
+    // no mostrar errores por defecto
+}
+
+function actualizarErrores({ force = false } = {}) {
+    if (!formFiltros) return;
+    const labels = formFiltros.querySelectorAll('label');
+    labels.forEach(label => {
+        const select = label.querySelector('select');
+        const msg = label.querySelector('.error-msg');
+        if (!select || !msg) return;
+        // si está deshabilitado, no marcar error
+        if (select.disabled) {
+            label.classList.remove('invalid');
+            msg.style.display = 'none';
+            return;
+        }
+        const invalido = !select.value;
+        const shouldShow = force || filtrosSubmitted;
+        label.classList.toggle('invalid', shouldShow && invalido);
+        // mostrar el mensaje solo si corresponde
+        msg.style.display = shouldShow && invalido ? 'block' : 'none';
+    });
 }
 const modoBtn = document.getElementById("modo-btn");
 const modoIcon = document.getElementById("modo-icon"); // nuevo: el img dentro del botón
