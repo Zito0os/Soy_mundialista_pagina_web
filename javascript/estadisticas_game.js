@@ -12,6 +12,7 @@ function getParams(){
   };
 }
 
+//actualiza la informacion dependiendo de los parametros en la url
 // Renderiza la información del partido y las métricas en la página usando los parámetros obtenidos.
 function render(){
   const {a,b,r,fecha,hora,estadio,liga} = getParams();

@@ -1,0 +1,3 @@
+Instrucciones:
+
+-La pagina main es pagina.html

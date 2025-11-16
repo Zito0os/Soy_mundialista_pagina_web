@@ -109,19 +109,42 @@ function actualizarErrores({ force = false } = {}) {
         msg.style.display = shouldShow && invalido ? 'block' : 'none';
     });
 }
+// ========================================
+// MODO OSCURO CON PERSISTENCIA
+// ========================================
 const modoBtn = document.getElementById("modo-btn");
-const modoIcon = document.getElementById("modo-icon"); // nuevo: el img dentro del botón
+const modoIcon = document.getElementById("modo-icon");
+//MODO CLARO OSCURO CONSISTENTE EN TODA LA PAGINA 
+// Cargar tema guardado al iniciar la página
+function cargarTemaGuardado() {//
+    const temaGuardado = localStorage.getItem('tema');
+    if (temaGuardado === 'oscuro') {
+        document.body.classList.add('modo-oscuro');
+        if (modoIcon) {
+            modoIcon.src = "imagenes/sol.png";
+            modoIcon.alt = "Modo claro";
+        }
+    }
+}
 
+// Ejecutar al cargar la página
+cargarTemaGuardado();
+
+// Toggle del modo oscuro
 if (modoBtn && modoIcon) {
     modoBtn.addEventListener("click", () => {
         document.body.classList.toggle("modo-oscuro");
 
+        // Guardar preferencia en localStorage
+        const esOscuro = document.body.classList.contains("modo-oscuro");
+        localStorage.setItem('tema', esOscuro ? 'oscuro' : 'claro');
+
         // Cambiar ícono según el modo
-        if (document.body.classList.contains("modo-oscuro")) {
-            modoIcon.src = "imagenes/sol.png"; // ícono para modo oscuro
+        if (esOscuro) {
+            modoIcon.src = "imagenes/sol.png";
             modoIcon.alt = "Modo claro";
         } else {
-            modoIcon.src = "imagenes/luna.png"; // ícono para modo claro
+            modoIcon.src = "imagenes/luna.png";
             modoIcon.alt = "Modo oscuro";
         }
     });

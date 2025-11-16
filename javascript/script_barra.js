@@ -284,6 +284,9 @@ document.addEventListener('click', (e) => {
 })();
 
 
+
+
+
 // ===== ACCESIBILIDAD (TTS, daltónico, alto contraste) + I18N simple =====
 (function(){
     const LS = window.localStorage;
@@ -315,6 +318,7 @@ document.addEventListener('click', (e) => {
             header.appendChild(acciones);
         }
         // TTS
+        //aqui crea el boton si no existe
         if (!document.getElementById('tts-btn')){
             const ttsBtn = document.createElement('button');
             ttsBtn.className = 'btn-icon';
@@ -324,6 +328,7 @@ document.addEventListener('click', (e) => {
             // Reemplazar emoji por imagen; usa fallback al emoji si la imagen no carga
             ttsBtn.innerHTML = '<img src="imagenes/bocina.png" alt="Leer en voz alta" style="width:28px;height:28px;object-fit:contain;vertical-align:middle" onerror="this.replaceWith(Object.assign(document.createElement(\'span\'),{textContent:\'🔊\'}))">';
             acciones.insertBefore(ttsBtn, acciones.firstChild);
+            //hacemos que el boton sea el primer hijo de acciones
         }
         // Se eliminaron los botones de daltónico y alto contraste
         return acciones;
@@ -333,7 +338,8 @@ document.addEventListener('click', (e) => {
         // TTS
         const ttsBtn = document.getElementById('tts-btn');
         if (ttsBtn){
-            const synth = window.speechSynthesis;
+            const synth = window.speechSynthesis;//speechSynthesis es una API nativa del navegador que convierte texto en voz.
+            //obtiene el texto seleccionado o todo el texto principal (hasta 8000 caracteres) para leer
             function getText(){
                 const sel = window.getSelection();
                 const s = sel && sel.toString().trim();
@@ -341,12 +347,13 @@ document.addEventListener('click', (e) => {
                 const main = document.getElementById('main') || document.body;
                 return (main.innerText || '').replace(/\s+/g,' ').trim().slice(0,8000);
             }
+            //reproduce si no está hablando; si ya habla, detiene la síntesis
             ttsBtn.addEventListener('click', () => {
                 if (!('speechSynthesis' in window)) { alert('Tu navegador no soporta lectura de voz.'); return; }
                 if (synth.speaking) { synth.cancel(); return; }
                 const u = new SpeechSynthesisUtterance(getText());
                 const lang = (LS.getItem('lang') || 'es');
-                u.lang = lang === 'en' ? 'en-US' : lang === 'fr' ? 'fr-FR' : 'es-ES';
+                u.lang = lang === 'en' ? 'en-US' : lang === 'fr' ? 'fr-FR' : 'es-ES';//define el idioma segun la preferencia guardada
                 synth.speak(u);
             });
         }

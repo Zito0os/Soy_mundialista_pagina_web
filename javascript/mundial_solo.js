@@ -8,7 +8,9 @@
   - Bracket de fase final renderizado en la misma página
 */
 
-// ----- Datos de ejemplo (puedes conectar a tu backend después) -----
+// ----- Datos de ejemplo -----
+//arreglo de 40 elementos con datos variados
+//.map para crear objetos de publicaciones recorre cada elemento del arrgelo
 const POSTS = Array.from({ length: 40 }).map((_, i) => ({
   id: i + 1,
   titulo: [
@@ -28,7 +30,11 @@ const POSTS = Array.from({ length: 40 }).map((_, i) => ({
   categoria: ['noticias', 'curiosidades', 'estadisticas'][i % 3],
 }));
 
+//math decimal aleatorio entre 0 y 1
+//multiplica por 30 y redondea al cercano entero
+
 // Comentarios de muestra para poblar la UI (similar a miPerfil)
+//pueden ser 2 o 3 comentarios por publicación
 const SAMPLE_AUTHORS = ['@maria_gomez','@carlos_futbol','@ana_deportes','@pedro_analyst','@futbol_lover','@historia_futbol'];
 const SAMPLE_TEXTS = [
   '¡Increíble análisis! Ese gol fue histórico.',
@@ -178,6 +184,10 @@ function buildCarousel() {
     btn.addEventListener('click', () => selectGroup(btn.dataset.grupo));
   });
 }
+
+//devuelve un arreglo de filas tr con datos de la tabla
+//btn es cada objeto de la tabla
+//para que todos tengan un evento click
 
 function selectGroup(key) {
   // marcar chip seleccionado
