@@ -122,8 +122,8 @@ function flagPathForTeam(name = ''){
     'marruecos': 'marruecos.webp',
     'brasil': 'brasil_bandera.png',
     'alemania': 'alemania.png',
-    'espana': 'españa.webp', // el archivo en disco contiene ñ
-    'españa': 'españa.webp',
+    'espana': 'españa.jpg', // el archivo en disco contiene ñ
+    'españa': 'españa.jpg',
     'italia': 'italia.png',
     'rusia': 'russia.png',
     'uruguay': 'uruguay.webp',
