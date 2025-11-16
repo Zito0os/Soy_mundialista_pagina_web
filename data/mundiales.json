@@ -1,0 +1,1282 @@
+{
+  "2022": {
+    "year": 2022,
+    "host": "Catar",
+    "dates": "20 Nov 2022 – 18 Dic 2022",
+    "teams": 32,
+    "champion": "Argentina",
+    "runnerUp": "Francia",
+    "topScorer": "Kylian Mbappé (8)",
+    "image": "imagenes/qatar.jpg",
+    "description": "La Copa Mundial de la FIFA Catar 2022 fue la primera disputada en Medio Oriente y la última con 32 selecciones.",
+    "grupos": {
+      "A": {
+        "tabla": [
+          { "eq": "Países Bajos", "pj": 3, "g": 2, "e": 1, "p": 0, "gf": 5, "gc": 1, "pts": 7 },
+          { "eq": "Senegal", "pj": 3, "g": 2, "e": 0, "p": 1, "gf": 5, "gc": 4, "pts": 6 },
+          { "eq": "Ecuador", "pj": 3, "g": 1, "e": 1, "p": 1, "gf": 4, "gc": 3, "pts": 4 },
+          { "eq": "Qatar", "pj": 3, "g": 0, "e": 0, "p": 3, "gf": 1, "gc": 7, "pts": 0 }
+        ],
+        "partidos": [
+          { "a": "Qatar", "b": "Ecuador", "r": "0-2", "fecha": "20-Nov", "hora": "17:00", "estadio": "Al Bayt" },
+          { "a": "Senegal", "b": "Países Bajos", "r": "0-2", "fecha": "21-Nov", "hora": "17:00", "estadio": "Al Thumama" },
+          { "a": "Qatar", "b": "Senegal", "r": "1-3", "fecha": "25-Nov", "hora": "14:00", "estadio": "Al Thumama" },
+          { "a": "Países Bajos", "b": "Ecuador", "r": "1-1", "fecha": "25-Nov", "hora": "17:00", "estadio": "Khalifa" },
+          { "a": "Ecuador", "b": "Senegal", "r": "1-2", "fecha": "29-Nov", "hora": "18:00", "estadio": "Khalifa" },
+          { "a": "Países Bajos", "b": "Qatar", "r": "2-0", "fecha": "29-Nov", "hora": "18:00", "estadio": "Al Bayt" }
+        ]
+      },
+      "B": {
+        "tabla": [
+          { "eq": "Inglaterra", "pj": 3, "g": 2, "e": 1, "p": 0, "gf": 9, "gc": 2, "pts": 7 },
+          { "eq": "EE. UU.", "pj": 3, "g": 1, "e": 2, "p": 0, "gf": 2, "gc": 1, "pts": 5 },
+          { "eq": "Irán", "pj": 3, "g": 1, "e": 0, "p": 2, "gf": 4, "gc": 7, "pts": 3 },
+          { "eq": "Gales", "pj": 3, "g": 0, "e": 1, "p": 2, "gf": 1, "gc": 6, "pts": 1 }
+        ],
+        "partidos": [
+          { "a": "Inglaterra", "b": "Irán", "r": "6-2", "fecha": "21-Nov", "hora": "13:00", "estadio": "Khalifa" },
+          { "a": "EE. UU.", "b": "Gales", "r": "1-1", "fecha": "21-Nov", "hora": "19:00", "estadio": "Ahmad bin Ali" },
+          { "a": "Gales", "b": "Irán", "r": "0-2", "fecha": "25-Nov", "hora": "13:00", "estadio": "Ahmad bin Ali" },
+          { "a": "Inglaterra", "b": "EE. UU.", "r": "0-0", "fecha": "25-Nov", "hora": "22:00", "estadio": "Al Bayt" },
+          { "a": "Gales", "b": "Inglaterra", "r": "0-3", "fecha": "29-Nov", "hora": "22:00", "estadio": "Ahmad bin Ali" },
+          { "a": "Irán", "b": "EE. UU.", "r": "0-1", "fecha": "29-Nov", "hora": "22:00", "estadio": "Al Thumama" }
+        ]
+      },
+      "C": {
+        "tabla": [
+          { "eq": "Argentina", "pj": 3, "g": 2, "e": 0, "p": 1, "gf": 5, "gc": 2, "pts": 6 },
+          { "eq": "Polonia", "pj": 3, "g": 1, "e": 1, "p": 1, "gf": 2, "gc": 2, "pts": 4 },
+          { "eq": "México", "pj": 3, "g": 1, "e": 1, "p": 1, "gf": 2, "gc": 3, "pts": 4 },
+          { "eq": "Arabia Saudita", "pj": 3, "g": 1, "e": 0, "p": 2, "gf": 3, "gc": 5, "pts": 3 }
+        ],
+        "partidos": [
+          { "a": "Argentina", "b": "Arabia Saudita", "r": "1-2", "fecha": "22-Nov", "hora": "13:00", "estadio": "Lusail" },
+          { "a": "México", "b": "Polonia", "r": "0-0", "fecha": "22-Nov", "hora": "19:00", "estadio": "Stadium 974" },
+          { "a": "Polonia", "b": "Arabia Saudita", "r": "2-0", "fecha": "26-Nov", "hora": "16:00", "estadio": "Education City" },
+          { "a": "Argentina", "b": "México", "r": "2-0", "fecha": "26-Nov", "hora": "22:00", "estadio": "Lusail" },
+          { "a": "Polonia", "b": "Argentina", "r": "0-2", "fecha": "30-Nov", "hora": "22:00", "estadio": "Stadium 974" },
+          { "a": "Arabia Saudita", "b": "México", "r": "1-2", "fecha": "30-Nov", "hora": "22:00", "estadio": "Lusail" }
+        ]
+      },
+      "D": {
+        "tabla": [
+          { "eq": "Francia", "pj": 3, "g": 2, "e": 0, "p": 1, "gf": 6, "gc": 3, "pts": 6 },
+          { "eq": "Australia", "pj": 3, "g": 2, "e": 0, "p": 1, "gf": 3, "gc": 4, "pts": 6 },
+          { "eq": "Túnez", "pj": 3, "g": 1, "e": 1, "p": 1, "gf": 1, "gc": 1, "pts": 4 },
+          { "eq": "Dinamarca", "pj": 3, "g": 0, "e": 1, "p": 2, "gf": 1, "gc": 3, "pts": 1 }
+        ],
+        "partidos": [
+          { "a": "Dinamarca", "b": "Túnez", "r": "0-0", "fecha": "22-Nov", "hora": "16:00", "estadio": "Education City" },
+          { "a": "Francia", "b": "Australia", "r": "4-1", "fecha": "22-Nov", "hora": "22:00", "estadio": "Al Janoub" },
+          { "a": "Túnez", "b": "Australia", "r": "0-1", "fecha": "26-Nov", "hora": "13:00", "estadio": "Al Janoub" },
+          { "a": "Francia", "b": "Dinamarca", "r": "2-1", "fecha": "26-Nov", "hora": "19:00", "estadio": "Stadium 974" },
+          { "a": "Australia", "b": "Dinamarca", "r": "1-0", "fecha": "30-Nov", "hora": "18:00", "estadio": "Al Janoub" },
+          { "a": "Túnez", "b": "Francia", "r": "1-0", "fecha": "30-Nov", "hora": "18:00", "estadio": "Education City" }
+        ]
+      },
+      "E": {
+        "tabla": [
+          { "eq": "Japón", "pj": 3, "g": 2, "e": 0, "p": 1, "gf": 4, "gc": 3, "pts": 6 },
+          { "eq": "España", "pj": 3, "g": 1, "e": 1, "p": 1, "gf": 9, "gc": 3, "pts": 4 },
+          { "eq": "Alemania", "pj": 3, "g": 1, "e": 1, "p": 1, "gf": 6, "gc": 5, "pts": 4 },
+          { "eq": "Costa Rica", "pj": 3, "g": 1, "e": 0, "p": 2, "gf": 3, "gc": 11, "pts": 3 }
+        ],
+        "partidos": [
+          { "a": "Alemania", "b": "Japón", "r": "1-2", "fecha": "23-Nov", "hora": "16:00", "estadio": "Khalifa" },
+          { "a": "España", "b": "Costa Rica", "r": "7-0", "fecha": "23-Nov", "hora": "19:00", "estadio": "Al Thumama" },
+          { "a": "Japón", "b": "Costa Rica", "r": "0-1", "fecha": "27-Nov", "hora": "13:00", "estadio": "Ahmad bin Ali" },
+          { "a": "España", "b": "Alemania", "r": "1-1", "fecha": "27-Nov", "hora": "22:00", "estadio": "Al Bayt" },
+          { "a": "Japón", "b": "España", "r": "2-1", "fecha": "1-Dec", "hora": "22:00", "estadio": "Al Bayt" },
+          { "a": "Costa Rica", "b": "Alemania", "r": "2-4", "fecha": "1-Dec", "hora": "22:00", "estadio": "Khalifa" }
+        ]
+      },
+      "F": {
+        "tabla": [
+          { "eq": "Marruecos", "pj": 3, "g": 2, "e": 1, "p": 0, "gf": 4, "gc": 1, "pts": 7 },
+          { "eq": "Croacia", "pj": 3, "g": 1, "e": 2, "p": 0, "gf": 4, "gc": 1, "pts": 5 },
+          { "eq": "Bélgica", "pj": 3, "g": 1, "e": 1, "p": 1, "gf": 1, "gc": 2, "pts": 4 },
+          { "eq": "Canadá", "pj": 3, "g": 0, "e": 0, "p": 3, "gf": 2, "gc": 7, "pts": 0 }
+        ],
+        "partidos": [
+          { "a": "Marruecos", "b": "Croacia", "r": "0-0", "fecha": "23-Nov", "hora": "13:00", "estadio": "Al Bayt" },
+          { "a": "Bélgica", "b": "Canadá", "r": "1-0", "fecha": "23-Nov", "hora": "22:00", "estadio": "Ahmad bin Ali" },
+          { "a": "Bélgica", "b": "Marruecos", "r": "0-2", "fecha": "27-Nov", "hora": "16:00", "estadio": "Al Thumama" },
+          { "a": "Croacia", "b": "Canadá", "r": "4-1", "fecha": "27-Nov", "hora": "19:00", "estadio": "Khalifa" },
+          { "a": "Croacia", "b": "Bélgica", "r": "0-0", "fecha": "1-Dec", "hora": "18:00", "estadio": "Khalifa" },
+          { "a": "Canadá", "b": "Marruecos", "r": "1-2", "fecha": "1-Dec", "hora": "18:00", "estadio": "Ahmad bin Ali" }
+        ]
+      },
+      "G": {
+        "tabla": [
+          { "eq": "Brasil", "pj": 3, "g": 2, "e": 0, "p": 1, "gf": 3, "gc": 1, "pts": 6 },
+          { "eq": "Suiza", "pj": 3, "g": 2, "e": 0, "p": 1, "gf": 4, "gc": 3, "pts": 6 },
+          { "eq": "Camerún", "pj": 3, "g": 1, "e": 1, "p": 1, "gf": 4, "gc": 4, "pts": 4 },
+          { "eq": "Serbia", "pj": 3, "g": 0, "e": 1, "p": 2, "gf": 5, "gc": 8, "pts": 1 }
+        ],
+        "partidos": [
+          { "a": "Suiza", "b": "Camerún", "r": "1-0", "fecha": "24-Nov", "hora": "13:00", "estadio": "Al Janoub" },
+          { "a": "Brasil", "b": "Serbia", "r": "2-0", "fecha": "24-Nov", "hora": "22:00", "estadio": "Lusail" },
+          { "a": "Camerún", "b": "Serbia", "r": "3-3", "fecha": "28-Nov", "hora": "13:00", "estadio": "Lusail" },
+          { "a": "Brasil", "b": "Suiza", "r": "1-0", "fecha": "28-Nov", "hora": "19:00", "estadio": "Stadium 974" },
+          { "a": "Serbia", "b": "Suiza", "r": "2-3", "fecha": "2-Dec", "hora": "22:00", "estadio": "Stadium 974" },
+          { "a": "Camerún", "b": "Brasil", "r": "1-0", "fecha": "2-Dec", "hora": "22:00", "estadio": "Lusail" }
+        ]
+      },
+      "H": {
+        "tabla": [
+          { "eq": "Portugal", "pj": 3, "g": 2, "e": 0, "p": 1, "gf": 6, "gc": 4, "pts": 6 },
+          { "eq": "Corea del Sur", "pj": 3, "g": 1, "e": 1, "p": 1, "gf": 4, "gc": 4, "pts": 4 },
+          { "eq": "Uruguay", "pj": 3, "g": 1, "e": 1, "p": 1, "gf": 2, "gc": 2, "pts": 4 },
+          { "eq": "Ghana", "pj": 3, "g": 1, "e": 0, "p": 2, "gf": 5, "gc": 7, "pts": 3 }
+        ],
+        "partidos": [
+          { "a": "Uruguay", "b": "Corea del Sur", "r": "0-0", "fecha": "24-Nov", "hora": "16:00", "estadio": "Education City" },
+          { "a": "Portugal", "b": "Ghana", "r": "3-2", "fecha": "24-Nov", "hora": "19:00", "estadio": "Stadium 974" },
+          { "a": "Corea del Sur", "b": "Ghana", "r": "2-3", "fecha": "28-Nov", "hora": "16:00", "estadio": "Education City" },
+          { "a": "Portugal", "b": "Uruguay", "r": "2-0", "fecha": "28-Nov", "hora": "22:00", "estadio": "Lusail" },
+          { "a": "Ghana", "b": "Uruguay", "r": "0-2", "fecha": "2-Dec", "hora": "18:00", "estadio": "Al Janoub" },
+          { "a": "Corea del Sur", "b": "Portugal", "r": "2-1", "fecha": "2-Dec", "hora": "18:00", "estadio": "Education City" }
+        ]
+      }
+    },
+    "faseFinal": {
+      "octavos": [
+        { "a": "Países Bajos", "b": "EE. UU.", "r": "3-1" },
+        { "a": "Argentina", "b": "Australia", "r": "2-1" },
+        { "a": "Francia", "b": "Polonia", "r": "3-1" },
+        { "a": "Inglaterra", "b": "Senegal", "r": "3-0" },
+        { "a": "Japón", "b": "Croacia", "r": "1(1)-1(3)" },
+        { "a": "Brasil", "b": "Corea del Sur", "r": "4-1" },
+        { "a": "Marruecos", "b": "España", "r": "0(3)-0(0)" },
+        { "a": "Portugal", "b": "Suiza", "r": "6-1" }
+      ],
+      "cuartos": [
+        { "a": "Croacia", "b": "Brasil", "r": "1(5)-1(3)" },
+        { "a": "Países Bajos", "b": "Argentina", "r": "2(3)-2(4)" },
+        { "a": "Marruecos", "b": "Portugal", "r": "1-0" },
+        { "a": "Inglaterra", "b": "Francia", "r": "1-2" }
+      ],
+      "semifinal": [
+        { "a": "Argentina", "b": "Croacia", "r": "3-0" },
+        { "a": "Francia", "b": "Marruecos", "r": "2-0" }
+      ],
+      "final": [ { "a": "Argentina", "b": "Francia", "r": "3(4)-3(2)" } ]
+    }
+  },
+  "2018": {
+    "year": 2018,
+    "host": "Rusia",
+    "dates": "14 Jun 2018 – 15 Jul 2018",
+    "teams": 32,
+    "champion": "Francia",
+    "runnerUp": "Croacia",
+    "topScorer": "Harry Kane (6)",
+    "image": "imagenes/russia.png",
+    "description": "Rusia 2018 coronó a Francia por segunda vez.",
+    "grupos": {
+      "A": {
+        "tabla": [
+          { "eq": "Uruguay", "pj": 3, "g": 3, "e": 0, "p": 0, "gf": 5, "gc": 0, "pts": 9 },
+          { "eq": "Rusia", "pj": 3, "g": 2, "e": 0, "p": 1, "gf": 8, "gc": 4, "pts": 6 },
+          { "eq": "Arabia Saudita", "pj": 3, "g": 1, "e": 0, "p": 2, "gf": 2, "gc": 7, "pts": 3 },
+          { "eq": "Egipto", "pj": 3, "g": 0, "e": 0, "p": 3, "gf": 2, "gc": 6, "pts": 0 }
+        ],
+        "partidos": [
+          { "a": "Rusia", "b": "Arabia Saudita", "r": "5-0", "fecha": "14-Jun", "hora": "18:00", "estadio": "Luzhniki" },
+          { "a": "Egipto", "b": "Uruguay", "r": "0-1", "fecha": "15-Jun", "hora": "17:00", "estadio": "Ekaterimburgo" },
+          { "a": "Rusia", "b": "Egipto", "r": "3-1", "fecha": "19-Jun", "hora": "21:00", "estadio": "San Petersburgo" },
+          { "a": "Uruguay", "b": "Arabia Saudita", "r": "1-0", "fecha": "20-Jun", "hora": "18:00", "estadio": "Rostov del Don" },
+          { "a": "Uruguay", "b": "Rusia", "r": "3-0", "fecha": "25-Jun", "hora": "18:00", "estadio": "Samara" },
+          { "a": "Arabia Saudita", "b": "Egipto", "r": "2-1", "fecha": "25-Jun", "hora": "17:00", "estadio": "Volgogrado" }
+        ]
+      },
+      "B": {
+        "tabla": [
+          { "eq": "España", "pj": 3, "g": 1, "e": 2, "p": 0, "gf": 6, "gc": 5, "pts": 5 },
+          { "eq": "Portugal", "pj": 3, "g": 1, "e": 2, "p": 0, "gf": 5, "gc": 4, "pts": 5 },
+          { "eq": "Irán", "pj": 3, "g": 1, "e": 1, "p": 1, "gf": 2, "gc": 2, "pts": 4 },
+          { "eq": "Marruecos", "pj": 3, "g": 0, "e": 1, "p": 2, "gf": 2, "gc": 4, "pts": 1 }
+        ],
+        "partidos": [
+          { "a": "Portugal", "b": "España", "r": "3-3", "fecha": "15-Jun", "hora": "21:00", "estadio": "Sochi" },
+          { "a": "Marruecos", "b": "Irán", "r": "0-1", "fecha": "15-Jun", "hora": "18:00", "estadio": "San Petersburgo" },
+          { "a": "Portugal", "b": "Marruecos", "r": "1-0", "fecha": "20-Jun", "hora": "15:00", "estadio": "Luzhniki" },
+          { "a": "Irán", "b": "España", "r": "0-1", "fecha": "20-Jun", "hora": "21:00", "estadio": "Kazan" },
+          { "a": "Irán", "b": "Portugal", "r": "1-1", "fecha": "25-Jun", "hora": "21:00", "estadio": "Saransk" },
+          { "a": "España", "b": "Marruecos", "r": "2-2", "fecha": "25-Jun", "hora": "20:00", "estadio": "Kaliningrado" }
+        ]
+      },
+      "C": {
+        "tabla": [
+          { "eq": "Francia", "pj": 3, "g": 2, "e": 1, "p": 0, "gf": 3, "gc": 1, "pts": 7 },
+          { "eq": "Dinamarca", "pj": 3, "g": 1, "e": 2, "p": 0, "gf": 2, "gc": 1, "pts": 5 },
+          { "eq": "Perú", "pj": 3, "g": 1, "e": 0, "p": 2, "gf": 2, "gc": 2, "pts": 3 },
+          { "eq": "Australia", "pj": 3, "g": 0, "e": 1, "p": 2, "gf": 2, "gc": 5, "pts": 1 }
+        ],
+        "partidos": [
+          { "a": "Francia", "b": "Australia", "r": "2-1", "fecha": "16-Jun", "hora": "13:00", "estadio": "Kazan" },
+          { "a": "Perú", "b": "Dinamarca", "r": "0-1", "fecha": "16-Jun", "hora": "19:00", "estadio": "Saransk" },
+          { "a": "Dinamarca", "b": "Australia", "r": "1-1", "fecha": "21-Jun", "hora": "16:00", "estadio": "Samara" },
+          { "a": "Francia", "b": "Perú", "r": "1-0", "fecha": "21-Jun", "hora": "17:00", "estadio": "Ekaterimburgo" },
+          { "a": "Dinamarca", "b": "Francia", "r": "0-0", "fecha": "26-Jun", "hora": "17:00", "estadio": "Luzhniki" },
+          { "a": "Australia", "b": "Perú", "r": "0-2", "fecha": "26-Jun", "hora": "19:00", "estadio": "Sochi" }
+        ]
+      },
+      "D": {
+        "tabla": [
+          { "eq": "Croacia", "pj": 3, "g": 3, "e": 0, "p": 0, "gf": 7, "gc": 1, "pts": 9 },
+          { "eq": "Argentina", "pj": 3, "g": 1, "e": 1, "p": 1, "gf": 3, "gc": 5, "pts": 4 },
+          { "eq": "Nigeria", "pj": 3, "g": 1, "e": 0, "p": 2, "gf": 3, "gc": 4, "pts": 3 },
+          { "eq": "Islandia", "pj": 3, "g": 0, "e": 1, "p": 2, "gf": 2, "gc": 5, "pts": 1 }
+        ],
+        "partidos": [
+          { "a": "Argentina", "b": "Islandia", "r": "1-1", "fecha": "16-Jun", "hora": "16:00", "estadio": "Moscú Spartak" },
+          { "a": "Croacia", "b": "Nigeria", "r": "2-0", "fecha": "16-Jun", "hora": "21:00", "estadio": "Kaliningrado" },
+          { "a": "Argentina", "b": "Croacia", "r": "0-3", "fecha": "21-Jun", "hora": "21:00", "estadio": "Nizhni Nóvgorod" },
+          { "a": "Nigeria", "b": "Islandia", "r": "2-0", "fecha": "22-Jun", "hora": "18:00", "estadio": "Volgogrado" },
+          { "a": "Nigeria", "b": "Argentina", "r": "1-2", "fecha": "26-Jun", "hora": "21:00", "estadio": "San Petersburgo" },
+          { "a": "Islandia", "b": "Croacia", "r": "1-2", "fecha": "26-Jun", "hora": "21:00", "estadio": "Rostov del Don" }
+        ]
+      },
+      "E": {
+        "tabla": [
+          { "eq": "Brasil", "pj": 3, "g": 2, "e": 1, "p": 0, "gf": 5, "gc": 1, "pts": 7 },
+          { "eq": "Suiza", "pj": 3, "g": 1, "e": 2, "p": 0, "gf": 5, "gc": 4, "pts": 5 },
+          { "eq": "Serbia", "pj": 3, "g": 1, "e": 0, "p": 2, "gf": 2, "gc": 4, "pts": 3 },
+          { "eq": "Costa Rica", "pj": 3, "g": 0, "e": 1, "p": 2, "gf": 2, "gc": 5, "pts": 1 }
+        ],
+        "partidos": [
+          { "a": "Costa Rica", "b": "Serbia", "r": "0-1", "fecha": "17-Jun", "hora": "16:00", "estadio": "Samara" },
+          { "a": "Brasil", "b": "Suiza", "r": "1-1", "fecha": "17-Jun", "hora": "21:00", "estadio": "Rostov del Don" },
+          { "a": "Brasil", "b": "Costa Rica", "r": "2-0", "fecha": "22-Jun", "hora": "15:00", "estadio": "San Petersburgo" },
+          { "a": "Serbia", "b": "Suiza", "r": "1-2", "fecha": "22-Jun", "hora": "20:00", "estadio": "Kaliningrado" },
+          { "a": "Serbia", "b": "Brasil", "r": "0-2", "fecha": "27-Jun", "hora": "21:00", "estadio": "Moscú Spartak" },
+          { "a": "Suiza", "b": "Costa Rica", "r": "2-2", "fecha": "27-Jun", "hora": "22:00", "estadio": "Nizhni Nóvgorod" }
+        ]
+      },
+      "F": {
+        "tabla": [
+          { "eq": "Suecia", "pj": 3, "g": 2, "e": 0, "p": 1, "gf": 5, "gc": 2, "pts": 6 },
+          { "eq": "México", "pj": 3, "g": 2, "e": 0, "p": 1, "gf": 3, "gc": 4, "pts": 6 },
+          { "eq": "Corea del Sur", "pj": 3, "g": 1, "e": 0, "p": 2, "gf": 3, "gc": 3, "pts": 3 },
+          { "eq": "Alemania", "pj": 3, "g": 1, "e": 0, "p": 2, "gf": 2, "gc": 4, "pts": 3 }
+        ],
+        "partidos": [
+          { "a": "Alemania", "b": "México", "r": "0-1", "fecha": "17-Jun", "hora": "18:00", "estadio": "Luzhniki" },
+          { "a": "Suecia", "b": "Corea del Sur", "r": "1-0", "fecha": "18-Jun", "hora": "15:00", "estadio": "Nizhni Nóvgorod" },
+          { "a": "Corea del Sur", "b": "México", "r": "1-2", "fecha": "23-Jun", "hora": "18:00", "estadio": "Rostov del Don" },
+          { "a": "Alemania", "b": "Suecia", "r": "2-1", "fecha": "23-Jun", "hora": "21:00", "estadio": "Sochi" },
+          { "a": "Corea del Sur", "b": "Alemania", "r": "2-0", "fecha": "27-Jun", "hora": "17:00", "estadio": "Kazan" },
+          { "a": "México", "b": "Suecia", "r": "0-3", "fecha": "27-Jun", "hora": "17:00", "estadio": "Ekaterimburgo" }
+        ]
+      },
+      "G": {
+        "tabla": [
+          { "eq": "Bélgica", "pj": 3, "g": 3, "e": 0, "p": 0, "gf": 9, "gc": 2, "pts": 9 },
+          { "eq": "Inglaterra", "pj": 3, "g": 2, "e": 0, "p": 1, "gf": 8, "gc": 3, "pts": 6 },
+          { "eq": "Túnez", "pj": 3, "g": 1, "e": 0, "p": 2, "gf": 5, "gc": 8, "pts": 3 },
+          { "eq": "Panamá", "pj": 3, "g": 0, "e": 0, "p": 3, "gf": 2, "gc": 11, "pts": 0 }
+        ],
+        "partidos": [
+          { "a": "Bélgica", "b": "Panamá", "r": "3-0", "fecha": "18-Jun", "hora": "18:00", "estadio": "Sochi" },
+          { "a": "Túnez", "b": "Inglaterra", "r": "1-2", "fecha": "18-Jun", "hora": "21:00", "estadio": "Volgogrado" },
+          { "a": "Bélgica", "b": "Túnez", "r": "5-2", "fecha": "23-Jun", "hora": "15:00", "estadio": "Moscú Spartak" },
+          { "a": "Inglaterra", "b": "Panamá", "r": "6-1", "fecha": "24-Jun", "hora": "15:00", "estadio": "Nizhni Nóvgorod" },
+          { "a": "Inglaterra", "b": "Bélgica", "r": "0-1", "fecha": "28-Jun", "hora": "20:00", "estadio": "Kaliningrado" },
+          { "a": "Panamá", "b": "Túnez", "r": "1-2", "fecha": "28-Jun", "hora": "21:00", "estadio": "Saransk" }
+        ]
+      },
+      "H": {
+        "tabla": [
+          { "eq": "Colombia", "pj": 3, "g": 2, "e": 0, "p": 1, "gf": 5, "gc": 2, "pts": 6 },
+          { "eq": "Japón", "pj": 3, "g": 1, "e": 1, "p": 1, "gf": 4, "gc": 4, "pts": 4 },
+          { "eq": "Senegal", "pj": 3, "g": 1, "e": 1, "p": 1, "gf": 4, "gc": 4, "pts": 4 },
+          { "eq": "Polonia", "pj": 3, "g": 1, "e": 0, "p": 2, "gf": 2, "gc": 5, "pts": 3 }
+        ],
+        "partidos": [
+          { "a": "Colombia", "b": "Japón", "r": "1-2", "fecha": "19-Jun", "hora": "15:00", "estadio": "Saransk" },
+          { "a": "Polonia", "b": "Senegal", "r": "1-2", "fecha": "19-Jun", "hora": "18:00", "estadio": "Moscú Spartak" },
+          { "a": "Japón", "b": "Senegal", "r": "2-2", "fecha": "24-Jun", "hora": "20:00", "estadio": "Ekaterimburgo" },
+          { "a": "Polonia", "b": "Colombia", "r": "0-3", "fecha": "24-Jun", "hora": "21:00", "estadio": "Kazan" },
+          { "a": "Japón", "b": "Polonia", "r": "0-1", "fecha": "28-Jun", "hora": "17:00", "estadio": "Volgogrado" },
+          { "a": "Senegal", "b": "Colombia", "r": "0-1", "fecha": "28-Jun", "hora": "17:00", "estadio": "Samara" }
+        ]
+      }
+    },
+    "faseFinal": {
+      "octavos": [
+        { "a": "Francia", "b": "Argentina", "r": "4-3" },
+        { "a": "Uruguay", "b": "Portugal", "r": "2-1" },
+        { "a": "España", "b": "Rusia", "r": "1(3)-1(4)" },
+        { "a": "Croacia", "b": "Dinamarca", "r": "1(3)-1(2)" },
+        { "a": "Brasil", "b": "México", "r": "2-0" },
+        { "a": "Bélgica", "b": "Japón", "r": "3-2" },
+        { "a": "Suecia", "b": "Suiza", "r": "1-0" },
+        { "a": "Colombia", "b": "Inglaterra", "r": "1(3)-1(4)" }
+      ],
+      "cuartos": [
+        { "a": "Uruguay", "b": "Francia", "r": "0-2" },
+        { "a": "Brasil", "b": "Bélgica", "r": "1-2" },
+        { "a": "Suecia", "b": "Inglaterra", "r": "0-2" },
+        { "a": "Rusia", "b": "Croacia", "r": "2(3)-2(4)" }
+      ],
+      "semifinal": [
+        { "a": "Francia", "b": "Bélgica", "r": "1-0" },
+        { "a": "Croacia", "b": "Inglaterra", "r": "2-1" }
+      ],
+      "final": [ { "a": "Francia", "b": "Croacia", "r": "4-2" } ]
+    }
+  },
+  "2014": {
+    "year": 2014,
+    "host": "Brasil",
+    "dates": "12 Jun 2014 – 13 Jul 2014",
+    "teams": 32,
+    "champion": "Alemania",
+    "runnerUp": "Argentina",
+    "topScorer": "James Rodríguez (6)",
+    "image": "imagenes/brasil.png",
+    "description": "Brasil 2014 y el histórico 7-1. Alemania campeón.",
+    "grupos": {
+      "A": {
+        "tabla": [
+          { "eq": "Brasil", "pj": 3, "g": 2, "e": 1, "p": 0, "gf": 7, "gc": 2, "pts": 7 },
+          { "eq": "México", "pj": 3, "g": 2, "e": 1, "p": 0, "gf": 4, "gc": 1, "pts": 7 },
+          { "eq": "Croacia", "pj": 3, "g": 1, "e": 0, "p": 2, "gf": 6, "gc": 6, "pts": 3 },
+          { "eq": "Camerún", "pj": 3, "g": 0, "e": 0, "p": 3, "gf": 1, "gc": 9, "pts": 0 }
+        ],
+        "partidos": [
+          { "a": "Brasil", "b": "Croacia", "r": "3-1", "fecha": "12-Jun", "hora": "17:00", "estadio": "Arena Corinthians" },
+          { "a": "México", "b": "Camerún", "r": "1-0", "fecha": "13-Jun", "hora": "13:00", "estadio": "Estadio das Dunas" },
+          { "a": "Brasil", "b": "México", "r": "0-0", "fecha": "17-Jun", "hora": "16:00", "estadio": "Estadio Castelão" },
+          { "a": "Camerún", "b": "Croacia", "r": "0-4", "fecha": "18-Jun", "hora": "18:00", "estadio": "Arena Amazônia" },
+          { "a": "Camerún", "b": "Brasil", "r": "1-4", "fecha": "23-Jun", "hora": "17:00", "estadio": "Brasilia" },
+          { "a": "Croacia", "b": "México", "r": "1-3", "fecha": "23-Jun", "hora": "17:00", "estadio": "Arena Pernambuco" }
+        ]
+      },
+      "B": {
+        "tabla": [
+          { "eq": "Países Bajos", "pj": 3, "g": 3, "e": 0, "p": 0, "gf": 10, "gc": 3, "pts": 9 },
+          { "eq": "Chile", "pj": 3, "g": 2, "e": 0, "p": 1, "gf": 5, "gc": 3, "pts": 6 },
+          { "eq": "España", "pj": 3, "g": 1, "e": 0, "p": 2, "gf": 4, "gc": 7, "pts": 3 },
+          { "eq": "Australia", "pj": 3, "g": 0, "e": 0, "p": 3, "gf": 3, "gc": 9, "pts": 0 }
+        ],
+        "partidos": [
+          { "a": "España", "b": "Países Bajos", "r": "1-5", "fecha": "13-Jun", "hora": "16:00", "estadio": "Arena Fonte Nova" },
+          { "a": "Chile", "b": "Australia", "r": "3-1", "fecha": "13-Jun", "hora": "18:00", "estadio": "Arena Pantanal" },
+          { "a": "Australia", "b": "Países Bajos", "r": "2-3", "fecha": "18-Jun", "hora": "13:00", "estadio": "Beira-Rio" },
+          { "a": "España", "b": "Chile", "r": "0-2", "fecha": "18-Jun", "hora": "16:00", "estadio": "Maracaná" },
+          { "a": "Australia", "b": "España", "r": "0-3", "fecha": "23-Jun", "hora": "13:00", "estadio": "Arena da Baixada" },
+          { "a": "Países Bajos", "b": "Chile", "r": "2-0", "fecha": "23-Jun", "hora": "13:00", "estadio": "Arena Corinthians" }
+        ]
+      },
+      "C": {
+        "tabla": [
+          { "eq": "Colombia", "pj": 3, "g": 3, "e": 0, "p": 0, "gf": 9, "gc": 2, "pts": 9 },
+          { "eq": "Grecia", "pj": 3, "g": 1, "e": 1, "p": 1, "gf": 2, "gc": 4, "pts": 4 },
+          { "eq": "Costa de Marfil", "pj": 3, "g": 1, "e": 0, "p": 2, "gf": 4, "gc": 5, "pts": 3 },
+          { "eq": "Japón", "pj": 3, "g": 0, "e": 1, "p": 2, "gf": 2, "gc": 6, "pts": 1 }
+        ],
+        "partidos": [
+          { "a": "Colombia", "b": "Grecia", "r": "3-0", "fecha": "14-Jun", "hora": "13:00", "estadio": "Mineirão" },
+          { "a": "Costa de Marfil", "b": "Japón", "r": "2-1", "fecha": "14-Jun", "hora": "22:00", "estadio": "Arena Pernambuco" },
+          { "a": "Colombia", "b": "Costa de Marfil", "r": "2-1", "fecha": "19-Jun", "hora": "13:00", "estadio": "Brasilia" },
+          { "a": "Japón", "b": "Grecia", "r": "0-0", "fecha": "19-Jun", "hora": "19:00", "estadio": "Estadio das Dunas" },
+          { "a": "Japón", "b": "Colombia", "r": "1-4", "fecha": "24-Jun", "hora": "16:00", "estadio": "Arena Pantanal" },
+          { "a": "Grecia", "b": "Costa de Marfil", "r": "2-1", "fecha": "24-Jun", "hora": "17:00", "estadio": "Estadio Castelão" }
+        ]
+      },
+      "D": {
+        "tabla": [
+          { "eq": "Costa Rica", "pj": 3, "g": 2, "e": 1, "p": 0, "gf": 4, "gc": 1, "pts": 7 },
+          { "eq": "Uruguay", "pj": 3, "g": 2, "e": 0, "p": 1, "gf": 4, "gc": 4, "pts": 6 },
+          { "eq": "Italia", "pj": 3, "g": 1, "e": 0, "p": 2, "gf": 2, "gc": 3, "pts": 3 },
+          { "eq": "Inglaterra", "pj": 3, "g": 0, "e": 1, "p": 2, "gf": 2, "gc": 4, "pts": 1 }
+        ],
+        "partidos": [
+          { "a": "Uruguay", "b": "Costa Rica", "r": "1-3", "fecha": "14-Jun", "hora": "16:00", "estadio": "Estadio Castelão" },
+          { "a": "Inglaterra", "b": "Italia", "r": "1-2", "fecha": "14-Jun", "hora": "18:00", "estadio": "Arena Amazônia" },
+          { "a": "Uruguay", "b": "Inglaterra", "r": "2-1", "fecha": "19-Jun", "hora": "16:00", "estadio": "Arena Corinthians" },
+          { "a": "Italia", "b": "Costa Rica", "r": "0-1", "fecha": "20-Jun", "hora": "13:00", "estadio": "Arena Pernambuco" },
+          { "a": "Italia", "b": "Uruguay", "r": "0-1", "fecha": "24-Jun", "hora": "13:00", "estadio": "Estadio das Dunas" },
+          { "a": "Costa Rica", "b": "Inglaterra", "r": "0-0", "fecha": "24-Jun", "hora": "13:00", "estadio": "Mineirão" }
+        ]
+      },
+      "E": {
+        "tabla": [
+          { "eq": "Francia", "pj": 3, "g": 2, "e": 1, "p": 0, "gf": 8, "gc": 2, "pts": 7 },
+          { "eq": "Suiza", "pj": 3, "g": 2, "e": 0, "p": 1, "gf": 7, "gc": 6, "pts": 6 },
+          { "eq": "Ecuador", "pj": 3, "g": 1, "e": 1, "p": 1, "gf": 3, "gc": 3, "pts": 4 },
+          { "eq": "Honduras", "pj": 3, "g": 0, "e": 0, "p": 3, "gf": 1, "gc": 8, "pts": 0 }
+        ],
+        "partidos": [
+          { "a": "Suiza", "b": "Ecuador", "r": "2-1", "fecha": "15-Jun", "hora": "13:00", "estadio": "Brasilia" },
+          { "a": "Francia", "b": "Honduras", "r": "3-0", "fecha": "15-Jun", "hora": "16:00", "estadio": "Beira-Rio" },
+          { "a": "Suiza", "b": "Francia", "r": "2-5", "fecha": "20-Jun", "hora": "16:00", "estadio": "Arena Fonte Nova" },
+          { "a": "Honduras", "b": "Ecuador", "r": "1-2", "fecha": "20-Jun", "hora": "19:00", "estadio": "Arena da Baixada" },
+          { "a": "Honduras", "b": "Suiza", "r": "0-3", "fecha": "25-Jun", "hora": "16:00", "estadio": "Arena Amazônia" },
+          { "a": "Ecuador", "b": "Francia", "r": "0-0", "fecha": "25-Jun", "hora": "17:00", "estadio": "Maracaná" }
+        ]
+      },
+      "F": {
+        "tabla": [
+          { "eq": "Argentina", "pj": 3, "g": 3, "e": 0, "p": 0, "gf": 6, "gc": 3, "pts": 9 },
+          { "eq": "Nigeria", "pj": 3, "g": 1, "e": 1, "p": 1, "gf": 3, "gc": 3, "pts": 4 },
+          { "eq": "Bosnia y Herzegovina", "pj": 3, "g": 1, "e": 0, "p": 2, "gf": 4, "gc": 4, "pts": 3 },
+          { "eq": "Irán", "pj": 3, "g": 0, "e": 1, "p": 2, "gf": 1, "gc": 4, "pts": 1 }
+        ],
+        "partidos": [
+          { "a": "Argentina", "b": "Bosnia y Herzegovina", "r": "2-1", "fecha": "15-Jun", "hora": "19:00", "estadio": "Maracaná" },
+          { "a": "Irán", "b": "Nigeria", "r": "0-0", "fecha": "16-Jun", "hora": "16:00", "estadio": "Arena da Baixada" },
+          { "a": "Argentina", "b": "Irán", "r": "1-0", "fecha": "21-Jun", "hora": "13:00", "estadio": "Mineirão" },
+          { "a": "Nigeria", "b": "Bosnia y Herzegovina", "r": "1-0", "fecha": "21-Jun", "hora": "18:00", "estadio": "Arena Pantanal" },
+          { "a": "Nigeria", "b": "Argentina", "r": "2-3", "fecha": "25-Jun", "hora": "13:00", "estadio": "Beira-Rio" },
+          { "a": "Bosnia y Herzegovina", "b": "Irán", "r": "3-1", "fecha": "25-Jun", "hora": "13:00", "estadio": "Arena Fonte Nova" }
+        ]
+      },
+      "G": {
+        "tabla": [
+          { "eq": "Alemania", "pj": 3, "g": 2, "e": 1, "p": 0, "gf": 7, "gc": 2, "pts": 7 },
+          { "eq": "EE. UU.", "pj": 3, "g": 1, "e": 1, "p": 1, "gf": 4, "gc": 4, "pts": 4 },
+          { "eq": "Portugal", "pj": 3, "g": 1, "e": 1, "p": 1, "gf": 4, "gc": 7, "pts": 4 },
+          { "eq": "Ghana", "pj": 3, "g": 0, "e": 1, "p": 2, "gf": 4, "gc": 6, "pts": 1 }
+        ],
+        "partidos": [
+          { "a": "Alemania", "b": "Portugal", "r": "4-0", "fecha": "16-Jun", "hora": "13:00", "estadio": "Arena Fonte Nova" },
+          { "a": "Ghana", "b": "EE. UU.", "r": "1-2", "fecha": "16-Jun", "hora": "19:00", "estadio": "Estadio das Dunas" },
+          { "a": "Alemania", "b": "Ghana", "r": "2-2", "fecha": "21-Jun", "hora": "16:00", "estadio": "Estadio Castelão" },
+          { "a": "EE. UU.", "b": "Portugal", "r": "2-2", "fecha": "22-Jun", "hora": "18:00", "estadio": "Arena Amazônia" },
+          { "a": "EE. UU.", "b": "Alemania", "r": "0-1", "fecha": "26-Jun", "hora": "13:00", "estadio": "Arena Pernambuco" },
+          { "a": "Portugal", "b": "Ghana", "r": "2-1", "fecha": "26-Jun", "hora": "13:00", "estadio": "Brasilia" }
+        ]
+      },
+      "H": {
+        "tabla": [
+          { "eq": "Bélgica", "pj": 3, "g": 3, "e": 0, "p": 0, "gf": 4, "gc": 1, "pts": 9 },
+          { "eq": "Argelia", "pj": 3, "g": 1, "e": 1, "p": 1, "gf": 6, "gc": 5, "pts": 4 },
+          { "eq": "Rusia", "pj": 3, "g": 0, "e": 2, "p": 1, "gf": 2, "gc": 3, "pts": 2 },
+          { "eq": "Corea del Sur", "pj": 3, "g": 0, "e": 1, "p": 2, "gf": 3, "gc": 6, "pts": 1 }
+        ],
+        "partidos": [
+          { "a": "Bélgica", "b": "Argelia", "r": "2-1", "fecha": "17-Jun", "hora": "13:00", "estadio": "Mineirão" },
+          { "a": "Rusia", "b": "Corea del Sur", "r": "1-1", "fecha": "17-Jun", "hora": "18:00", "estadio": "Arena Pantanal" },
+          { "a": "Bélgica", "b": "Rusia", "r": "1-0", "fecha": "22-Jun", "hora": "13:00", "estadio": "Maracaná" },
+          { "a": "Corea del Sur", "b": "Argelia", "r": "2-4", "fecha": "22-Jun", "hora": "16:00", "estadio": "Beira-Rio" },
+          { "a": "Corea del Sur", "b": "Bélgica", "r": "0-1", "fecha": "26-Jun", "hora": "17:00", "estadio": "Arena Corinthians" },
+          { "a": "Argelia", "b": "Rusia", "r": "1-1", "fecha": "26-Jun", "hora": "17:00", "estadio": "Arena da Baixada" }
+        ]
+      }
+    },
+    "faseFinal": {
+      "octavos": [
+        { "a": "Brasil", "b": "Chile", "r": "1(3)-1(2)" },
+        { "a": "Colombia", "b": "Uruguay", "r": "2-0" },
+        { "a": "Países Bajos", "b": "México", "r": "2-1" },
+        { "a": "Costa Rica", "b": "Grecia", "r": "1(5)-1(3)" },
+        { "a": "Francia", "b": "Nigeria", "r": "2-0" },
+        { "a": "Alemania", "b": "Argelia", "r": "2-1" },
+        { "a": "Argentina", "b": "Suiza", "r": "1-0" },
+        { "a": "Bélgica", "b": "EE. UU.", "r": "2-1" }
+      ],
+      "cuartos": [
+        { "a": "Francia", "b": "Alemania", "r": "0-1" },
+        { "a": "Brasil", "b": "Colombia", "r": "2-1" },
+        { "a": "Argentina", "b": "Bélgica", "r": "1-0" },
+        { "a": "Países Bajos", "b": "Costa Rica", "r": "0(4)-0(3)" }
+      ],
+      "semifinal": [
+        { "a": "Brasil", "b": "Alemania", "r": "1-7" },
+        { "a": "Países Bajos", "b": "Argentina", "r": "0(2)-0(4)" }
+      ],
+      "final": [ { "a": "Alemania", "b": "Argentina", "r": "1-0" } ]
+    }
+  },
+  "2010": {
+    "year": 2010,
+    "host": "Sudáfrica",
+    "dates": "11 Jun 2010 – 11 Jul 2010",
+    "teams": 32,
+    "champion": "España",
+    "runnerUp": "Países Bajos",
+    "topScorer": "Müller, Villa, Sneijder, Forlán (5)",
+    "image": "imagenes/sudafrica.jpg",
+    "description": "España ganó su primer título mundial.",
+    "grupos": {
+      "A": {
+        "tabla": [
+          { "eq": "Uruguay", "pj": 3, "g": 2, "e": 1, "p": 0, "gf": 4, "gc": 0, "pts": 7 },
+          { "eq": "México", "pj": 3, "g": 1, "e": 1, "p": 1, "gf": 3, "gc": 2, "pts": 4 },
+          { "eq": "Sudáfrica", "pj": 3, "g": 1, "e": 1, "p": 1, "gf": 3, "gc": 5, "pts": 4 },
+          { "eq": "Francia", "pj": 3, "g": 0, "e": 1, "p": 2, "gf": 1, "gc": 4, "pts": 1 }
+        ],
+        "partidos": [
+          { "a": "Sudáfrica", "b": "México", "r": "1-1", "fecha": "11-Jun", "hora": "16:00", "estadio": "Soccer City" },
+          { "a": "Uruguay", "b": "Francia", "r": "0-0", "fecha": "11-Jun", "hora": "20:30", "estadio": "Green Point" },
+          { "a": "Sudáfrica", "b": "Uruguay", "r": "0-3", "fecha": "16-Jun", "hora": "20:30", "estadio": "Loftus Versfeld" },
+          { "a": "Francia", "b": "México", "r": "0-2", "fecha": "17-Jun", "hora": "20:30", "estadio": "Peter Mokaba" },
+          { "a": "México", "b": "Uruguay", "r": "0-1", "fecha": "22-Jun", "hora": "16:00", "estadio": "Royal Bafokeng" },
+          { "a": "Francia", "b": "Sudáfrica", "r": "1-2", "fecha": "22-Jun", "hora": "16:00", "estadio": "Free State" }
+        ]
+      },
+      "B": {
+        "tabla": [
+          { "eq": "Argentina", "pj": 3, "g": 3, "e": 0, "p": 0, "gf": 7, "gc": 2, "pts": 9 },
+          { "eq": "Corea del Sur", "pj": 3, "g": 1, "e": 1, "p": 1, "gf": 5, "gc": 6, "pts": 4 },
+          { "eq": "Grecia", "pj": 3, "g": 1, "e": 0, "p": 2, "gf": 2, "gc": 5, "pts": 3 },
+          { "eq": "Nigeria", "pj": 3, "g": 0, "e": 1, "p": 2, "gf": 3, "gc": 5, "pts": 1 }
+        ],
+        "partidos": [
+          { "a": "Argentina", "b": "Nigeria", "r": "1-0", "fecha": "12-Jun", "hora": "13:00", "estadio": "Ellis Park" },
+          { "a": "Corea del Sur", "b": "Grecia", "r": "2-0", "fecha": "12-Jun", "hora": "16:00", "estadio": "Nelson Mandela Bay" },
+          { "a": "Argentina", "b": "Corea del Sur", "r": "4-1", "fecha": "17-Jun", "hora": "13:00", "estadio": "Soccer City" },
+          { "a": "Grecia", "b": "Nigeria", "r": "2-1", "fecha": "17-Jun", "hora": "16:00", "estadio": "Free State" },
+          { "a": "Grecia", "b": "Argentina", "r": "0-2", "fecha": "22-Jun", "hora": "20:30", "estadio": "Peter Mokaba" },
+          { "a": "Nigeria", "b": "Corea del Sur", "r": "2-2", "fecha": "22-Jun", "hora": "20:30", "estadio": "Durban" }
+        ]
+      },
+      "C": {
+        "tabla": [
+          { "eq": "EE. UU.", "pj": 3, "g": 1, "e": 2, "p": 0, "gf": 4, "gc": 3, "pts": 5 },
+          { "eq": "Inglaterra", "pj": 3, "g": 1, "e": 2, "p": 0, "gf": 2, "gc": 1, "pts": 5 },
+          { "eq": "Eslovenia", "pj": 3, "g": 1, "e": 1, "p": 1, "gf": 3, "gc": 3, "pts": 4 },
+          { "eq": "Argelia", "pj": 3, "g": 0, "e": 1, "p": 2, "gf": 0, "gc": 2, "pts": 1 }
+        ],
+        "partidos": [
+          { "a": "Inglaterra", "b": "EE. UU.", "r": "1-1", "fecha": "12-Jun", "hora": "20:30", "estadio": "Royal Bafokeng" },
+          { "a": "Argelia", "b": "Eslovenia", "r": "0-1", "fecha": "13-Jun", "hora": "13:00", "estadio": "Peter Mokaba" },
+          { "a": "Eslovenia", "b": "EE. UU.", "r": "2-2", "fecha": "18-Jun", "hora": "13:00", "estadio": "Ellis Park" },
+          { "a": "Inglaterra", "b": "Argelia", "r": "0-0", "fecha": "18-Jun", "hora": "20:30", "estadio": "Green Point" },
+          { "a": "Eslovenia", "b": "Inglaterra", "r": "0-1", "fecha": "23-Jun", "hora": "16:00", "estadio": "Nelson Mandela Bay" },
+          { "a": "EE. UU.", "b": "Argelia", "r": "1-0", "fecha": "23-Jun", "hora": "16:00", "estadio": "Loftus Versfeld" }
+        ]
+      },
+      "D": {
+        "tabla": [
+          { "eq": "Alemania", "pj": 3, "g": 2, "e": 0, "p": 1, "gf": 5, "gc": 1, "pts": 6 },
+          { "eq": "Ghana", "pj": 3, "g": 1, "e": 1, "p": 1, "gf": 2, "gc": 2, "pts": 4 },
+          { "eq": "Australia", "pj": 3, "g": 1, "e": 1, "p": 1, "gf": 3, "gc": 6, "pts": 4 },
+          { "eq": "Serbia", "pj": 3, "g": 1, "e": 0, "p": 2, "gf": 2, "gc": 2, "pts": 3 }
+        ],
+        "partidos": [
+          { "a": "Alemania", "b": "Australia", "r": "4-0", "fecha": "13-Jun", "hora": "16:00", "estadio": "Durban" },
+          { "a": "Serbia", "b": "Ghana", "r": "0-1", "fecha": "13-Jun", "hora": "20:30", "estadio": "Loftus Versfeld" },
+          { "a": "Alemania", "b": "Serbia", "r": "0-1", "fecha": "18-Jun", "hora": "16:00", "estadio": "Nelson Mandela Bay" },
+          { "a": "Ghana", "b": "Australia", "r": "1-1", "fecha": "19-Jun", "hora": "13:00", "estadio": "Royal Bafokeng" },
+          { "a": "Ghana", "b": "Alemania", "r": "0-1", "fecha": "23-Jun", "hora": "20:30", "estadio": "Soccer City" },
+          { "a": "Australia", "b": "Serbia", "r": "2-1", "fecha": "23-Jun", "hora": "20:30", "estadio": "Mbombela" }
+        ]
+      },
+      "E": {
+        "tabla": [
+          { "eq": "Países Bajos", "pj": 3, "g": 3, "e": 0, "p": 0, "gf": 5, "gc": 1, "pts": 9 },
+          { "eq": "Japón", "pj": 3, "g": 2, "e": 0, "p": 1, "gf": 4, "gc": 2, "pts": 6 },
+          { "eq": "Dinamarca", "pj": 3, "g": 1, "e": 0, "p": 2, "gf": 3, "gc": 6, "pts": 3 },
+          { "eq": "Camerún", "pj": 3, "g": 0, "e": 0, "p": 3, "gf": 2, "gc": 7, "pts": 0 }
+        ],
+        "partidos": [
+          { "a": "Países Bajos", "b": "Dinamarca", "r": "2-0", "fecha": "14-Jun", "hora": "13:00", "estadio": "Soccer City" },
+          { "a": "Japón", "b": "Camerún", "r": "1-0", "fecha": "14-Jun", "hora": "16:00", "estadio": "Free State" },
+          { "a": "Países Bajos", "b": "Japón", "r": "1-0", "fecha": "19-Jun", "hora": "16:00", "estadio": "Durban" },
+          { "a": "Camerún", "b": "Dinamarca", "r": "1-2", "fecha": "19-Jun", "hora": "20:30", "estadio": "Loftus Versfeld" },
+          { "a": "Dinamarca", "b": "Japón", "r": "1-3", "fecha": "24-Jun", "hora": "20:30", "estadio": "Royal Bafokeng" },
+          { "a": "Camerún", "b": "Países Bajos", "r": "1-2", "fecha": "24-Jun", "hora": "20:30", "estadio": "Green Point" }
+        ]
+      },
+      "F": {
+        "tabla": [
+          { "eq": "Paraguay", "pj": 3, "g": 1, "e": 2, "p": 0, "gf": 3, "gc": 1, "pts": 5 },
+          { "eq": "Eslovaquia", "pj": 3, "g": 1, "e": 1, "p": 1, "gf": 4, "gc": 5, "pts": 4 },
+          { "eq": "Nueva Zelanda", "pj": 3, "g": 0, "e": 3, "p": 0, "gf": 2, "gc": 2, "pts": 3 },
+          { "eq": "Italia", "pj": 3, "g": 0, "e": 2, "p": 1, "gf": 4, "gc": 5, "pts": 2 }
+        ],
+        "partidos": [
+          { "a": "Italia", "b": "Paraguay", "r": "1-1", "fecha": "14-Jun", "hora": "20:30", "estadio": "Green Point" },
+          { "a": "Nueva Zelanda", "b": "Eslovaquia", "r": "1-1", "fecha": "15-Jun", "hora": "13:00", "estadio": "Royal Bafokeng" },
+          { "a": "Eslovaquia", "b": "Paraguay", "r": "0-2", "fecha": "20-Jun", "hora": "13:00", "estadio": "Free State" },
+          { "a": "Italia", "b": "Nueva Zelanda", "r": "1-1", "fecha": "20-Jun", "hora": "16:00", "estadio": "Mbombela" },
+          { "a": "Eslovaquia", "b": "Italia", "r": "3-2", "fecha": "24-Jun", "hora": "16:00", "estadio": "Ellis Park" },
+          { "a": "Paraguay", "b": "Nueva Zelanda", "r": "0-0", "fecha": "24-Jun", "hora": "16:00", "estadio": "Peter Mokaba" }
+        ]
+      },
+      "G": {
+        "tabla": [
+          { "eq": "Brasil", "pj": 3, "g": 2, "e": 1, "p": 0, "gf": 5, "gc": 2, "pts": 7 },
+          { "eq": "Portugal", "pj": 3, "g": 1, "e": 2, "p": 0, "gf": 7, "gc": 0, "pts": 5 },
+          { "eq": "Costa de Marfil", "pj": 3, "g": 1, "e": 1, "p": 1, "gf": 4, "gc": 3, "pts": 4 },
+          { "eq": "Corea del Norte", "pj": 3, "g": 0, "e": 0, "p": 3, "gf": 1, "gc": 12, "pts": 0 }
+        ],
+        "partidos": [
+          { "a": "Costa de Marfil", "b": "Portugal", "r": "0-0", "fecha": "15-Jun", "hora": "16:00", "estadio": "Nelson Mandela Bay" },
+          { "a": "Brasil", "b": "Corea del Norte", "r": "2-1", "fecha": "15-Jun", "hora": "20:30", "estadio": "Ellis Park" },
+          { "a": "Brasil", "b": "Costa de Marfil", "r": "3-1", "fecha": "20-Jun", "hora": "20:30", "estadio": "Soccer City" },
+          { "a": "Portugal", "b": "Corea del Norte", "r": "7-0", "fecha": "21-Jun", "hora": "13:00", "estadio": "Green Point" },
+          { "a": "Portugal", "b": "Brasil", "r": "0-0", "fecha": "25-Jun", "hora": "16:00", "estadio": "Durban" },
+          { "a": "Corea del Norte", "b": "Costa de Marfil", "r": "0-3", "fecha": "25-Jun", "hora": "16:00", "estadio": "Mbombela" }
+        ]
+      },
+      "H": {
+        "tabla": [
+          { "eq": "España", "pj": 3, "g": 2, "e": 0, "p": 1, "gf": 4, "gc": 2, "pts": 6 },
+          { "eq": "Chile", "pj": 3, "g": 2, "e": 0, "p": 1, "gf": 3, "gc": 2, "pts": 6 },
+          { "eq": "Suiza", "pj": 3, "g": 1, "e": 1, "p": 1, "gf": 1, "gc": 1, "pts": 4 },
+          { "eq": "Honduras", "pj": 3, "g": 0, "e": 1, "p": 2, "gf": 0, "gc": 3, "pts": 1 }
+        ],
+        "partidos": [
+          { "a": "Honduras", "b": "Chile", "r": "0-1", "fecha": "16-Jun", "hora": "13:00", "estadio": "Mbombela" },
+          { "a": "España", "b": "Suiza", "r": "0-1", "fecha": "16-Jun", "hora": "16:00", "estadio": "Durban" },
+          { "a": "Chile", "b": "Suiza", "r": "1-0", "fecha": "21-Jun", "hora": "16:00", "estadio": "Nelson Mandela Bay" },
+          { "a": "España", "b": "Honduras", "r": "2-0", "fecha": "21-Jun", "hora": "20:30", "estadio": "Ellis Park" },
+          { "a": "Chile", "b": "España", "r": "1-2", "fecha": "25-Jun", "hora": "20:30", "estadio": "Loftus Versfeld" },
+          { "a": "Suiza", "b": "Honduras", "r": "0-0", "fecha": "25-Jun", "hora": "20:30", "estadio": "Free State" }
+        ]
+      }
+    },
+    "faseFinal": {
+      "octavos": [
+        { "a": "Uruguay", "b": "Corea del Sur", "r": "2-1" },
+        { "a": "EE. UU.", "b": "Ghana", "r": "1-2" },
+        { "a": "Alemania", "b": "Inglaterra", "r": "4-1" },
+        { "a": "Argentina", "b": "México", "r": "3-1" },
+        { "a": "Países Bajos", "b": "Eslovaquia", "r": "2-1" },
+        { "a": "Brasil", "b": "Chile", "r": "3-0" },
+        { "a": "Paraguay", "b": "Japón", "r": "0(5)-0(3)" },
+        { "a": "España", "b": "Portugal", "r": "1-0" }
+      ],
+      "cuartos": [
+        { "a": "Países Bajos", "b": "Brasil", "r": "2-1" },
+        { "a": "Uruguay", "b": "Ghana", "r": "1(4)-1(2)" },
+        { "a": "Argentina", "b": "Alemania", "r": "0-4" },
+        { "a": "Paraguay", "b": "España", "r": "0-1" }
+      ],
+      "semifinal": [
+        { "a": "Países Bajos", "b": "Uruguay", "r": "3-2" },
+        { "a": "Alemania", "b": "España", "r": "0-1" }
+      ],
+      "final": [ { "a": "Países Bajos", "b": "España", "r": "0-1" } ]
+    }
+  },
+  "2006": {
+    "year": 2006,
+    "host": "Alemania",
+    "dates": "9 Jun 2006 – 9 Jul 2006",
+    "teams": 32,
+    "champion": "Italia",
+    "runnerUp": "Francia",
+    "topScorer": "Miroslav Klose (5)",
+    "image": "imagenes/alemanica.jpg",
+    "description": "Italia campeón tras penales en Berlín.",
+    "grupos": {
+      "A": {
+        "tabla": [
+          { "eq": "Alemania", "pj": 3, "g": 3, "e": 0, "p": 0, "gf": 8, "gc": 2, "pts": 9 },
+          { "eq": "Ecuador", "pj": 3, "g": 2, "e": 0, "p": 1, "gf": 5, "gc": 3, "pts": 6 },
+          { "eq": "Polonia", "pj": 3, "g": 1, "e": 0, "p": 2, "gf": 2, "gc": 4, "pts": 3 },
+          { "eq": "Costa Rica", "pj": 3, "g": 0, "e": 0, "p": 3, "gf": 3, "gc": 9, "pts": 0 }
+        ],
+        "partidos": [
+          { "a": "Alemania", "b": "Costa Rica", "r": "4-2", "fecha": "09-Jun", "hora": "18:00", "estadio": "Allianz Arena" },
+          { "a": "Polonia", "b": "Ecuador", "r": "0-2", "fecha": "09-Jun", "hora": "21:00", "estadio": "Westfalenstadion" },
+          { "a": "Alemania", "b": "Polonia", "r": "1-0", "fecha": "14-Jun", "hora": "21:00", "estadio": "Westfalenstadion" },
+          { "a": "Ecuador", "b": "Costa Rica", "r": "3-0", "fecha": "15-Jun", "hora": "15:00", "estadio": "Arena AufSchalke" },
+          { "a": "Ecuador", "b": "Alemania", "r": "0-3", "fecha": "20-Jun", "hora": "16:00", "estadio": "Olympiastadion Berlin" },
+          { "a": "Polonia", "b": "Costa Rica", "r": "2-1", "fecha": "20-Jun", "hora": "16:00", "estadio": "Zentralstadion" }
+        ]
+      },
+      "B": {
+        "tabla": [
+          { "eq": "Inglaterra", "pj": 3, "g": 2, "e": 1, "p": 0, "gf": 5, "gc": 2, "pts": 7 },
+          { "eq": "Suecia", "pj": 3, "g": 1, "e": 2, "p": 0, "gf": 3, "gc": 2, "pts": 5 },
+          { "eq": "Paraguay", "pj": 3, "g": 1, "e": 0, "p": 2, "gf": 2, "gc": 2, "pts": 3 },
+          { "eq": "Trinidad y Tobago", "pj": 3, "g": 0, "e": 1, "p": 2, "gf": 0, "gc": 4, "pts": 1 }
+        ],
+        "partidos": [
+          { "a": "Inglaterra", "b": "Paraguay", "r": "1-0", "fecha": "10-Jun", "hora": "15:00", "estadio": "Commerzbank-Arena" },
+          { "a": "Trinidad y Tobago", "b": "Suecia", "r": "0-0", "fecha": "10-Jun", "hora": "18:00", "estadio": "Westfalenstadion" },
+          { "a": "Suecia", "b": "Paraguay", "r": "1-0", "fecha": "15-Jun", "hora": "21:00", "estadio": "Olympiastadion Berlin" },
+          { "a": "Inglaterra", "b": "Trinidad y Tobago", "r": "2-0", "fecha": "15-Jun", "hora": "18:00", "estadio": "Frankenstadion" },
+          { "a": "Suecia", "b": "Inglaterra", "r": "2-2", "fecha": "20-Jun", "hora": "21:00", "estadio": "RheinEnergieStadion" },
+          { "a": "Paraguay", "b": "Trinidad y Tobago", "r": "2-0", "fecha": "20-Jun", "hora": "21:00", "estadio": "Arena AufSchalke" }
+        ]
+      },
+      "C": {
+        "tabla": [
+          { "eq": "Argentina", "pj": 3, "g": 2, "e": 1, "p": 0, "gf": 8, "gc": 1, "pts": 7 },
+          { "eq": "Países Bajos", "pj": 3, "g": 2, "e": 1, "p": 0, "gf": 3, "gc": 1, "pts": 7 },
+          { "eq": "Costa de Marfil", "pj": 3, "g": 1, "e": 0, "p": 2, "gf": 5, "gc": 6, "pts": 3 },
+          { "eq": "Serbia y Montenegro", "pj": 3, "g": 0, "e": 0, "p": 3, "gf": 2, "gc": 10, "pts": 0 }
+        ],
+        "partidos": [
+          { "a": "Argentina", "b": "Costa de Marfil", "r": "2-1", "fecha": "10-Jun", "hora": "21:00", "estadio": "Volksparkstadion" },
+          { "a": "Serbia y Montenegro", "b": "Países Bajos", "r": "0-1", "fecha": "11-Jun", "hora": "15:00", "estadio": "Zentralstadion" },
+          { "a": "Argentina", "b": "Serbia y Montenegro", "r": "6-0", "fecha": "16-Jun", "hora": "15:00", "estadio": "Arena AufSchalke" },
+          { "a": "Países Bajos", "b": "Costa de Marfil", "r": "2-1", "fecha": "16-Jun", "hora": "18:00", "estadio": "Gottlieb-Daimler-Stadion" },
+          { "a": "Países Bajos", "b": "Argentina", "r": "0-0", "fecha": "21-Jun", "hora": "16:00", "estadio": "Commerzbank-Arena" },
+          { "a": "Costa de Marfil", "b": "Serbia y Montenegro", "r": "3-2", "fecha": "21-Jun", "hora": "16:00", "estadio": "Allianz Arena" }
+        ]
+      },
+      "D": {
+        "tabla": [
+          { "eq": "Portugal", "pj": 3, "g": 3, "e": 0, "p": 0, "gf": 5, "gc": 1, "pts": 9 },
+          { "eq": "México", "pj": 3, "g": 1, "e": 1, "p": 1, "gf": 4, "gc": 3, "pts": 4 },
+          { "eq": "Angola", "pj": 3, "g": 0, "e": 2, "p": 1, "gf": 1, "gc": 2, "pts": 2 },
+          { "eq": "Irán", "pj": 3, "g": 0, "e": 1, "p": 2, "gf": 2, "gc": 6, "pts": 1 }
+        ],
+        "partidos": [
+          { "a": "México", "b": "Irán", "r": "3-1", "fecha": "11-Jun", "hora": "18:00", "estadio": "Frankenstadion" },
+          { "a": "Angola", "b": "Portugal", "r": "0-1", "fecha": "11-Jun", "hora": "21:00", "estadio": "RheinEnergieStadion" },
+          { "a": "México", "b": "Angola", "r": "0-0", "fecha": "16-Jun", "hora": "21:00", "estadio": "Zentralstadion" },
+          { "a": "Portugal", "b": "Irán", "r": "2-0", "fecha": "17-Jun", "hora": "15:00", "estadio": "Commerzbank-Arena" },
+          { "a": "Portugal", "b": "México", "r": "2-1", "fecha": "21-Jun", "hora": "21:00", "estadio": "Arena AufSchalke" },
+          { "a": "Irán", "b": "Angola", "r": "1-1", "fecha": "21-Jun", "hora": "21:00", "estadio": "Zentralstadion" }
+        ]
+      },
+      "E": {
+        "tabla": [
+          { "eq": "Italia", "pj": 3, "g": 2, "e": 1, "p": 0, "gf": 5, "gc": 1, "pts": 7 },
+          { "eq": "Ghana", "pj": 3, "g": 2, "e": 0, "p": 1, "gf": 4, "gc": 3, "pts": 6 },
+          { "eq": "República Checa", "pj": 3, "g": 1, "e": 0, "p": 2, "gf": 3, "gc": 4, "pts": 3 },
+          { "eq": "EE. UU.", "pj": 3, "g": 0, "e": 1, "p": 2, "gf": 2, "gc": 6, "pts": 1 }
+        ],
+        "partidos": [
+          { "a": "Italia", "b": "Ghana", "r": "2-0", "fecha": "12-Jun", "hora": "15:00", "estadio": "Zentralstadion" },
+          { "a": "EE. UU.", "b": "República Checa", "r": "0-3", "fecha": "12-Jun", "hora": "18:00", "estadio": "Arena AufSchalke" },
+          { "a": "Italia", "b": "EE. UU.", "r": "1-1", "fecha": "17-Jun", "hora": "18:00", "estadio": "Fritz-Walter-Stadion" },
+          { "a": "República Checa", "b": "Ghana", "r": "0-2", "fecha": "17-Jun", "hora": "21:00", "estadio": "RheinEnergieStadion" },
+          { "a": "República Checa", "b": "Italia", "r": "0-2", "fecha": "22-Jun", "hora": "21:00", "estadio": "Volksparkstadion" },
+          { "a": "Ghana", "b": "EE. UU.", "r": "2-1", "fecha": "22-Jun", "hora": "21:00", "estadio": "Frankenstadion" }
+        ]
+      },
+      "F": {
+        "tabla": [
+          { "eq": "Brasil", "pj": 3, "g": 3, "e": 0, "p": 0, "gf": 7, "gc": 1, "pts": 9 },
+          { "eq": "Australia", "pj": 3, "g": 1, "e": 1, "p": 1, "gf": 5, "gc": 5, "pts": 4 },
+          { "eq": "Croacia", "pj": 3, "g": 0, "e": 2, "p": 1, "gf": 2, "gc": 3, "pts": 2 },
+          { "eq": "Japón", "pj": 3, "g": 0, "e": 1, "p": 2, "gf": 2, "gc": 7, "pts": 1 }
+        ],
+        "partidos": [
+          { "a": "Australia", "b": "Japón", "r": "3-1", "fecha": "12-Jun", "hora": "21:00", "estadio": "Fritz-Walter-Stadion" },
+          { "a": "Brasil", "b": "Croacia", "r": "1-0", "fecha": "13-Jun", "hora": "15:00", "estadio": "Olympiastadion Berlin" },
+          { "a": "Brasil", "b": "Australia", "r": "2-0", "fecha": "18-Jun", "hora": "15:00", "estadio": "Allianz Arena" },
+          { "a": "Japón", "b": "Croacia", "r": "0-0", "fecha": "18-Jun", "hora": "18:00", "estadio": "Frankenstadion" },
+          { "a": "Japón", "b": "Brasil", "r": "1-4", "fecha": "22-Jun", "hora": "16:00", "estadio": "Westfalenstadion" },
+          { "a": "Australia", "b": "Croacia", "r": "2-2", "fecha": "22-Jun", "hora": "16:00", "estadio": "Gottlieb-Daimler-Stadion" }
+        ]
+      },
+      "G": {
+        "tabla": [
+          { "eq": "Suiza", "pj": 3, "g": 2, "e": 1, "p": 0, "gf": 4, "gc": 0, "pts": 7 },
+          { "eq": "Francia", "pj": 3, "g": 1, "e": 2, "p": 0, "gf": 3, "gc": 1, "pts": 5 },
+          { "eq": "Corea del Sur", "pj": 3, "g": 1, "e": 1, "p": 1, "gf": 3, "gc": 4, "pts": 4 },
+          { "eq": "Togo", "pj": 3, "g": 0, "e": 0, "p": 3, "gf": 1, "gc": 6, "pts": 0 }
+        ],
+        "partidos": [
+          { "a": "Corea del Sur", "b": "Togo", "r": "2-1", "fecha": "13-Jun", "hora": "18:00", "estadio": "Commerzbank-Arena" },
+          { "a": "Francia", "b": "Suiza", "r": "0-0", "fecha": "13-Jun", "hora": "21:00", "estadio": "Gottlieb-Daimler-Stadion" },
+          { "a": "Francia", "b": "Corea del Sur", "r": "1-1", "fecha": "18-Jun", "hora": "21:00", "estadio": "Zentralstadion" },
+          { "a": "Togo", "b": "Suiza", "r": "0-2", "fecha": "19-Jun", "hora": "15:00", "estadio": "Westfalenstadion" },
+          { "a": "Togo", "b": "Francia", "r": "0-2", "fecha": "23-Jun", "hora": "16:00", "estadio": "RheinEnergieStadion" },
+          { "a": "Suiza", "b": "Corea del Sur", "r": "2-0", "fecha": "23-Jun", "hora": "16:00", "estadio": "Volksparkstadion" }
+        ]
+      },
+      "H": {
+        "tabla": [
+          { "eq": "España", "pj": 3, "g": 3, "e": 0, "p": 0, "gf": 8, "gc": 1, "pts": 9 },
+          { "eq": "Ucrania", "pj": 3, "g": 2, "e": 0, "p": 1, "gf": 5, "gc": 4, "pts": 6 },
+          { "eq": "Túnez", "pj": 3, "g": 0, "e": 1, "p": 2, "gf": 3, "gc": 6, "pts": 1 },
+          { "eq": "Arabia Saudita", "pj": 3, "g": 0, "e": 1, "p": 2, "gf": 2, "gc": 7, "pts": 1 }
+        ],
+        "partidos": [
+          { "a": "España", "b": "Ucrania", "r": "4-0", "fecha": "14-Jun", "hora": "15:00", "estadio": "Zentralstadion" },
+          { "a": "Túnez", "b": "Arabia Saudita", "r": "2-2", "fecha": "14-Jun", "hora": "18:00", "estadio": "Allianz Arena" },
+          { "a": "España", "b": "Túnez", "r": "3-1", "fecha": "19-Jun", "hora": "18:00", "estadio": "Gottlieb-Daimler-Stadion" },
+          { "a": "Ucrania", "b": "Arabia Saudita", "r": "4-0", "fecha": "19-Jun", "hora": "21:00", "estadio": "Volksparkstadion" },
+          { "a": "Arabia Saudita", "b": "España", "r": "0-1", "fecha": "23-Jun", "hora": "21:00", "estadio": "Fritz-Walter-Stadion" },
+          { "a": "Ucrania", "b": "Túnez", "r": "1-0", "fecha": "23-Jun", "hora": "21:00", "estadio": "Olympiastadion Berlin" }
+        ]
+      }
+    },
+    "faseFinal": {
+      "octavos": [
+        { "a": "Alemania", "b": "Suecia", "r": "2-0" },
+        { "a": "Argentina", "b": "México", "r": "2-1" },
+        { "a": "Italia", "b": "Australia", "r": "1-0" },
+        { "a": "Suiza", "b": "Ucrania", "r": "0(0)-0(3)" },
+        { "a": "Inglaterra", "b": "Ecuador", "r": "1-0" },
+        { "a": "Portugal", "b": "Países Bajos", "r": "1-0" },
+        { "a": "Brasil", "b": "Ghana", "r": "3-0" },
+        { "a": "España", "b": "Francia", "r": "1-3" }
+      ],
+      "cuartos": [
+        { "a": "Alemania", "b": "Argentina", "r": "1(4)-1(2)" },
+        { "a": "Italia", "b": "Ucrania", "r": "3-0" },
+        { "a": "Inglaterra", "b": "Portugal", "r": "0(1)-0(3)" },
+        { "a": "Brasil", "b": "Francia", "r": "0-1" }
+      ],
+      "semifinal": [
+        { "a": "Alemania", "b": "Italia", "r": "0-2" },
+        { "a": "Portugal", "b": "Francia", "r": "0-1" }
+      ],
+      "final": [ { "a": "Italia", "b": "Francia", "r": "1(5)-1(3)" } ]
+    }
+  },
+  "2002": {
+    "year": 2002,
+    "host": "Corea del Sur y Japón",
+    "dates": "31 May 2002 – 30 Jun 2002",
+    "teams": 32,
+    "champion": "Brasil",
+    "runnerUp": "Alemania",
+    "topScorer": "Ronaldo (8)",
+    "image": "imagenes/corea.png",
+    "description": "Brasil logró su quinto título mundial.",
+    "grupos": {
+      "A": {
+        "tabla": [
+          { "eq": "Dinamarca", "pj": 3, "g": 2, "e": 1, "p": 0, "gf": 5, "gc": 2, "pts": 7 },
+          { "eq": "Senegal", "pj": 3, "g": 1, "e": 2, "p": 0, "gf": 5, "gc": 4, "pts": 5 },
+          { "eq": "Uruguay", "pj": 3, "g": 0, "e": 2, "p": 1, "gf": 4, "gc": 5, "pts": 2 },
+          { "eq": "Francia", "pj": 3, "g": 0, "e": 1, "p": 2, "gf": 0, "gc": 3, "pts": 1 }
+        ],
+        "partidos": [
+          { "a": "Francia", "b": "Senegal", "r": "0-1", "fecha": "31-May", "hora": "14:30", "estadio": "Seoul World Cup Stadium" },
+          { "a": "Uruguay", "b": "Dinamarca", "r": "1-2", "fecha": "01-Jun", "hora": "18:00", "estadio": "Ulsan Munsu Stadium" },
+          { "a": "Dinamarca", "b": "Senegal", "r": "1-1", "fecha": "06-Jun", "hora": "13:30", "estadio": "Daegu Stadium" },
+          { "a": "Francia", "b": "Uruguay", "r": "0-0", "fecha": "06-Jun", "hora": "18:30", "estadio": "Busan Asiad Stadium" },
+          { "a": "Dinamarca", "b": "Francia", "r": "2-0", "fecha": "11-Jun", "hora": "15:30", "estadio": "Incheon Munhak Stadium" },
+          { "a": "Senegal", "b": "Uruguay", "r": "3-3", "fecha": "11-Jun", "hora": "15:30", "estadio": "Suwon World Cup Stadium" }
+        ]
+      },
+      "B": {
+        "tabla": [
+          { "eq": "España", "pj": 3, "g": 3, "e": 0, "p": 0, "gf": 9, "gc": 4, "pts": 9 },
+          { "eq": "Paraguay", "pj": 3, "g": 1, "e": 1, "p": 1, "gf": 6, "gc": 5, "pts": 4 },
+          { "eq": "Sudáfrica", "pj": 3, "g": 1, "e": 1, "p": 1, "gf": 5, "gc": 5, "pts": 4 },
+          { "eq": "Eslovenia", "pj": 3, "g": 0, "e": 0, "p": 3, "gf": 2, "gc": 8, "pts": 0 }
+        ],
+        "partidos": [
+          { "a": "Paraguay", "b": "Sudáfrica", "r": "2-2", "fecha": "02-Jun", "hora": "13:30", "estadio": "Busan Asiad Stadium" },
+          { "a": "España", "b": "Eslovenia", "r": "3-1", "fecha": "02-Jun", "hora": "20:30", "estadio": "Gwangju World Cup Stadium" },
+          { "a": "Sudáfrica", "b": "Eslovenia", "r": "1-0", "fecha": "08-Jun", "hora": "13:30", "estadio": "Daegu Stadium" },
+          { "a": "España", "b": "Paraguay", "r": "3-1", "fecha": "07-Jun", "hora": "20:30", "estadio": "Jeonju World Cup Stadium" },
+          { "a": "España", "b": "Sudáfrica", "r": "3-2", "fecha": "12-Jun", "hora": "15:30", "estadio": "Daejeon World Cup Stadium" },
+          { "a": "Paraguay", "b": "Eslovenia", "r": "3-1", "fecha": "12-Jun", "hora": "15:30", "estadio": "Seogwipo Stadium" }
+        ]
+      },
+      "C": {
+        "tabla": [
+          { "eq": "Brasil", "pj": 3, "g": 3, "e": 0, "p": 0, "gf": 11, "gc": 3, "pts": 9 },
+          { "eq": "Turquía", "pj": 3, "g": 1, "e": 1, "p": 1, "gf": 5, "gc": 3, "pts": 4 },
+          { "eq": "Costa Rica", "pj": 3, "g": 1, "e": 1, "p": 1, "gf": 6, "gc": 6, "pts": 4 },
+          { "eq": "China", "pj": 3, "g": 0, "e": 0, "p": 3, "gf": 0, "gc": 9, "pts": 0 }
+        ],
+        "partidos": [
+          { "a": "Brasil", "b": "Turquía", "r": "2-1", "fecha": "03-Jun", "hora": "13:30", "estadio": "Ulsan Munsu Stadium" },
+          { "a": "China", "b": "Costa Rica", "r": "0-2", "fecha": "04-Jun", "hora": "15:30", "estadio": "Gwangju World Cup Stadium" },
+          { "a": "Brasil", "b": "China", "r": "4-0", "fecha": "08-Jun", "hora": "20:30", "estadio": "Seogwipo Stadium" },
+          { "a": "Costa Rica", "b": "Turquía", "r": "1-1", "fecha": "09-Jun", "hora": "15:30", "estadio": "Incheon Munhak Stadium" },
+          { "a": "Turquía", "b": "China", "r": "3-0", "fecha": "13-Jun", "hora": "20:30", "estadio": "Seoul World Cup Stadium" },
+          { "a": "Costa Rica", "b": "Brasil", "r": "2-5", "fecha": "13-Jun", "hora": "20:30", "estadio": "Suwon World Cup Stadium" }
+        ]
+      },
+      "D": {
+        "tabla": [
+          { "eq": "Corea del Sur", "pj": 3, "g": 2, "e": 1, "p": 0, "gf": 4, "gc": 1, "pts": 7 },
+          { "eq": "EE. UU.", "pj": 3, "g": 1, "e": 1, "p": 1, "gf": 5, "gc": 6, "pts": 4 },
+          { "eq": "Portugal", "pj": 3, "g": 1, "e": 0, "p": 2, "gf": 6, "gc": 4, "pts": 3 },
+          { "eq": "Polonia", "pj": 3, "g": 1, "e": 0, "p": 2, "gf": 3, "gc": 7, "pts": 3 }
+        ],
+        "partidos": [
+          { "a": "Corea del Sur", "b": "Polonia", "r": "2-0", "fecha": "04-Jun", "hora": "20:30", "estadio": "Busan Asiad Stadium" },
+          { "a": "EE. UU.", "b": "Portugal", "r": "3-2", "fecha": "05-Jun", "hora": "13:30", "estadio": "Suwon World Cup Stadium" },
+          { "a": "Corea del Sur", "b": "EE. UU.", "r": "1-1", "fecha": "10-Jun", "hora": "15:30", "estadio": "Daegu Stadium" },
+          { "a": "Portugal", "b": "Polonia", "r": "4-0", "fecha": "10-Jun", "hora": "20:30", "estadio": "Jeonju World Cup Stadium" },
+          { "a": "Portugal", "b": "Corea del Sur", "r": "0-1", "fecha": "14-Jun", "hora": "20:30", "estadio": "Incheon Munhak Stadium" },
+          { "a": "Polonia", "b": "EE. UU.", "r": "3-1", "fecha": "14-Jun", "hora": "20:30", "estadio": "Daejeon World Cup Stadium" }
+        ]
+      },
+      "E": {
+        "tabla": [
+          { "eq": "Alemania", "pj": 3, "g": 2, "e": 1, "p": 0, "gf": 11, "gc": 1, "pts": 7 },
+          { "eq": "Irlanda", "pj": 3, "g": 1, "e": 2, "p": 0, "gf": 5, "gc": 2, "pts": 5 },
+          { "eq": "Camerún", "pj": 3, "g": 1, "e": 1, "p": 1, "gf": 2, "gc": 2, "pts": 4 },
+          { "eq": "Arabia Saudita", "pj": 3, "g": 0, "e": 0, "p": 3, "gf": 0, "gc": 12, "pts": 0 }
+        ],
+        "partidos": [
+          { "a": "Camerún", "b": "Irlanda", "r": "1-1", "fecha": "01-Jun", "hora": "13:30", "estadio": "Niigata Stadium" },
+          { "a": "Alemania", "b": "Arabia Saudita", "r": "8-0", "fecha": "01-Jun", "hora": "20:30", "estadio": "Sapporo Dome" },
+          { "a": "Alemania", "b": "Irlanda", "r": "1-1", "fecha": "05-Jun", "hora": "20:30", "estadio": "Kashima Stadium" },
+          { "a": "Camerún", "b": "Arabia Saudita", "r": "1-0", "fecha": "06-Jun", "hora": "15:30", "estadio": "Saitama Stadium" },
+          { "a": "Irlanda", "b": "Arabia Saudita", "r": "3-0", "fecha": "11-Jun", "hora": "20:30", "estadio": "International Stadium Yokohama" },
+          { "a": "Camerún", "b": "Alemania", "r": "0-2", "fecha": "11-Jun", "hora": "20:30", "estadio": "Shizuoka Stadium" }
+        ]
+      },
+      "F": {
+        "tabla": [
+          { "eq": "Suecia", "pj": 3, "g": 1, "e": 2, "p": 0, "gf": 4, "gc": 3, "pts": 5 },
+          { "eq": "Inglaterra", "pj": 3, "g": 1, "e": 2, "p": 0, "gf": 2, "gc": 1, "pts": 5 },
+          { "eq": "Argentina", "pj": 3, "g": 1, "e": 1, "p": 1, "gf": 2, "gc": 2, "pts": 4 },
+          { "eq": "Nigeria", "pj": 3, "g": 0, "e": 1, "p": 2, "gf": 1, "gc": 3, "pts": 1 }
+        ],
+        "partidos": [
+          { "a": "Inglaterra", "b": "Suecia", "r": "1-1", "fecha": "02-Jun", "hora": "15:30", "estadio": "Saitama Stadium" },
+          { "a": "Argentina", "b": "Nigeria", "r": "1-0", "fecha": "02-Jun", "hora": "18:00", "estadio": "Kashima Stadium" },
+          { "a": "Suecia", "b": "Nigeria", "r": "2-1", "fecha": "07-Jun", "hora": "15:30", "estadio": "Kobe Wing Stadium" },
+          { "a": "Argentina", "b": "Inglaterra", "r": "0-1", "fecha": "07-Jun", "hora": "13:30", "estadio": "Sapporo Dome" },
+          { "a": "Suecia", "b": "Argentina", "r": "1-1", "fecha": "12-Jun", "hora": "20:30", "estadio": "Miyagi Stadium" },
+          { "a": "Nigeria", "b": "Inglaterra", "r": "0-0", "fecha": "12-Jun", "hora": "20:30", "estadio": "Osaka Nagai Stadium" }
+        ]
+      },
+      "G": {
+        "tabla": [
+          { "eq": "México", "pj": 3, "g": 2, "e": 1, "p": 0, "gf": 4, "gc": 2, "pts": 7 },
+          { "eq": "Italia", "pj": 3, "g": 1, "e": 1, "p": 1, "gf": 4, "gc": 3, "pts": 4 },
+          { "eq": "Croacia", "pj": 3, "g": 1, "e": 0, "p": 2, "gf": 2, "gc": 2, "pts": 3 },
+          { "eq": "Ecuador", "pj": 3, "g": 1, "e": 0, "p": 2, "gf": 2, "gc": 5, "pts": 3 }
+        ],
+        "partidos": [
+          { "a": "México", "b": "Croacia", "r": "1-0", "fecha": "03-Jun", "hora": "20:30", "estadio": "Niigata Stadium" },
+          { "a": "Italia", "b": "Ecuador", "r": "2-0", "fecha": "03-Jun", "hora": "15:30", "estadio": "Sapporo Dome" },
+          { "a": "Italia", "b": "Croacia", "r": "1-2", "fecha": "08-Jun", "hora": "15:30", "estadio": "Kashima Stadium" },
+          { "a": "México", "b": "Ecuador", "r": "2-1", "fecha": "09-Jun", "hora": "18:00", "estadio": "Miyagi Stadium" },
+          { "a": "México", "b": "Italia", "r": "1-1", "fecha": "13-Jun", "hora": "15:30", "estadio": "Oita Stadium" },
+          { "a": "Ecuador", "b": "Croacia", "r": "1-0", "fecha": "13-Jun", "hora": "15:30", "estadio": "International Stadium Yokohama" }
+        ]
+      },
+      "H": {
+        "tabla": [
+          { "eq": "Japón", "pj": 3, "g": 2, "e": 1, "p": 0, "gf": 5, "gc": 1, "pts": 7 },
+          { "eq": "Bélgica", "pj": 3, "g": 1, "e": 2, "p": 0, "gf": 5, "gc": 4, "pts": 5 },
+          { "eq": "Rusia", "pj": 3, "g": 1, "e": 0, "p": 2, "gf": 4, "gc": 4, "pts": 3 },
+          { "eq": "Túnez", "pj": 3, "g": 0, "e": 1, "p": 2, "gf": 1, "gc": 6, "pts": 1 }
+        ],
+        "partidos": [
+          { "a": "Japón", "b": "Bélgica", "r": "2-2", "fecha": "04-Jun", "hora": "15:30", "estadio": "Saitama Stadium" },
+          { "a": "Rusia", "b": "Túnez", "r": "2-0", "fecha": "05-Jun", "hora": "18:00", "estadio": "Kobe Wing Stadium" },
+          { "a": "Japón", "b": "Rusia", "r": "1-0", "fecha": "09-Jun", "hora": "20:30", "estadio": "International Stadium Yokohama" },
+          { "a": "Túnez", "b": "Bélgica", "r": "1-1", "fecha": "10-Jun", "hora": "13:30", "estadio": "Oita Stadium" },
+          { "a": "Japón", "b": "Túnez", "r": "2-0", "fecha": "14-Jun", "hora": "15:30", "estadio": "Osaka Nagai Stadium" },
+          { "a": "Bélgica", "b": "Rusia", "r": "3-2", "fecha": "14-Jun", "hora": "15:30", "estadio": "Shizuoka Stadium" }
+        ]
+      }
+    },
+    "faseFinal": {
+      "octavos": [
+        { "a": "Alemania", "b": "Paraguay", "r": "1-0" },
+        { "a": "EE. UU.", "b": "México", "r": "2-0" },
+        { "a": "España", "b": "Irlanda", "r": "1(3)-1(2)" },
+        { "a": "Corea del Sur", "b": "Italia", "r": "2-1" },
+        { "a": "Brasil", "b": "Bélgica", "r": "2-0" },
+        { "a": "Inglaterra", "b": "Dinamarca", "r": "3-0" },
+        { "a": "Suecia", "b": "Senegal", "r": "1-2" },
+        { "a": "Japón", "b": "Turquía", "r": "0-1" }
+      ],
+      "cuartos": [
+        { "a": "Alemania", "b": "EE. UU.", "r": "1-0" },
+        { "a": "España", "b": "Corea del Sur", "r": "0(3)-0(5)" },
+        { "a": "Brasil", "b": "Inglaterra", "r": "2-1" },
+        { "a": "Senegal", "b": "Turquía", "r": "0-1" }
+      ],
+      "semifinal": [
+        { "a": "Alemania", "b": "Corea del Sur", "r": "1-0" },
+        { "a": "Brasil", "b": "Turquía", "r": "1-0" }
+      ],
+      "final": [ { "a": "Brasil", "b": "Alemania", "r": "2-0" } ]
+    }
+  },
+  "1998": {
+    "year": 1998,
+    "host": "Francia",
+    "dates": "10 Jun 1998 – 12 Jul 1998",
+    "teams": 32,
+    "champion": "Francia",
+    "runnerUp": "Brasil",
+    "topScorer": "Davor Šuker (6)",
+    "image": "imagenes/france.jpg",
+    "description": "Francia campeón como anfitrión.",
+    "grupos": {
+      "A": {
+        "tabla": [
+          { "eq": "Brasil", "pj": 3, "g": 2, "e": 0, "p": 1, "gf": 6, "gc": 3, "pts": 6 },
+          { "eq": "Noruega", "pj": 3, "g": 1, "e": 2, "p": 0, "gf": 5, "gc": 4, "pts": 5 },
+          { "eq": "Marruecos", "pj": 3, "g": 1, "e": 1, "p": 1, "gf": 5, "gc": 4, "pts": 4 },
+          { "eq": "Escocia", "pj": 3, "g": 0, "e": 1, "p": 2, "gf": 2, "gc": 6, "pts": 1 }
+        ],
+        "partidos": [
+          { "a": "Brasil", "b": "Escocia", "r": "2-1", "fecha": "10-Jun", "hora": "17:30", "estadio": "Stade de France" },
+          { "a": "Marruecos", "b": "Noruega", "r": "2-2", "fecha": "10-Jun", "hora": "14:00", "estadio": "Stade de la Beaujoire" },
+          { "a": "Escocia", "b": "Noruega", "r": "1-1", "fecha": "16-Jun", "hora": "21:00", "estadio": "Parc Lescure" },
+          { "a": "Brasil", "b": "Marruecos", "r": "3-0", "fecha": "16-Jun", "hora": "14:00", "estadio": "Stade de la Beaujoire" },
+          { "a": "Noruega", "b": "Brasil", "r": "2-1", "fecha": "23-Jun", "hora": "16:00", "estadio": "Stade Vélodrome" },
+          { "a": "Escocia", "b": "Marruecos", "r": "0-3", "fecha": "23-Jun", "hora": "16:00", "estadio": "Stade Geoffroy-Guichard" }
+        ]
+      },
+      "B": {
+        "tabla": [
+          { "eq": "Italia", "pj": 3, "g": 2, "e": 1, "p": 0, "gf": 7, "gc": 3, "pts": 7 },
+          { "eq": "Chile", "pj": 3, "g": 0, "e": 3, "p": 0, "gf": 4, "gc": 4, "pts": 3 },
+          { "eq": "Austria", "pj": 3, "g": 0, "e": 2, "p": 1, "gf": 3, "gc": 4, "pts": 2 },
+          { "eq": "Camerún", "pj": 3, "g": 0, "e": 2, "p": 1, "gf": 2, "gc": 5, "pts": 2 }
+        ],
+        "partidos": [
+          { "a": "Italia", "b": "Chile", "r": "2-2", "fecha": "11-Jun", "hora": "21:00", "estadio": "Parc Lescure" },
+          { "a": "Austria", "b": "Camerún", "r": "1-1", "fecha": "11-Jun", "hora": "14:00", "estadio": "Stade de Toulouse" },
+          { "a": "Chile", "b": "Austria", "r": "1-1", "fecha": "17-Jun", "hora": "16:00", "estadio": "Stade Geoffroy-Guichard" },
+          { "a": "Italia", "b": "Camerún", "r": "3-0", "fecha": "17-Jun", "hora": "21:00", "estadio": "Stade de Gerland" },
+          { "a": "Camerún", "b": "Chile", "r": "1-1", "fecha": "23-Jun", "hora": "21:00", "estadio": "Stade de la Beaujoire" },
+          { "a": "Italia", "b": "Austria", "r": "2-1", "fecha": "23-Jun", "hora": "21:00", "estadio": "Stade de France" }
+        ]
+      },
+      "C": {
+        "tabla": [
+          { "eq": "Francia", "pj": 3, "g": 3, "e": 0, "p": 0, "gf": 9, "gc": 1, "pts": 9 },
+          { "eq": "Dinamarca", "pj": 3, "g": 1, "e": 1, "p": 1, "gf": 3, "gc": 3, "pts": 4 },
+          { "eq": "Sudáfrica", "pj": 3, "g": 0, "e": 2, "p": 1, "gf": 3, "gc": 5, "pts": 2 },
+          { "eq": "Arabia Saudita", "pj": 3, "g": 0, "e": 1, "p": 2, "gf": 2, "gc": 8, "pts": 1 }
+        ],
+        "partidos": [
+          { "a": "Francia", "b": "Sudáfrica", "r": "3-0", "fecha": "12-Jun", "hora": "21:00", "estadio": "Stade Vélodrome" },
+          { "a": "Arabia Saudita", "b": "Dinamarca", "r": "0-1", "fecha": "12-Jun", "hora": "16:00", "estadio": "Stade Félix Bollaert" },
+          { "a": "Francia", "b": "Arabia Saudita", "r": "4-0", "fecha": "18-Jun", "hora": "21:00", "estadio": "Stade de France" },
+          { "a": "Sudáfrica", "b": "Dinamarca", "r": "1-1", "fecha": "18-Jun", "hora": "14:00", "estadio": "Stade de Toulouse" },
+          { "a": "Dinamarca", "b": "Francia", "r": "1-2", "fecha": "24-Jun", "hora": "16:00", "estadio": "Stade Gerland" },
+          { "a": "Sudáfrica", "b": "Arabia Saudita", "r": "2-2", "fecha": "24-Jun", "hora": "16:00", "estadio": "Parc Lescure" }
+        ]
+      },
+      "D": {
+        "tabla": [
+          { "eq": "Nigeria", "pj": 3, "g": 2, "e": 0, "p": 1, "gf": 5, "gc": 5, "pts": 6 },
+          { "eq": "Paraguay", "pj": 3, "g": 1, "e": 2, "p": 0, "gf": 3, "gc": 1, "pts": 5 },
+          { "eq": "España", "pj": 3, "g": 1, "e": 1, "p": 1, "gf": 8, "gc": 4, "pts": 4 },
+          { "eq": "Bulgaria", "pj": 3, "g": 0, "e": 1, "p": 2, "gf": 1, "gc": 7, "pts": 1 }
+        ],
+        "partidos": [
+          { "a": "España", "b": "Nigeria", "r": "2-3", "fecha": "13-Jun", "hora": "14:00", "estadio": "Stade de la Beaujoire" },
+          { "a": "Paraguay", "b": "Bulgaria", "r": "0-0", "fecha": "13-Jun", "hora": "21:00", "estadio": "Stade de Montpellier" },
+          { "a": "España", "b": "Paraguay", "r": "0-0", "fecha": "19-Jun", "hora": "16:00", "estadio": "Stade Geoffroy-Guichard" },
+          { "a": "Nigeria", "b": "Bulgaria", "r": "1-0", "fecha": "19-Jun", "hora": "21:00", "estadio": "Parc des Princes" },
+          { "a": "Paraguay", "b": "Nigeria", "r": "3-1", "fecha": "24-Jun", "hora": "21:00", "estadio": "Stade de Toulouse" },
+          { "a": "España", "b": "Bulgaria", "r": "6-1", "fecha": "24-Jun", "hora": "21:00", "estadio": "Stade Félix Bollaert" }
+        ]
+      },
+      "E": {
+        "tabla": [
+          { "eq": "Países Bajos", "pj": 3, "g": 1, "e": 2, "p": 0, "gf": 7, "gc": 2, "pts": 5 },
+          { "eq": "México", "pj": 3, "g": 1, "e": 2, "p": 0, "gf": 7, "gc": 5, "pts": 5 },
+          { "eq": "Bélgica", "pj": 3, "g": 0, "e": 3, "p": 0, "gf": 3, "gc": 3, "pts": 3 },
+          { "eq": "Corea del Sur", "pj": 3, "g": 0, "e": 1, "p": 2, "gf": 2, "gc": 9, "pts": 1 }
+        ],
+        "partidos": [
+          { "a": "Países Bajos", "b": "Bélgica", "r": "0-0", "fecha": "13-Jun", "hora": "16:00", "estadio": "Stade de France" },
+          { "a": "México", "b": "Corea del Sur", "r": "3-1", "fecha": "13-Jun", "hora": "19:00", "estadio": "Stade Gerland" },
+          { "a": "Bélgica", "b": "México", "r": "2-2", "fecha": "20-Jun", "hora": "21:00", "estadio": "Parc Lescure" },
+          { "a": "Países Bajos", "b": "Corea del Sur", "r": "5-0", "fecha": "20-Jun", "hora": "16:00", "estadio": "Stade Vélodrome" },
+          { "a": "Corea del Sur", "b": "Bélgica", "r": "1-1", "fecha": "25-Jun", "hora": "16:00", "estadio": "Parc des Princes" },
+          { "a": "Países Bajos", "b": "México", "r": "2-2", "fecha": "25-Jun", "hora": "16:00", "estadio": "Stade Geoffroy-Guichard" }
+        ]
+      },
+      "F": {
+        "tabla": [
+          { "eq": "Alemania", "pj": 3, "g": 2, "e": 1, "p": 0, "gf": 6, "gc": 2, "pts": 7 },
+          { "eq": "Yugoslavia", "pj": 3, "g": 1, "e": 2, "p": 0, "gf": 3, "gc": 1, "pts": 5 },
+          { "eq": "Irán", "pj": 3, "g": 1, "e": 0, "p": 2, "gf": 2, "gc": 4, "pts": 3 },
+          { "eq": "EE. UU.", "pj": 3, "g": 0, "e": 0, "p": 3, "gf": 1, "gc": 5, "pts": 0 }
+        ],
+        "partidos": [
+          { "a": "Alemania", "b": "EE. UU.", "r": "2-0", "fecha": "15-Jun", "hora": "21:00", "estadio": "Parc des Princes" },
+          { "a": "Yugoslavia", "b": "Irán", "r": "1-0", "fecha": "14-Jun", "hora": "14:00", "estadio": "Stade Geoffroy-Guichard" },
+          { "a": "Alemania", "b": "Yugoslavia", "r": "2-2", "fecha": "21-Jun", "hora": "16:00", "estadio": "Stade Félix Bollaert" },
+          { "a": "EE. UU.", "b": "Irán", "r": "1-2", "fecha": "21-Jun", "hora": "19:00", "estadio": "Stade Gerland" },
+          { "a": "Alemania", "b": "Irán", "r": "2-0", "fecha": "25-Jun", "hora": "21:00", "estadio": "Stade de Montpellier" },
+          { "a": "EE. UU.", "b": "Yugoslavia", "r": "0-1", "fecha": "25-Jun", "hora": "21:00", "estadio": "Stade de la Beaujoire" }
+        ]
+      },
+      "G": {
+        "tabla": [
+          { "eq": "Rumania", "pj": 3, "g": 2, "e": 1, "p": 0, "gf": 4, "gc": 2, "pts": 7 },
+          { "eq": "Inglaterra", "pj": 3, "g": 2, "e": 0, "p": 1, "gf": 4, "gc": 2, "pts": 6 },
+          { "eq": "Colombia", "pj": 3, "g": 1, "e": 0, "p": 2, "gf": 1, "gc": 3, "pts": 3 },
+          { "eq": "Túnez", "pj": 3, "g": 0, "e": 1, "p": 2, "gf": 1, "gc": 4, "pts": 1 }
+        ],
+        "partidos": [
+          { "a": "Inglaterra", "b": "Túnez", "r": "2-0", "fecha": "15-Jun", "hora": "14:00", "estadio": "Stade Vélodrome" },
+          { "a": "Rumania", "b": "Colombia", "r": "1-0", "fecha": "15-Jun", "hora": "16:30", "estadio": "Stade Gerland" },
+          { "a": "Rumania", "b": "Inglaterra", "r": "2-1", "fecha": "22-Jun", "hora": "21:00", "estadio": "Stade de Toulouse" },
+          { "a": "Túnez", "b": "Colombia", "r": "0-1", "fecha": "22-Jun", "hora": "14:00", "estadio": "Stade de Montpellier" },
+          { "a": "Rumania", "b": "Túnez", "r": "1-1", "fecha": "26-Jun", "hora": "16:00", "estadio": "Stade de France" },
+          { "a": "Colombia", "b": "Inglaterra", "r": "0-2", "fecha": "26-Jun", "hora": "16:00", "estadio": "Stade Félix Bollaert" }
+        ]
+      },
+      "H": {
+        "tabla": [
+          { "eq": "Argentina", "pj": 3, "g": 3, "e": 0, "p": 0, "gf": 7, "gc": 0, "pts": 9 },
+          { "eq": "Croacia", "pj": 3, "g": 2, "e": 0, "p": 1, "gf": 4, "gc": 2, "pts": 6 },
+          { "eq": "Jamaica", "pj": 3, "g": 1, "e": 0, "p": 2, "gf": 3, "gc": 7, "pts": 3 },
+          { "eq": "Japón", "pj": 3, "g": 0, "e": 0, "p": 3, "gf": 1, "gc": 6, "pts": 0 }
+        ],
+        "partidos": [
+          { "a": "Argentina", "b": "Japón", "r": "1-0", "fecha": "14-Jun", "hora": "16:30", "estadio": "Stade de Toulouse" },
+          { "a": "Jamaica", "b": "Croacia", "r": "1-3", "fecha": "14-Jun", "hora": "21:00", "estadio": "Stade Félix Bollaert" },
+          { "a": "Japón", "b": "Croacia", "r": "0-1", "fecha": "20-Jun", "hora": "14:00", "estadio": "Stade de la Beaujoire" },
+          { "a": "Argentina", "b": "Jamaica", "r": "5-0", "fecha": "21-Jun", "hora": "21:00", "estadio": "Parc des Princes" },
+          { "a": "Japón", "b": "Jamaica", "r": "1-2", "fecha": "26-Jun", "hora": "21:00", "estadio": "Stade Gerland" },
+          { "a": "Argentina", "b": "Croacia", "r": "1-0", "fecha": "26-Jun", "hora": "21:00", "estadio": "Parc Lescure" }
+        ]
+      }
+    },
+    "faseFinal": {
+      "octavos": [
+        { "a": "Brasil", "b": "Chile", "r": "4-1" },
+        { "a": "Italia", "b": "Noruega", "r": "1-0" },
+        { "a": "Francia", "b": "Paraguay", "r": "1-0" },
+        { "a": "Croacia", "b": "Rumania", "r": "1-0" },
+        { "a": "Países Bajos", "b": "Yugoslavia", "r": "2-1" },
+        { "a": "Argentina", "b": "Inglaterra", "r": "2(4)-2(3)" },
+        { "a": "Alemania", "b": "México", "r": "2-1" },
+        { "a": "Nigeria", "b": "Dinamarca", "r": "1-4" }
+      ],
+      "cuartos": [
+        { "a": "Brasil", "b": "Dinamarca", "r": "3-2" },
+        { "a": "Países Bajos", "b": "Argentina", "r": "2-1" },
+        { "a": "Francia", "b": "Italia", "r": "0(4)-0(3)" },
+        { "a": "Alemania", "b": "Croacia", "r": "0-3" }
+      ],
+      "semifinal": [
+        { "a": "Brasil", "b": "Países Bajos", "r": "1(4)-1(2)" },
+        { "a": "Francia", "b": "Croacia", "r": "2-1" }
+      ],
+      "final": [ { "a": "Francia", "b": "Brasil", "r": "3-0" } ]
+    }
+  },
+  "1994": {
+    "year": 1994,
+    "host": "Estados Unidos",
+    "dates": "17 Jun 1994 – 17 Jul 1994",
+    "teams": 24,
+    "champion": "Brasil",
+    "runnerUp": "Italia",
+    "topScorer": "Salenko, Stoichkov (6)",
+    "image": "imagenes/usa.jpg",
+    "description": "Primera final decidida por penales.",
+    "grupos": {
+      "A": {
+        "tabla": [
+          { "eq": "Rumania", "pj": 3, "g": 2, "e": 0, "p": 1, "gf": 5, "gc": 5, "pts": 6 },
+          { "eq": "Suiza", "pj": 3, "g": 1, "e": 1, "p": 1, "gf": 5, "gc": 4, "pts": 4 },
+          { "eq": "EE. UU.", "pj": 3, "g": 1, "e": 1, "p": 1, "gf": 3, "gc": 3, "pts": 4 },
+          { "eq": "Colombia", "pj": 3, "g": 1, "e": 0, "p": 2, "gf": 4, "gc": 5, "pts": 3 }
+        ],
+        "partidos": [
+          { "a": "EE. UU.", "b": "Suiza", "r": "1-1", "fecha": "18-Jun", "hora": "12:30", "estadio": "Pontiac Silverdome" },
+          { "a": "Rumania", "b": "Colombia", "r": "3-1", "fecha": "18-Jun", "hora": "16:00", "estadio": "Rose Bowl" },
+          { "a": "EE. UU.", "b": "Colombia", "r": "2-1", "fecha": "22-Jun", "hora": "16:00", "estadio": "Rose Bowl" },
+          { "a": "Suiza", "b": "Rumania", "r": "4-1", "fecha": "22-Jun", "hora": "12:30", "estadio": "Pontiac Silverdome" },
+          { "a": "Rumania", "b": "EE. UU.", "r": "1-0", "fecha": "26-Jun", "hora": "12:00", "estadio": "Rose Bowl" },
+          { "a": "Colombia", "b": "Suiza", "r": "2-0", "fecha": "26-Jun", "hora": "12:00", "estadio": "Stanford Stadium" }
+        ]
+      },
+      "B": {
+        "tabla": [
+          { "eq": "Brasil", "pj": 3, "g": 2, "e": 1, "p": 0, "gf": 6, "gc": 1, "pts": 7 },
+          { "eq": "Suecia", "pj": 3, "g": 1, "e": 2, "p": 0, "gf": 6, "gc": 4, "pts": 5 },
+          { "eq": "Rusia", "pj": 3, "g": 1, "e": 0, "p": 2, "gf": 7, "gc": 6, "pts": 3 },
+          { "eq": "Camerún", "pj": 3, "g": 0, "e": 1, "p": 2, "gf": 3, "gc": 11, "pts": 1 }
+        ],
+        "partidos": [
+          { "a": "Brasil", "b": "Rusia", "r": "2-0", "fecha": "20-Jun", "hora": "12:30", "estadio": "Stanford Stadium" },
+          { "a": "Suecia", "b": "Camerún", "r": "2-2", "fecha": "19-Jun", "hora": "16:00", "estadio": "Rose Bowl" },
+          { "a": "Brasil", "b": "Camerún", "r": "3-0", "fecha": "24-Jun", "hora": "12:30", "estadio": "Stanford Stadium" },
+          { "a": "Suecia", "b": "Rusia", "r": "3-1", "fecha": "24-Jun", "hora": "19:30", "estadio": "Pontiac Silverdome" },
+          { "a": "Rusia", "b": "Camerún", "r": "6-1", "fecha": "28-Jun", "hora": "12:00", "estadio": "Stanford Stadium" },
+          { "a": "Brasil", "b": "Suecia", "r": "1-1", "fecha": "28-Jun", "hora": "12:00", "estadio": "Pontiac Silverdome" }
+        ]
+      },
+      "C": {
+        "tabla": [
+          { "eq": "Alemania", "pj": 3, "g": 2, "e": 1, "p": 0, "gf": 5, "gc": 3, "pts": 7 },
+          { "eq": "España", "pj": 3, "g": 1, "e": 2, "p": 0, "gf": 6, "gc": 4, "pts": 5 },
+          { "eq": "Corea del Sur", "pj": 3, "g": 0, "e": 2, "p": 1, "gf": 4, "gc": 5, "pts": 2 },
+          { "eq": "Bolivia", "pj": 3, "g": 0, "e": 1, "p": 2, "gf": 1, "gc": 4, "pts": 1 }
+        ],
+        "partidos": [
+          { "a": "Alemania", "b": "Bolivia", "r": "1-0", "fecha": "17-Jun", "hora": "12:30", "estadio": "Soldier Field" },
+          { "a": "España", "b": "Corea del Sur", "r": "2-2", "fecha": "17-Jun", "hora": "16:00", "estadio": "Cotton Bowl" },
+          { "a": "Alemania", "b": "España", "r": "1-1", "fecha": "21-Jun", "hora": "16:00", "estadio": "Soldier Field" },
+          { "a": "Corea del Sur", "b": "Bolivia", "r": "0-0", "fecha": "23-Jun", "hora": "12:00", "estadio": "Foxboro Stadium" },
+          { "a": "Alemania", "b": "Corea del Sur", "r": "3-2", "fecha": "27-Jun", "hora": "12:00", "estadio": "Cotton Bowl" },
+          { "a": "España", "b": "Bolivia", "r": "3-1", "fecha": "27-Jun", "hora": "12:00", "estadio": "Soldier Field" }
+        ]
+      },
+      "D": {
+        "tabla": [
+          { "eq": "Nigeria", "pj": 3, "g": 2, "e": 0, "p": 1, "gf": 6, "gc": 2, "pts": 6 },
+          { "eq": "Bulgaria", "pj": 3, "g": 2, "e": 0, "p": 1, "gf": 6, "gc": 3, "pts": 6 },
+          { "eq": "Argentina", "pj": 3, "g": 2, "e": 0, "p": 1, "gf": 6, "gc": 3, "pts": 6 },
+          { "eq": "Grecia", "pj": 3, "g": 0, "e": 0, "p": 3, "gf": 0, "gc": 10, "pts": 0 }
+        ],
+        "partidos": [
+          { "a": "Nigeria", "b": "Bulgaria", "r": "3-0", "fecha": "21-Jun", "hora": "12:30", "estadio": "Cotton Bowl" },
+          { "a": "Argentina", "b": "Grecia", "r": "4-0", "fecha": "21-Jun", "hora": "19:30", "estadio": "Foxboro Stadium" },
+          { "a": "Argentina", "b": "Nigeria", "r": "2-1", "fecha": "25-Jun", "hora": "12:30", "estadio": "Foxboro Stadium" },
+          { "a": "Bulgaria", "b": "Grecia", "r": "4-0", "fecha": "26-Jun", "hora": "19:00", "estadio": "Soldier Field" },
+          { "a": "Bulgaria", "b": "Argentina", "r": "2-0", "fecha": "30-Jun", "hora": "12:00", "estadio": "Cotton Bowl" },
+          { "a": "Nigeria", "b": "Grecia", "r": "2-0", "fecha": "30-Jun", "hora": "12:00", "estadio": "Foxboro Stadium" }
+        ]
+      },
+      "E": {
+        "tabla": [
+          { "eq": "México", "pj": 3, "g": 1, "e": 1, "p": 1, "gf": 3, "gc": 3, "pts": 4 },
+          { "eq": "Irlanda", "pj": 3, "g": 1, "e": 1, "p": 1, "gf": 2, "gc": 2, "pts": 4 },
+          { "eq": "Italia", "pj": 3, "g": 1, "e": 1, "p": 1, "gf": 2, "gc": 2, "pts": 4 },
+          { "eq": "Noruega", "pj": 3, "g": 1, "e": 1, "p": 1, "gf": 1, "gc": 1, "pts": 4 }
+        ],
+        "partidos": [
+          { "a": "Irlanda", "b": "Italia", "r": "1-0", "fecha": "18-Jun", "hora": "19:30", "estadio": "Giants Stadium" },
+          { "a": "México", "b": "Noruega", "r": "0-1", "fecha": "19-Jun", "hora": "12:00", "estadio": "RFK Stadium" },
+          { "a": "Italia", "b": "Noruega", "r": "1-0", "fecha": "23-Jun", "hora": "16:00", "estadio": "Giants Stadium" },
+          { "a": "México", "b": "Irlanda", "r": "2-1", "fecha": "24-Jun", "hora": "16:00", "estadio": "Citrus Bowl" },
+          { "a": "Irlanda", "b": "Noruega", "r": "0-0", "fecha": "28-Jun", "hora": "16:00", "estadio": "Giants Stadium" },
+          { "a": "México", "b": "Italia", "r": "1-1", "fecha": "28-Jun", "hora": "16:00", "estadio": "RFK Stadium" }
+        ]
+      },
+      "F": {
+        "tabla": [
+          { "eq": "Países Bajos", "pj": 3, "g": 2, "e": 0, "p": 1, "gf": 4, "gc": 3, "pts": 6 },
+          { "eq": "Arabia Saudita", "pj": 3, "g": 2, "e": 0, "p": 1, "gf": 4, "gc": 3, "pts": 6 },
+          { "eq": "Bélgica", "pj": 3, "g": 2, "e": 0, "p": 1, "gf": 2, "gc": 1, "pts": 6 },
+          { "eq": "Marruecos", "pj": 3, "g": 0, "e": 0, "p": 3, "gf": 2, "gc": 5, "pts": 0 }
+        ],
+        "partidos": [
+          { "a": "Bélgica", "b": "Países Bajos", "r": "1-0", "fecha": "25-Jun", "hora": "16:00", "estadio": "Citrus Bowl" },
+          { "a": "Arabia Saudita", "b": "Marruecos", "r": "2-1", "fecha": "20-Jun", "hora": "16:00", "estadio": "Giants Stadium" },
+          { "a": "Países Bajos", "b": "Arabia Saudita", "r": "2-1", "fecha": "20-Jun", "hora": "19:30", "estadio": "RFK Stadium" },
+          { "a": "Bélgica", "b": "Marruecos", "r": "1-0", "fecha": "19-Jun", "hora": "19:30", "estadio": "Citrus Bowl" },
+          { "a": "Países Bajos", "b": "Marruecos", "r": "2-1", "fecha": "29-Jun", "hora": "16:00", "estadio": "Citrus Bowl" },
+          { "a": "Arabia Saudita", "b": "Bélgica", "r": "1-0", "fecha": "29-Jun", "hora": "16:00", "estadio": "RFK Stadium" }
+        ]
+      }
+    },
+    "faseFinal": {
+      "octavos": [
+        { "a": "Alemania", "b": "Bélgica", "r": "3-2" },
+        { "a": "México", "b": "Bulgaria", "r": "1(1)-1(3)" },
+        { "a": "Rumania", "b": "Argentina", "r": "3-2" },
+        { "a": "Suecia", "b": "Arabia Saudita", "r": "3-1" },
+        { "a": "Países Bajos", "b": "Irlanda", "r": "2-0" },
+        { "a": "Brasil", "b": "EE. UU.", "r": "1-0" },
+        { "a": "Nigeria", "b": "Italia", "r": "1-2" },
+        { "a": "España", "b": "Suiza", "r": "3-0" }
+      ],
+      "cuartos": [
+        { "a": "Alemania", "b": "Bulgaria", "r": "1-2" },
+        { "a": "Rumania", "b": "Suecia", "r": "2(4)-2(5)" },
+        { "a": "Países Bajos", "b": "Brasil", "r": "2-3" },
+        { "a": "Italia", "b": "España", "r": "2-1" }
+      ],
+      "semifinal": [
+        { "a": "Bulgaria", "b": "Italia", "r": "1-2" },
+        { "a": "Suecia", "b": "Brasil", "r": "0-1" }
+      ],
+      "final": [ { "a": "Brasil", "b": "Italia", "r": "0(3)-0(2)" } ]
+    }
+  }
+}

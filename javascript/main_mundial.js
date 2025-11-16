@@ -121,3 +121,14 @@ document.querySelectorAll('.barra').forEach(barra => {
     }, true);
 })();
 
+// Inyecta ?year=YYYY en enlaces de ganadores
+document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.ganadores-container a.barra').forEach(a => {
+        const yearEl = a.querySelector('.anio');
+        const year = yearEl ? yearEl.textContent.trim() : '';
+        if (year) {
+            a.href = `Mundial_solo.html?year=${encodeURIComponent(year)}`;
+        }
+    });
+});
+

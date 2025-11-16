@@ -198,6 +198,20 @@ if (grande && puntos.length) {
     });
 }
 
+// Inyecta ?year=YYYY en enlaces del carrusel de portada
+// Extrae el año del atributo alt (ej: "Qatar 2022")
+document.addEventListener('DOMContentLoaded', () => {
+    const anchors = document.querySelectorAll('#Mundiales .grande a');
+    anchors.forEach(a => {
+        const img = a.querySelector('img');
+        const alt = img ? img.alt : '';
+        const match = alt && alt.match(/(19|20)\d{2}/);
+        if (match) {
+            a.href = `Mundial_solo.html?year=${encodeURIComponent(match[0])}`;
+        }
+    });
+});
+
 
 
 

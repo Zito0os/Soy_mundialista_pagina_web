@@ -6,11 +6,10 @@
   - Carrusel de grupos con tabla y lista de partidos
   - Click en partido abre página estadisticas_game.html con query params
   - Bracket de fase final renderizado en la misma página
+  - Carga dinámica por año (?year=YYYY | ?anio=YYYY) desde data/mundiales.json
 */
 
-// ----- Datos de ejemplo -----
-//arreglo de 40 elementos con datos variados
-//.map para crear objetos de publicaciones recorre cada elemento del arrgelo
+// ----- Datos de ejemplo (Publicaciones) -----
 const POSTS = Array.from({ length: 40 }).map((_, i) => ({
   id: i + 1,
   titulo: [
@@ -30,11 +29,6 @@ const POSTS = Array.from({ length: 40 }).map((_, i) => ({
   categoria: ['noticias', 'curiosidades', 'estadisticas'][i % 3],
 }));
 
-//math decimal aleatorio entre 0 y 1
-//multiplica por 30 y redondea al cercano entero
-
-// Comentarios de muestra para poblar la UI (similar a miPerfil)
-//pueden ser 2 o 3 comentarios por publicación
 const SAMPLE_AUTHORS = ['@maria_gomez','@carlos_futbol','@ana_deportes','@pedro_analyst','@futbol_lover','@historia_futbol'];
 const SAMPLE_TEXTS = [
   '¡Increíble análisis! Ese gol fue histórico.',
@@ -47,7 +41,7 @@ const SAMPLE_TEXTS = [
 const SAMPLE_TIMES = ['Hace 30 min', 'Hace 1 hora', 'Hace 3 horas', 'Hace 1 día'];
 
 function sampleCommentsHTML(seed = 0) {
-  const n = 2 + (seed % 2); // 2 o 3 comentarios
+  const n = 2 + (seed % 2);
   let html = '';
   for (let i = 0; i < n; i++) {
     const a = SAMPLE_AUTHORS[(seed + i) % SAMPLE_AUTHORS.length];
@@ -69,39 +63,282 @@ function sampleCommentsHTML(seed = 0) {
   return html;
 }
 
-// Datos de grupos con standings + partidos
-const GRUPOS = {
-  A: {
-    tabla: [
-      { eq: 'Países Bajos', pj: 3, g: 2, e: 1, p: 0, gf: 5, gc: 1, pts: 7 },
-      { eq: 'Senegal', pj: 3, g: 2, e: 0, p: 1, gf: 5, gc: 4, pts: 6 },
-      { eq: 'Ecuador', pj: 3, g: 1, e: 1, p: 1, gf: 4, gc: 3, pts: 4 },
-      { eq: 'Qatar', pj: 3, g: 0, e: 0, p: 3, gf: 1, gc: 7, pts: 0 },
-    ],
-    partidos: [
-      { id: 'A1', a: 'Qatar', b: 'Ecuador', r: '0-2', fecha: '20-Nov', hora: '17:00', estadio: 'Al Bayt' },
-      { id: 'A2', a: 'Senegal', b: 'Países Bajos', r: '0-2', fecha: '21-Nov', hora: '17:00', estadio: 'Al Thumama' },
-      { id: 'A3', a: 'Qatar', b: 'Senegal', r: '1-3', fecha: '25-Nov', hora: '14:00', estadio: 'Al Thumama' },
-      { id: 'A4', a: 'Países Bajos', b: 'Ecuador', r: '1-1', fecha: '25-Nov', hora: '17:00', estadio: 'Khalifa' },
-    ],
-  },
-  B: {
-    tabla: [
-      { eq: 'Inglaterra', pj: 3, g: 2, e: 1, p: 0, gf: 9, gc: 2, pts: 7 },
-      { eq: 'EE. UU.', pj: 3, g: 1, e: 2, p: 0, gf: 2, gc: 1, pts: 5 },
-      { eq: 'Irán', pj: 3, g: 1, e: 0, p: 2, gf: 4, gc: 7, pts: 3 },
-      { eq: 'Gales', pj: 3, g: 0, e: 1, p: 2, gf: 1, gc: 6, pts: 1 },
-    ],
-    partidos: [
-      { id: 'B1', a: 'Inglaterra', b: 'Irán', r: '6-2', fecha: '21-Nov', hora: '13:00', estadio: 'Khalifa' },
-      { id: 'B2', a: 'EE. UU.', b: 'Gales', r: '1-1', fecha: '21-Nov', hora: '19:00', estadio: 'Ahmad bin Ali' },
-      { id: 'B3', a: 'Gales', b: 'Irán', r: '0-2', fecha: '25-Nov', hora: '13:00', estadio: 'Ahmad bin Ali' },
-      { id: 'B4', a: 'Inglaterra', b: 'EE. UU.', r: '0-0', fecha: '25-Nov', hora: '19:00', estadio: 'Al Bayt' },
-      { id: 'B5', a: 'Gales', b: 'Inglaterra', r: '0-3', fecha: '29-Nov', hora: '19:00', estadio: 'Ahmad bin Ali' },
-      { id: 'B6', a: 'Irán', b: 'EE. UU.', r: '0-1', fecha: '29-Nov', hora: '19:00', estadio: 'Al Thumama' },
-    ],
-  },
-};
+// ----- Utilidades dinámicas -----
+function getYearParam() {
+  const p = new URLSearchParams(window.location.search);
+  const year = p.get('year') || p.get('anio');
+  const y = parseInt(year || '2022', 10);
+  return isNaN(y) ? 2022 : y;
+}
+
+function buildLiga(year){
+  return `Copa del Mundo ${year}`;
+}
+
+function buildStatsUrl(m, year){
+  const params = new URLSearchParams({
+    a: m.a || '',
+    b: m.b || '',
+    r: m.r || '-',
+    fecha: m.fecha || '',
+    hora: m.hora || '',
+    estadio: m.estadio || '',
+    liga: buildLiga(year)
+  });
+  return `estadisticas_game.html?${params.toString()}`;
+}
+
+async function loadMundiales() {
+  const res = await fetch('data/mundiales.json', { cache: 'no-store' });
+  if (!res.ok) throw new Error('No se pudo cargar mundiales.json');
+  return res.json();
+}
+
+// ----- Banderas: utilitario para obtener la ruta del icono -----
+function flagPathForTeam(name = ''){
+  const n = (name || '')
+    .toString()
+    .trim()
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g,'')
+    .replace(/\./g,'')
+    .replace(/\s+/g,' ');
+  // Mapeo explícito a archivos disponibles en ./imagenes
+  const MAP = {
+    // Conjunto base (ya presentes en /imagenes en su mayoría)
+    'argentina': 'argentina.webp',
+    'australia': 'australia.webp',
+    'francia': 'francia.webp',
+    'polonia': 'polonia.png',
+    'paises bajos': 'paises_bajos.png',
+    'holanda': 'paises_bajos.png',
+    'ee uu': 'usa.webp',
+    'eeuu': 'usa.webp',
+    'estados unidos': 'usa.webp',
+    'inglaterra': 'inglaterra.png',
+    'senegal': 'senegal.webp',
+    'croacia': 'croacia.png',
+    'marruecos': 'marruecos.webp',
+    'brasil': 'brasil_bandera.png',
+    'alemania': 'alemania.png',
+    'espana': 'españa.webp', // el archivo en disco contiene ñ
+    'españa': 'españa.webp',
+    'italia': 'italia.png',
+    'rusia': 'russia.png',
+    'uruguay': 'uruguay.webp',
+    'corea del sur': 'corea_bandera.png',
+    'corea': 'corea.png',
+
+    // Ampliación KO 1994–2022 (crea los nombres aunque no existan aún)
+    'japon': 'japon.png',
+    'japón': 'japon.png',
+    'portugal': 'portugal.png',
+    'suiza': 'suiza.png',
+    'mexico': 'mexico.png',
+    'méxico': 'mexico.png',
+    'belgica': 'belgica.png',
+    'bélgica': 'belgica.png',
+    'dinamarca': 'dinamarca.png',
+    'suecia': 'suecia.png',
+    'colombia': 'colombia.png',
+    'argelia': 'argelia.png',
+    'grecia': 'grecia.png',
+    'costa rica': 'costa_rica.png',
+    'ucrania': 'ucrania.png',
+    'ecuador': 'ecuador.png',
+    'paraguay': 'paraguay.png',
+    'turquia': 'turquia.png',
+    'turquía': 'turquia.png',
+    'irlanda': 'irlanda.png',
+    'irlanda del norte': 'irlanda_del_norte.webp',
+    'yugoslavia': 'yugoslavia.png',
+    'nigeria': 'nigeria.png',
+    'rumania': 'rumania.png',
+    'romania': 'rumania.webp',
+    'arabia saudita': 'arabia_saudita.png',
+    'arabia saudi': 'arabia_saudita.png',
+    'bulgaria': 'bulgaria.png',
+    'noruega': 'noruega.png',
+    'nigeria': 'nigeria.png',
+    'ghana': 'ghana.png',
+    'chile': 'chile.png',
+    'eslovaquia': 'eslovaquia.png',
+    'eslovenia': 'eslovenia.webp',
+    'camerun': 'camerun.png',
+    'camerún': 'camerun.png',
+    'rusia federacion': 'russia.png',
+    'corea del norte': 'corea_del_norte.webp',
+    'arabia': 'arabia_saudita.webp',
+    'marruecos': 'marruecos.webp'
+  };
+  const file = MAP[n] || '';
+  return file ? `imagenes/${file}` : '';
+}
+
+// ----- Render header -----
+function renderHeader(data){
+  const img = document.querySelector('.imagen-mundial');
+  const titulo = document.getElementById('tituloMundial');
+  const ul = document.querySelector('.datos-mundial');
+  const intro = document.querySelector('.intro');
+  if (titulo) titulo.textContent = `Mundial ${data.year}`;
+  if (img && data.image) img.src = data.image;
+  if (ul) {
+    ul.innerHTML = '';
+    const items = [
+      { k: 'Sede', v: data.host },
+      { k: 'Fechas', v: data.dates },
+      { k: 'Equipos', v: data.teams },
+      { k: 'Campeón', v: data.champion },
+      { k: 'Subcampeón', v: data.runnerUp },
+      { k: 'Goleador', v: data.topScorer },
+    ];
+    items.forEach(it => {
+      if (it.v === undefined || it.v === null || it.v === '') return;
+      const li = document.createElement('li');
+      li.innerHTML = `<strong>${it.k}:</strong> ${it.v}`;
+      ul.appendChild(li);
+    });
+  }
+  if (intro && data.description) intro.textContent = data.description;
+}
+
+// ----- Render grupos (dinámico: A..H o A..F según data) -----
+function ensureGroupPanel(key){
+  const container = document.getElementById('gruposContainer');
+  if (!container) return null;
+  let panel = container.querySelector(`.grupo-panel[data-grupo="${key}"]`);
+  if (panel) return panel;
+  panel = document.createElement('section');
+  panel.className = 'grupo-panel hidden';
+  panel.dataset.grupo = key;
+  panel.innerHTML = `
+    <div class="tabla-grupo"></div>
+    <div class="lista-partidos"></div>`;
+  container.appendChild(panel);
+  return panel;
+}
+
+function renderGroupPanel(key, group, year){
+  const panel = ensureGroupPanel(key);
+  if (!panel) return;
+  const tablaWrap = panel.querySelector('.tabla-grupo');
+  const partidosWrap = panel.querySelector('.lista-partidos');
+
+  if (!group || !Array.isArray(group.tabla) || group.tabla.length === 0) {
+    if (tablaWrap) tablaWrap.innerHTML = '<div style="padding:16px;color:#9aa3b2">Próximamente…</div>';
+    if (partidosWrap) partidosWrap.innerHTML = '<div style="padding:16px;color:#9aa3b2">Partidos próximamente.</div>';
+    return;
+  }
+
+  if (tablaWrap) {
+    tablaWrap.innerHTML = `
+      <table>
+        <thead>
+          <tr>
+            <th style="text-align:left;padding-left:14px">Equipo</th>
+            <th>PJ</th><th>G</th><th>E</th><th>P</th><th>GF</th><th>GC</th><th>Pts</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>`;
+    const tbody = tablaWrap.querySelector('tbody');
+    group.tabla.forEach(row => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td style="text-align:left;padding-left:14px">${row.eq}</td>
+        <td>${row.pj}</td><td>${row.g}</td><td>${row.e}</td><td>${row.p}</td><td>${row.gf}</td><td>${row.gc}</td>
+        <td><strong>${row.pts}</strong></td>`;
+      tbody.appendChild(tr);
+    });
+  }
+
+  if (partidosWrap) {
+    partidosWrap.innerHTML = '';
+    (group.partidos || []).forEach(m => {
+      const art = document.createElement('article');
+      art.className = 'partido';
+      const vs = m.r || '-';
+      const info = [m.fecha, m.hora, m.estadio].filter(Boolean).join(' · ');
+      art.innerHTML = `
+        <div class="equipo">${m.a}</div>
+        <div class="marcador">${vs}</div>
+        <div class="equipo" style="text-align:right">${m.b}</div>
+        <a class="btn-mini" href="${buildStatsUrl(m, year)}">Estadísticas</a>
+        <div class="info">${info}</div>`;
+      partidosWrap.appendChild(art);
+    });
+  }
+}
+
+function renderGroups(grupos, year){
+  const track = document.getElementById('trackGrupos');
+  const container = document.getElementById('gruposContainer');
+  if (track) track.innerHTML = '';
+  if (container) container.innerHTML = '';
+  const keys = grupos ? Object.keys(grupos) : [];
+  // crear chips
+  keys.forEach((k, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'grupo-chip';
+    btn.setAttribute('role','tab');
+    btn.dataset.grupo = k;
+    btn.setAttribute('aria-selected', idx === 0 ? 'true' : 'false');
+    btn.textContent = `Grupo ${k}`;
+    btn.addEventListener('click', () => selectGroup(k));
+    track && track.appendChild(btn);
+    // preparar panel
+    ensureGroupPanel(k);
+  });
+  // render contenido
+  keys.forEach(k => renderGroupPanel(k, grupos[k], year));
+  // seleccionar primero
+  if (keys.length) selectGroup(keys[0]);
+}
+
+// ----- Render Fase Final -----
+function renderFaseFinal(data){
+  const container = document.querySelector('#bracketContainer .bracket-grid');
+  if (!container) return;
+  const fase = data.faseFinal || {};
+  const orden = [
+    { key: 'octavos', title: 'Octavos' },
+    { key: 'cuartos', title: 'Cuartos' },
+    { key: 'semifinal', title: 'Semifinal' },
+    { key: 'final', title: 'Final' },
+  ];
+  const year = data.year;
+  container.innerHTML = '';
+  orden.forEach(({key, title}) => {
+    const lista = Array.isArray(fase[key]) ? fase[key] : [];
+    if (!lista.length) return;
+    const stack = document.createElement('div');
+    stack.className = 'stack';
+    const h = document.createElement('h5');
+    h.className = 'round-title';
+    h.textContent = title;
+    stack.appendChild(h);
+    lista.forEach(m => {
+      const a = document.createElement('a');
+      a.className = 'match-node';
+      a.href = buildStatsUrl(m, year);
+      const fa = flagPathForTeam(m.a || '');
+      const fb = flagPathForTeam(m.b || '');
+      const imgA = fa ? `<img class="team-flag" src="${fa}" alt="${m.a || ''}" onerror="this.style.display='none'">` : '';
+      const imgB = fb ? `<img class="team-flag" src="${fb}" alt="${m.b || ''}" onerror="this.style.display='none'">` : '';
+      a.innerHTML = `
+        <div class="vs-row">
+          <div class="team-col"><span class="team">${m.a || '-'}</span>${imgA}</div>
+          <span class="vs">VS</span>
+          <div class="team-col right"><span class="team">${m.b || '-'}</span>${imgB}</div>
+        </div>
+        <div class="meta">Marcador: ${m.r || '-'}</div>`;
+      stack.appendChild(a);
+    });
+    container.appendChild(stack);
+  });
+}
 
 // ----- Render Publicaciones -----
 const grid = document.getElementById('postsGrid');
@@ -109,8 +346,8 @@ const btnCargarMas = document.getElementById('btnCargarMas');
 const filtro = document.getElementById('filtroCategoria');
 
 let visibleCount = 0;
-const FIRST_LOAD = 3; // iniciales
-const LOAD_STEP = 8; // por click
+const FIRST_LOAD = 3;
+const LOAD_STEP = 8;
 
 function crearCard(post) {
   const art = document.createElement('article');
@@ -132,7 +369,6 @@ function crearCard(post) {
         </div>
       </div>
 
-      <!-- Sección de comentarios, igual que en miPerfil -->
       <div class="comments-section" style="display: none;">
         <div class="comments-list">
           ${sampleCommentsHTML(post.id)}
@@ -161,66 +397,59 @@ function renderMore(initial = false) {
     grid.innerHTML = '';
     visibleCount = 0;
   }
-
   const toAdd = visibleCount === 0 ? FIRST_LOAD : LOAD_STEP;
   const slice = fuente.slice(visibleCount, visibleCount + toAdd);
   slice.forEach(p => grid.appendChild(crearCard(p)));
   visibleCount += slice.length;
-
-  // botón visible si aún hay más
   const hasMore = visibleCount < fuente.length;
-  btnCargarMas.style.display = hasMore ? 'inline-flex' : 'none';
+  if (btnCargarMas) btnCargarMas.style.display = hasMore ? 'inline-flex' : 'none';
 }
 
 filtro?.addEventListener('change', () => renderMore(true));
 btnCargarMas?.addEventListener('click', () => renderMore());
 
-// ----- Render Grupos: carrusel + tabla + partidos -----
+// ----- Carrusel de grupos (tabs) -----
 const track = document.getElementById('trackGrupos');
 
 function buildCarousel() {
-  // Chips y paneles ya están en HTML; solo añadimos manejadores
+  if (!track) return;
   track.querySelectorAll('.grupo-chip').forEach(btn => {
     btn.addEventListener('click', () => selectGroup(btn.dataset.grupo));
   });
 }
 
-//devuelve un arreglo de filas tr con datos de la tabla
-//btn es cada objeto de la tabla
-//para que todos tengan un evento click
-
 function selectGroup(key) {
-  // marcar chip seleccionado
+  if (!track) return;
   track.querySelectorAll('.grupo-chip').forEach(b => b.setAttribute('aria-selected', String(b.dataset.grupo === key)));
-  // mostrar panel correspondiente
   document.querySelectorAll('.grupo-panel').forEach(p => {
     if (p.dataset.grupo === key) p.classList.remove('hidden');
     else p.classList.add('hidden');
   });
 }
 
-// navegación carrusel simple
 document.getElementById('prevGrupo')?.addEventListener('click', () => (track.scrollLeft -= 200));
 document.getElementById('nextGrupo')?.addEventListener('click', () => (track.scrollLeft += 200));
 
-function buildStatsUrl(m){
-  const params = new URLSearchParams({
-    a: m.a, b: m.b, r: m.r || '-', fecha: m.fecha, hora: m.hora || '', estadio: m.estadio || '',
-    liga: 'Copa del Mundo 2022'
-  });
-  return `estadisticas_game.html?${params.toString()}`;
-}
-
-// Bracket estático en HTML, no se renderiza por JS
-
-// Inicio
-window.addEventListener('DOMContentLoaded', () => {
+// ----- Inicio -----
+window.addEventListener('DOMContentLoaded', async () => {
   renderMore(true);
   buildCarousel();
-  selectGroup('A');
+
+  try {
+    const y = getYearParam();
+    const dataset = await loadMundiales();
+    const data = dataset[String(y)];
+    if (!data) throw new Error('No hay datos para el año ' + y);
+    renderHeader(data);
+    renderGroups(data.grupos, y);
+    renderFaseFinal(data);
+  } catch (err) {
+    console.warn('Fallo al cargar datos dinámicos:', err);
+    // Mantiene contenido estático si falla
+  }
 });
 
-// ----- Interacciones de publicaciones (tal cual miPerfil) -----
+// ----- Interacciones de publicaciones -----
 if (grid) {
   grid.addEventListener('click', (e) => {
     const likeBtn = e.target.closest('.like-btn');

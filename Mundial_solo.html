@@ -177,146 +177,15 @@
                 <a class="btn ir-fase-final" href="#fase-final">Ver fase final</a>
             </div>
 
-            <!-- Carrusel de grupos -->
+            <!-- Carrusel de grupos (se llena por JS según data) -->
             <div class="carrusel-grupos" aria-label="Carrusel de grupos">
                 <button class="nav prev" id="prevGrupo" aria-label="Anterior">&#10094;</button>
-                <div class="carrusel-track" id="trackGrupos" tabindex="0" role="tablist">
-                    <button class="grupo-chip" role="tab" aria-selected="true" data-grupo="A">Grupo A</button>
-                    <button class="grupo-chip" role="tab" aria-selected="false" data-grupo="B">Grupo B</button>
-                    <button class="grupo-chip" role="tab" aria-selected="false" data-grupo="C">Grupo C</button>
-                    <button class="grupo-chip" role="tab" aria-selected="false" data-grupo="D">Grupo D</button>
-                </div>
+                <div class="carrusel-track" id="trackGrupos" tabindex="0" role="tablist"></div>
                 <button class="nav next" id="nextGrupo" aria-label="Siguiente">&#10095;</button>
             </div>
 
-            <!-- Contenido del grupo seleccionado -->
-            <div class="grupo-contenido">
-                <section class="grupo-panel" id="panel-A" data-grupo="A">
-                    <!-- Tabla Grupo A -->
-                    <div class="tabla-grupo" aria-label="Tabla de posiciones Grupo A">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th style="text-align:left;padding-left:14px">Equipo</th>
-                                    <th>PJ</th><th>G</th><th>E</th><th>P</th><th>GF</th><th>GC</th><th>Pts</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr><td style="text-align:left;padding-left:14px">Países Bajos</td><td>3</td><td>2</td><td>1</td><td>0</td><td>5</td><td>1</td><td><strong>7</strong></td></tr>
-                                <tr><td style="text-align:left;padding-left:14px">Senegal</td><td>3</td><td>2</td><td>0</td><td>1</td><td>5</td><td>4</td><td><strong>6</strong></td></tr>
-                                <tr><td style="text-align:left;padding-left:14px">Ecuador</td><td>3</td><td>1</td><td>1</td><td>1</td><td>4</td><td>3</td><td><strong>4</strong></td></tr>
-                                <tr><td style="text-align:left;padding-left:14px">Qatar</td><td>3</td><td>0</td><td>0</td><td>3</td><td>1</td><td>7</td><td><strong>0</strong></td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                    <!-- Partidos Grupo A -->
-                    <div class="lista-partidos" aria-label="Partidos del Grupo A">
-                        <article class="partido">
-                            <div class="equipo">Qatar</div>
-                            <div class="marcador">0-2</div>
-                            <div class="equipo" style="text-align:right">Ecuador</div>
-                            <a class="btn-mini" href="estadisticas_game.html?a=Qatar&b=Ecuador&r=0-2&fecha=20-Nov&hora=17:00&estadio=Al%20Bayt&liga=Copa%20del%20Mundo%202022">Estadísticas</a>
-                            <div class="info">20-Nov · 17:00 · Al Bayt</div>
-                        </article>
-                        <article class="partido">
-                            <div class="equipo">Senegal</div>
-                            <div class="marcador">0-2</div>
-                            <div class="equipo" style="text-align:right">Países Bajos</div>
-                            <a class="btn-mini" href="estadisticas_game.html?a=Senegal&b=Pa%C3%ADses%20Bajos&r=0-2&fecha=21-Nov&hora=17:00&estadio=Al%20Thumama&liga=Copa%20del%20Mundo%202022">Estadísticas</a>
-                            <div class="info">21-Nov · 17:00 · Al Thumama</div>
-                        </article>
-                        <article class="partido">
-                            <div class="equipo">Qatar</div>
-                            <div class="marcador">1-3</div>
-                            <div class="equipo" style="text-align:right">Senegal</div>
-                            <a class="btn-mini" href="estadisticas_game.html?a=Qatar&b=Senegal&r=1-3&fecha=25-Nov&hora=14:00&estadio=Al%20Thumama&liga=Copa%20del%20Mundo%202022">Estadísticas</a>
-                            <div class="info">25-Nov · 14:00 · Al Thumama</div>
-                        </article>
-                        <article class="partido">
-                            <div class="equipo">Países Bajos</div>
-                            <div class="marcador">1-1</div>
-                            <div class="equipo" style="text-align:right">Ecuador</div>
-                            <a class="btn-mini" href="estadisticas_game.html?a=Pa%C3%ADses%20Bajos&b=Ecuador&r=1-1&fecha=25-Nov&hora=17:00&estadio=Khalifa&liga=Copa%20del%20Mundo%202022">Estadísticas</a>
-                            <div class="info">25-Nov · 17:00 · Khalifa</div>
-                        </article>
-                    </div>
-                </section>
-
-                <section class="grupo-panel hidden" id="panel-B" data-grupo="B">
-                    <!-- Tabla Grupo B -->
-                    <div class="tabla-grupo" aria-label="Tabla de posiciones Grupo B">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th style="text-align:left;padding-left:14px">Equipo</th>
-                                    <th>PJ</th><th>G</th><th>E</th><th>P</th><th>GF</th><th>GC</th><th>Pts</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr><td style="text-align:left;padding-left:14px">Inglaterra</td><td>3</td><td>2</td><td>1</td><td>0</td><td>9</td><td>2</td><td><strong>7</strong></td></tr>
-                                <tr><td style="text-align:left;padding-left:14px">EE. UU.</td><td>3</td><td>1</td><td>2</td><td>0</td><td>2</td><td>1</td><td><strong>5</strong></td></tr>
-                                <tr><td style="text-align:left;padding-left:14px">Irán</td><td>3</td><td>1</td><td>0</td><td>2</td><td>4</td><td>7</td><td><strong>3</strong></td></tr>
-                                <tr><td style="text-align:left;padding-left:14px">Gales</td><td>3</td><td>0</td><td>1</td><td>2</td><td>1</td><td>6</td><td><strong>1</strong></td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                    <!-- Partidos Grupo B -->
-                    <div class="lista-partidos" aria-label="Partidos del Grupo B">
-                        <article class="partido">
-                            <div class="equipo">Inglaterra</div>
-                            <div class="marcador">6-2</div>
-                            <div class="equipo" style="text-align:right">Irán</div>
-                            <a class="btn-mini" href="estadisticas_game.html?a=Inglaterra&b=Ir%C3%A1n&r=6-2&fecha=21-Nov&hora=13:00&estadio=Khalifa&liga=Copa%20del%20Mundo%202022">Estadísticas</a>
-                            <div class="info">21-Nov · 13:00 · Khalifa</div>
-                        </article>
-                        <article class="partido">
-                            <div class="equipo">EE. UU.</div>
-                            <div class="marcador">1-1</div>
-                            <div class="equipo" style="text-align:right">Gales</div>
-                            <a class="btn-mini" href="estadisticas_game.html?a=EE.%20UU.&b=Gales&r=1-1&fecha=21-Nov&hora=19:00&estadio=Ahmad%20bin%20Ali&liga=Copa%20del%20Mundo%202022">Estadísticas</a>
-                            <div class="info">21-Nov · 19:00 · Ahmad bin Ali</div>
-                        </article>
-                        <article class="partido">
-                            <div class="equipo">Gales</div>
-                            <div class="marcador">0-2</div>
-                            <div class="equipo" style="text-align:right">Irán</div>
-                            <a class="btn-mini" href="estadisticas_game.html?a=Gales&b=Ir%C3%A1n&r=0-2&fecha=25-Nov&hora=13:00&estadio=Ahmad%20bin%20Ali&liga=Copa%20del%20Mundo%202022">Estadísticas</a>
-                            <div class="info">25-Nov · 13:00 · Ahmad bin Ali</div>
-                        </article>
-                        <article class="partido">
-                            <div class="equipo">Inglaterra</div>
-                            <div class="marcador">0-0</div>
-                            <div class="equipo" style="text-align:right">EE. UU.</div>
-                            <a class="btn-mini" href="estadisticas_game.html?a=Inglaterra&b=EE.%20UU.&r=0-0&fecha=25-Nov&hora=19:00&estadio=Al%20Bayt&liga=Copa%20del%20Mundo%202022">Estadísticas</a>
-                            <div class="info">25-Nov · 19:00 · Al Bayt</div>
-                        </article>
-                        <article class="partido">
-                            <div class="equipo">Gales</div>
-                            <div class="marcador">0-3</div>
-                            <div class="equipo" style="text-align:right">Inglaterra</div>
-                            <a class="btn-mini" href="estadisticas_game.html?a=Gales&b=Inglaterra&r=0-3&fecha=29-Nov&hora=19:00&estadio=Ahmad%20bin%20Ali&liga=Copa%20del%20Mundo%202022">Estadísticas</a>
-                            <div class="info">29-Nov · 19:00 · Ahmad bin Ali</div>
-                        </article>
-                        <article class="partido">
-                            <div class="equipo">Irán</div>
-                            <div class="marcador">0-1</div>
-                            <div class="equipo" style="text-align:right">EE. UU.</div>
-                            <a class="btn-mini" href="estadisticas_game.html?a=Ir%C3%A1n&b=EE.%20UU.&r=0-1&fecha=29-Nov&hora=19:00&estadio=Al%20Thumama&liga=Copa%20del%20Mundo%202022">Estadísticas</a>
-                            <div class="info">29-Nov · 19:00 · Al Thumama</div>
-                        </article>
-                    </div>
-                </section>
-
-                <section class="grupo-panel hidden" id="panel-C" data-grupo="C">
-                    <div class="tabla-grupo"><div style="padding:16px;color:#9aa3b2">Próximamente…</div></div>
-                    <div class="lista-partidos"><div style="padding:16px;color:#9aa3b2">Partidos del Grupo C próximamente.</div></div>
-                </section>
-
-                <section class="grupo-panel hidden" id="panel-D" data-grupo="D">
-                    <div class="tabla-grupo"><div style="padding:16px;color:#9aa3b2">Próximamente…</div></div>
-                    <div class="lista-partidos"><div style="padding:16px;color:#9aa3b2">Partidos del Grupo D próximamente.</div></div>
-                </section>
-            </div>
+            <!-- Contenido de grupos (JS crea los paneles) -->
+            <div class="grupo-contenido" id="gruposContainer"></div>
 
             <!-- Fase final en la misma página -->
             <section class="fase-final" id="fase-final" aria-labelledby="tituloFaseFinal">

@@ -57,6 +57,7 @@ function renderKO() {
 function openModal(m) {
   modal.classList.remove('oculto');
   modal.setAttribute('aria-hidden', 'false');
+  const linkBack = 'Mundial_solo.html' + (window.location.search || '');
   content.innerHTML = `
     <div class="panel">
       <h3>${m.a} vs ${m.b} — ${m.r}</h3>
@@ -67,7 +68,7 @@ function openModal(m) {
         <li>Pases: 420 vs 395</li>
         <li>Amarillas: 1 vs 2</li>
       </ul>
-      <a class="btn ir-fase-final" href="Mundial_solo.html">Volver a grupos</a>
+      <a class="btn ir-fase-final" href="${linkBack}">Volver a grupos</a>
     </div>
     <div class="panel"><img src="imagenes/noticia_1_img.jpg" alt="Vista de estadísticas"></div>
   `;
