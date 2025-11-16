@@ -16,12 +16,12 @@
 <body>
     <header class="navbar">
         <a href="pagina.html" class="logo">
-            <img src="imagenes/logo_1.png" alt="logo">
+            <img src="imagenes/logo_1.png" alt="logo" data-i18n-alt="nav.logo">
             <span>Soy Mundialista</span>
         </a>
 
         <!-- HAMBURGER (visible solo en pantallas pequeñas) -->
-        <button class="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="headerMenu">
+        <button class="hamburger" aria-label="Abrir menú" data-i18n-aria-label="aria.openMenu" aria-expanded="false" aria-controls="headerMenu">
             <span class="hamburger-box">
                 <span class="hamburger-inner"></span>
             </span>
@@ -31,18 +31,18 @@
             <ul class="header-menu" id="header-menu">
                 <li class="submenu">
                     <a class="menu-item" href="Mundial_main.html">
-                        <span class="arrow" style="opacity:0;">&#9662;</span>Mundiales
+                        <span class="arrow" style="opacity:0;">&#9662;</span><span data-i18n="nav.worldcups">Mundiales</span>
                     </a>
                     
                 </li>
                 <li class="submenu">
                     <a class="menu-item" href="publicaciones_main.html">
-                        <span class="arrow" style="opacity:0;">&#9662;</span>Publicaciones
+                        <span class="arrow" style="opacity:0;">&#9662;</span><span data-i18n="nav.posts">Publicaciones</span>
                     </a>
                 </li>
                 <li class="submenu" >
                     <a class="menu-item" href="leyendas.html">
-                        <span class="arrow" style="opacity:0;">&#9662;</span>Leyendas
+                        <span class="arrow" style="opacity:0;">&#9662;</span><span data-i18n="nav.legends">Leyendas</span>
                     </a>
                 </li>
             </ul>
@@ -50,8 +50,8 @@
 
         <div class="acciones">
             <!-- Botón de búsqueda -->
-        <button class="btn-icon" id="buscar-btn" title="Buscar">
-            <img src="imagenes/lupa.png" alt="Buscar">
+        <button class="btn-icon" id="buscar-btn" title="Buscar" data-i18n-title="aria.search">
+            <img src="imagenes/lupa.png" alt="Buscar" data-i18n-alt="aria.search">
         </button>
 
 
@@ -60,13 +60,13 @@
         <!-- Panel de búsqueda -->
         <div id="panel-busqueda" class="panel-busqueda">
             <div class="busqueda-header">
-                <span>¿Qué estás buscando?</span>
+                <span data-i18n="search.title">¿Qué estás buscando?</span>
                 <button id="cerrar-busqueda" class="cerrar-btn">✖</button>
             </div>
 
             <div class="contenedor-input">
-                <img src="imagenes/lupa.png" alt="Buscar" class="icono-lupa">
-                <input type="text" placeholder="Escribe aquí tu búsqueda..." id="input-busqueda">
+                <img src="imagenes/lupa.png" alt="Buscar" data-i18n-alt="aria.search" class="icono-lupa">
+                <input type="text" placeholder="Escribe aquí tu búsqueda..." data-i18n-placeholder="search.placeholder" id="input-busqueda">
             </div>
         </div>
 
@@ -77,8 +77,8 @@
 
                 <!-- Botón de idioma -->
         <div class="idioma-container">
-            <button class="btn-icon" id="idioma-btn" title="Idioma">
-                <img src="imagenes/idioma.png" alt="Idioma">
+            <button class="btn-icon" id="idioma-btn" title="Idioma" data-i18n-title="nav.language">
+                <img src="imagenes/idioma.png" alt="Idioma" data-i18n-alt="aria.language">
             </button>
 
             <!-- Menú desplegable -->
@@ -95,28 +95,28 @@
 
 
 
-        <button class="btn-icon" id="modo-btn" title="Modo claro/oscuro">
-            <img id="modo-icon" src="imagenes/luna.png" alt="Modo claro/oscuro">
+        <button class="btn-icon" id="modo-btn" title="Modo claro/oscuro" data-i18n-title="mode.title">
+            <img id="modo-icon" src="imagenes/luna.png" alt="Modo claro/oscuro" data-i18n-alt="aria.lightDarkMode">
         </button>
 
 
 
-            <a href="login.html" class="login">Inicio sesión /Registrarse</a>
+            <a href="login.html" class="login" data-i18n="nav.login">Inicio sesión /Registrarse</a>
             
             <div class="perfil-container">
-                <img src="imagenes/imagen_perfil.png" alt="icono perfil" class="perfil-icon">
+                <img src="imagenes/imagen_perfil.png" alt="icono perfil" data-i18n-alt="aria.profile" class="perfil-icon">
                 <div class="perfil-menu">
                     <div class="perfil-header">
-                        <div class="perfil-img"><img src="imagenes/imagen_perfil.png" alt="Perfil"></div>
-                        <span>Nombre</span>
+                        <div class="perfil-img"><img src="imagenes/imagen_perfil.png" alt="Perfil" data-i18n-alt="nav.profile"></div>
+                        <span data-i18n="common.name">Nombre</span>
                     </div>
                     <ul>
-                        <li><a href="miPerfil.html"><img src="imagenes/imagen_perfil.png" alt=""> Perfil</a></li>
-                        <li><a href="#" id="open-notifs"><img src="imagenes/campanita.png" alt=""> Notificaciones</a></li>
-                        <li><a class ="menu-item" href="miPerfil.html#postsSection"><img src="imagenes/lapiz.png" alt=""> Publicaciones</a></li>
-                        <li><a href="crearPubli.html" style="color: white;"><img src="imagenes/admin.png" alt="">Admin</a></li>
+                        <li><a href="miPerfil.html"><img src="imagenes/imagen_perfil.png" alt="Perfil" data-i18n-alt="nav.profile"> <span data-i18n="nav.profile">Perfil</span></a></li>
+                        <li><a href="#" id="open-notifs"><img src="imagenes/campanita.png" alt="Notificaciones" data-i18n-alt="nav.notifications"> <span data-i18n="nav.notifications">Notificaciones</span></a></li>
+                        <li><a class ="menu-item" href="miPerfil.html#postsSection"><img src="imagenes/lapiz.png" alt="Publicaciones" data-i18n-alt="nav.myPosts"> <span data-i18n="nav.myPosts">Publicaciones</span></a></li>
+                        <li><a href="crearPubli.html" style="color: white;"><img src="imagenes/admin.png" alt="Admin" data-i18n-alt="nav.admin"> <span data-i18n="nav.admin">Admin</span></a></li>
 
-                        <li><a href="#" class="cerrar-sesion"><img src="imagenes/cerra_sesion.png" alt=""> Cerrar sesión</a></li>
+                        <li><a href="#" class="cerrar-sesion"><img src="imagenes/cerra_sesion.png" alt="Cerrar sesión" data-i18n-alt="nav.logout"> <span data-i18n="nav.logout">Cerrar sesión</span></a></li>
                     </ul>
                 </div>
             </div>
@@ -127,61 +127,61 @@
     <!-- MAIN: Perfil -->
     <main class="perfil-page">
         <section class="perfil-panel container" aria-labelledby="miCuenta">
-            <h1 id="miCuenta" class="page-title">Mi cuenta</h1>
+            <h1 id="miCuenta" class="page-title" data-i18n="profilePage.pageTitle">Mi cuenta</h1>
 
             <div class="perfil-grid">
                 <!-- FOTO Y ACCIONES -->
-                <aside class="perfil-card" aria-label="Foto y acciones">
+                <aside class="perfil-card" aria-label="Foto y acciones" data-i18n-aria-label="profilePage.photoActions">
                     <div class="foto-wrap">
                         <img id="profilePhoto" src="imagenes/Gerd_Muller.png" alt="Foto de perfil">
                         <input id="filePhoto" type="file" accept="image/*" class="visually-hidden">
-                        <button id="btnChangePhoto" class="edit-photo" title="Cambiar foto">✎</button>
+                        <button id="btnChangePhoto" class="edit-photo" title="Cambiar foto" data-i18n-title="profilePage.changePhoto">✎</button>
                     </div>
 
                     <div class="btn-column">
-                        <button id="btnEditar" class="btn primary">Editar</button>
-                        <button id="btnPublicaciones" class="btn neutral">Mis publicaciones</button>
-                        <button id="btnFavs" class="btn neutral">Me gusta</button>
-                        <button id="btnBorrar" class="btn danger">Borrar cuenta</button>
+                        <button id="btnEditar" class="btn primary" data-i18n="profilePage.edit">Editar</button>
+                        <button id="btnPublicaciones" class="btn neutral" data-i18n="profilePage.myPosts">Mis publicaciones</button>
+                        <button id="btnFavs" class="btn neutral" data-i18n="profilePage.likes">Me gusta</button>
+                        <button id="btnBorrar" class="btn danger" data-i18n="profilePage.deleteAccount">Borrar cuenta</button>
                     </div>
                 </aside>
 
                 <!-- INFORMACIÓN -->
-                <section class="info-card" aria-label="Datos del usuario">
+                <section class="info-card" aria-label="Datos del usuario" data-i18n-aria-label="profilePage.userData">
                     <div class="info-header">
                         <div>
                             <h2 id="username" class="username">@juan_perez</h2>
-                            <p class="meta-muted">Nombre de usuario</p>
+                            <p class="meta-muted" data-i18n="profilePage.usernameLabel">Nombre de usuario</p>
                         </div>
                         <div class="small-actions">
                             <button id="mobileEditar" class="btn small">Editar</button>
                         </div>
                     </div>
 
-                    <div class="info-grid" role="table" aria-label="Información personal">
+                    <div class="info-grid" role="table" aria-label="Información personal" data-i18n-aria-label="profilePage.personalInfo">
                         <div class="info-column">
-                            <div class="info-row"><span class="label">Nombre real</span><span id="nombre">Juan Pérez</span></div>
-                            <div class="info-row"><span class="label">Edad</span><span id="edad">30</span></div>
-                            <div class="info-row"><span class="label">Género</span><span id="genero">Masculino</span></div>
+                            <div class="info-row"><span class="label" data-i18n="profilePage.realName">Nombre real</span><span id="nombre">Juan Pérez</span></div>
+                            <div class="info-row"><span class="label" data-i18n="profilePage.age">Edad</span><span id="edad">30</span></div>
+                            <div class="info-row"><span class="label" data-i18n="profilePage.gender">Género</span><span id="genero">Masculino</span></div>
                         </div>
 
                         <div class="info-column">
-                            <div class="info-row"><span class="label">País</span><span id="pais">Alemania</span></div>
-                            <div class="info-row"><span class="label">Nacionalidad</span><span id="nacionalidad">Alemana</span></div>
-                            <div class="info-row"><span class="label">Correo</span><span id="correo">juan.perez@example.com</span></div>
-                            <div class="info-row"><span class="label">Contraseña</span><span id="password">********</span></div>
+                            <div class="info-row"><span class="label" data-i18n="profilePage.country">País</span><span id="pais">Alemania</span></div>
+                            <div class="info-row"><span class="label" data-i18n="profilePage.nationality">Nacionalidad</span><span id="nacionalidad">Alemana</span></div>
+                            <div class="info-row"><span class="label" data-i18n="profilePage.email">Correo</span><span id="correo">juan.perez@example.com</span></div>
+                            <div class="info-row"><span class="label" data-i18n="profilePage.password">Contraseña</span><span id="password">********</span></div>
                         </div>
                     </div>
 
                     <div class="bio">
-                        <h3>Descripción</h3>
+                        <h3 data-i18n="profilePage.description">Descripción</h3>
                         <p id="descripcion">Aficionado al fútbol, análisis de mundiales y crónicas de partidos. Comparte noticias y opiniones con la comunidad.</p>
                     </div>
 
                     <!-- acciones para móvil -->
                     <div class="action-row mobile-only">
-                        <button id="btnEditar2" class="btn primary">Editar</button>
-                        <button id="btnBorrar2" class="btn danger">Borrar cuenta</button>
+                        <button id="btnEditar2" class="btn primary" data-i18n="profilePage.edit">Editar</button>
+                        <button id="btnBorrar2" class="btn danger" data-i18n="profilePage.deleteAccount">Borrar cuenta</button>
                     </div>
                 </section>
             </div>
@@ -190,10 +190,10 @@
         <!-- SECCIÓN PUBLICACIONES -->
         <section class="posts-section container" id="postsSection" aria-labelledby="misPublicaciones">
             <div class="posts-header">
-                <h2 id="misPublicaciones">Mis Publicaciones</h2>
+                <h2 id="misPublicaciones" data-i18n="profilePage.postsTitle">Mis Publicaciones</h2>
                 <div class="posts-filter" role="tablist">
-                    <button class="chip active" data-filter="all" role="tab">Todas</button>
-                    <button class="chip" data-filter="fav" role="tab">Favoritos</button>
+                    <button class="chip active" data-filter="all" role="tab" data-i18n="profilePage.filterAll">Todas</button>
+                    <button class="chip" data-filter="fav" role="tab" data-i18n="profilePage.filterFav">Favoritos</button>
                 </div>
             </div>
 
@@ -388,10 +388,11 @@
 
 
     <footer class="site-footer">
-        <div class="container"><p>Copyright &copy; 2025, Soy Mundialista</p></div>
+        <div class="container"><p data-i18n="footer.copyright">Copyright &copy; 2025, Soy Mundialista</p></div>
     </footer>
 
     <!-- scripts: script.js (global navbar/modes) debe cargarse antes del script de la página -->
+    <script src="javascript/i18n.js"></script>
     <script src="javascript/script.js"></script>
     <script src="javascript/miPerfil.js"></script>
     <script src="javascript/script_barra.js"></script>

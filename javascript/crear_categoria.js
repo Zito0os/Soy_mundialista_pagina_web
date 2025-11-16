@@ -12,7 +12,6 @@
   // -------- Crear --------
   const formCrear = document.getElementById('formCrearCategoria');
   const nombreCategoria = document.getElementById('nombreCategoria');
-  const categoriaListaCrear = document.getElementById('categoriaListaCrear');
   const btnCancelarCrear = document.getElementById('btnCancelarCrear');
 
   if(formCrear){
@@ -21,20 +20,15 @@
       let ok = true;
 
       // limpiar estados
-      [nombreCategoria, categoriaListaCrear].forEach(el=> el.classList.remove('is-invalid'));
+      [nombreCategoria].forEach(el=> el.classList.remove('is-invalid'));
       document.getElementById('msg-nombre-crear')?.classList.remove('show');
-      document.getElementById('msg-categoria-crear')?.classList.remove('show');
 
       if(!nombreCategoria.value.trim()){
         nombreCategoria.classList.add('is-invalid');
         document.getElementById('msg-nombre-crear')?.classList.add('show');
         ok = false;
       }
-      if(!categoriaListaCrear.value){
-        categoriaListaCrear.classList.add('is-invalid');
-        document.getElementById('msg-categoria-crear')?.classList.add('show');
-        ok = false;
-      }
+
 
       if(!ok){
         showBanner(document.getElementById('banner-crear'), 'error', 'Completa los campos requeridos en Crear.');
@@ -47,9 +41,8 @@
 
     btnCancelarCrear?.addEventListener('click', ()=>{
       formCrear.reset();
-      [nombreCategoria, categoriaListaCrear].forEach(el=> el.classList.remove('is-invalid'));
+      [nombreCategoria].forEach(el=> el.classList.remove('is-invalid'));
       document.getElementById('msg-nombre-crear')?.classList.remove('show');
-      document.getElementById('msg-categoria-crear')?.classList.remove('show');
       document.getElementById('banner-crear')?.classList.remove('show');
     });
   }

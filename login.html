@@ -7,15 +7,15 @@
   <link rel="stylesheet" href="css/css_login.css">
 </head>
 <body>
-  <a href="pagina.html" class="back-btn">
-    <img src="imagenes/back.png" alt="Regresar">
+  <a href="pagina.html" class="back-btn" title="Regresar" data-i18n-title="login.backTitle">
+    <img src="imagenes/back.png" alt="Regresar" data-i18n-alt="login.back">
   </a>
 
   <div class="login-container" id="login-container">
     <!-- PANEL IZQUIERDO -->
     <div class="login-left">
-      <h1><span class="line1">Soy</span><br><span class="line2">Mundialista</span></h1>
-      <img src="imagenes/logo_1.png" alt="Trofeo">
+      <h1><span class="line1" data-i18n="login.brandSoy">Soy</span><br><span class="line2" data-i18n="login.brandMundialista">Mundialista</span></h1>
+      <img src="imagenes/logo_1.png" alt="Trofeo" data-i18n-alt="login.trophyAlt">
     </div>
 
     <!-- PANEL DERECHO -->
@@ -23,73 +23,74 @@
       
       <!-- FORMULARIO INICIO DE SESIÓN -->
       <div class="form-box login-box">
-        <h2>Iniciar sesión</h2>
+        <h2 data-i18n="login.signInTitle">Iniciar sesión</h2>
   <form id="iniciar_sesion" novalidate>
-          <input type="email" placeholder="Correo electrónico" required>
-          <input type="password" placeholder="Contraseña" required>
-          <a href="#" class="forgot">Olvidé mi contraseña</a>
-          <button type="submit" id="iniciar_sesion_btn">Iniciar</button>
+          <input type="email" placeholder="Correo electrónico" data-i18n-placeholder="login.emailPlaceholder" required>
+          <input type="password" placeholder="Contraseña" data-i18n-placeholder="login.passwordPlaceholder" required>
+          <a href="#" class="forgot" data-i18n="login.forgot">Olvidé mi contraseña</a>
+          <button type="submit" id="iniciar_sesion_btn" data-i18n="login.signInButton">Iniciar</button>
         </form>
 
         <div class="social-login">
           <button class="google-btn">
-            <img src="imagenes/google.png" alt="Google" class="google-icon">
-            <span>Continuar con Google</span>
+            <img src="imagenes/google.png" alt="Google" data-i18n-alt="login.googleAlt" class="google-icon">
+            <span data-i18n="login.continueGoogle">Continuar con Google</span>
           </button>
         </div>
 
         <div class="signup">
-          <p>¿Nuevo en SM?</p>
-          <button id="btn-signup">Crear tu cuenta</button>
+          <p data-i18n="login.newToSm">¿Nuevo en SM?</p>
+          <button id="btn-signup" data-i18n="login.createYourAccount">Crear tu cuenta</button>
         </div>
       </div>
 
       <!-- FORMULARIO REGISTRO -->
       <div class="form-box register-box">
-        <h2>Crear cuenta</h2>
+        <h2 data-i18n="login.registerTitle">Crear cuenta</h2>
   <form id="registro" enctype="multipart/form-data" novalidate>
           
-          <label>Nombre completo</label>
-          <input type="text" name="nombre" placeholder="Tu nombre completo" required>
+          <label data-i18n="login.fullNameLabel">Nombre completo</label>
+          <input type="text" name="nombre" placeholder="Tu nombre completo" data-i18n-placeholder="login.fullNamePlaceholder" required>
 
-          <label>Fecha de nacimiento</label>
+          <label data-i18n="login.birthdayLabel">Fecha de nacimiento</label>
           <input type="date" name="fecha_nacimiento" id="fecha_nacimiento" required>
 
-          <label>Foto de perfil</label>
+          <label data-i18n="login.profilePhotoLabel">Foto de perfil</label>
           <input type="file" name="foto" accept="image/*" required>
 
-          <label>Género</label>
+          <label data-i18n="login.genderLabel">Género</label>
           <select name="genero" required>
-            <option value="">Selecciona tu género</option>
-            <option value="Masculino">Masculino</option>
-            <option value="Femenino">Femenino</option>
-            <option value="Otro">Otro</option>
-            <option value="Prefiero no decirlo">Prefiero no decirlo</option>
+            <option value="" data-i18n="login.genderSelect">Selecciona tu género</option>
+            <option value="Masculino" data-i18n="login.genderMale">Masculino</option>
+            <option value="Femenino" data-i18n="login.genderFemale">Femenino</option>
+            <option value="Otro" data-i18n="login.genderOther">Otro</option>
+            <option value="Prefiero no decirlo" data-i18n="login.genderPreferNotSay">Prefiero no decirlo</option>
           </select>
 
-          <label>País de nacimiento</label>
-          <input type="text" name="pais_nacimiento" placeholder="Ejemplo: México" required>
+          <label data-i18n="login.birthCountryLabel">País de nacimiento</label>
+          <input type="text" name="pais_nacimiento" placeholder="Ejemplo: México" data-i18n-placeholder="login.birthCountryPlaceholder" required>
 
-          <label>Nacionalidad</label>
-          <input type="text" name="nacionalidad" placeholder="Ejemplo: Mexicana" required>
+          <label data-i18n="login.nationalityLabel">Nacionalidad</label>
+          <input type="text" name="nacionalidad" placeholder="Ejemplo: Mexicana" data-i18n-placeholder="login.nationalityPlaceholder" required>
 
-          <label>Correo electrónico</label>
-          <input type="email" name="correo" placeholder="tu@correo.com" required>
+          <label data-i18n="login.emailLabel">Correo electrónico</label>
+          <input type="email" name="correo" placeholder="tu@correo.com" data-i18n-placeholder="login.emailPlaceholder2" required>
 
-          <label>Contraseña de acceso</label>
-          <input type="password" name="contraseña" placeholder="Crea una contraseña" required>
+          <label data-i18n="login.passwordLabel">Contraseña de acceso</label>
+          <input type="password" name="contraseña" placeholder="Crea una contraseña" data-i18n-placeholder="login.passwordCreatePlaceholder" required>
 
-          <button type="submit" id="registrarse_btn">Registrarse</button>
+          <button type="submit" id="registrarse_btn" data-i18n="login.registerButton">Registrarse</button>
         </form>
 
         <div class="signup">
-          <p>¿Ya tienes cuenta?</p>
-          <button id="btn-login">Iniciar sesión</button>
+          <p data-i18n="login.alreadyHaveAccount">¿Ya tienes cuenta?</p>
+          <button id="btn-login" data-i18n="login.signInSwitch">Iniciar sesión</button>
         </div>
       </div>
     </div>
   </div>
 
+  <script src="javascript/i18n.js"></script>
   <script src="javascript/inicio_registro.js"></script>
 </body>
 </html>

@@ -9,12 +9,12 @@
 <body>
     <header class="navbar">
         <a href="pagina.html" class="logo">
-            <img src="imagenes/logo_1.png" alt="logo">
+            <img src="imagenes/logo_1.png" alt="logo" data-i18n-alt="nav.logo">
             <span>Soy Mundialista</span>
         </a>
 
         <!-- HAMBURGER (visible solo en pantallas pequeñas) -->
-        <button class="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="headerMenu">
+        <button class="hamburger" aria-label="Abrir menú" data-i18n-aria-label="aria.openMenu" aria-expanded="false" aria-controls="headerMenu">
             <span class="hamburger-box">
                 <span class="hamburger-inner"></span>
             </span>
@@ -25,18 +25,18 @@
             <ul class="header-menu" id="header-menu">
                 <li class="submenu">
                     <a class="menu-item" href="Mundial_main.html">
-                        <span class="arrow" style="opacity:0;">&#9662;</span>Mundiales
+                        <span class="arrow" style="opacity:0;">&#9662;</span><span data-i18n="nav.worldcups">Mundiales</span>
                     </a>
                     
                 </li>
                 <li class="submenu">
                     <a class="menu-item" href="publicaciones_main.html">
-                        <span class="arrow" style="opacity:0;">&#9662;</span>Publicaciones
+                        <span class="arrow" style="opacity:0;">&#9662;</span><span data-i18n="nav.posts">Publicaciones</span>
                     </a>
                 </li>
                 <li class="submenu" >
                     <a class="menu-item" href="leyendas.html">
-                        <span class="arrow" style="opacity:0;">&#9662;</span>Leyendas
+                        <span class="arrow" style="opacity:0;">&#9662;</span><span data-i18n="nav.legends">Leyendas</span>
                     </a>
                 </li>
             </ul>
@@ -44,8 +44,8 @@
 
         <div class="acciones">
             <!-- Botón de búsqueda -->
-        <button class="btn-icon" id="buscar-btn" title="Buscar">
-            <img src="imagenes/lupa.png" alt="Buscar">
+        <button class="btn-icon" id="buscar-btn" title="Buscar" data-i18n-title="aria.search">
+            <img src="imagenes/lupa.png" alt="Buscar" data-i18n-alt="aria.search">
         </button>
 
 
@@ -54,13 +54,13 @@
         <!-- Panel de búsqueda -->
         <div id="panel-busqueda" class="panel-busqueda">
             <div class="busqueda-header">
-                <span>¿Qué estás buscando?</span>
+                <span data-i18n="search.title">¿Qué estás buscando?</span>
                 <button id="cerrar-busqueda" class="cerrar-btn">✖</button>
             </div>
 
             <div class="contenedor-input">
-                <img src="imagenes/lupa.png" alt="Buscar" class="icono-lupa">
-                <input type="text" placeholder="Escribe aquí tu búsqueda..." id="input-busqueda">
+                <img src="imagenes/lupa.png" alt="Buscar" data-i18n-alt="aria.search" class="icono-lupa">
+                <input type="text" placeholder="Escribe aquí tu búsqueda..." data-i18n-placeholder="search.placeholder" id="input-busqueda">
             </div>
         </div>
 
@@ -71,8 +71,8 @@
 
                 <!-- Botón de idioma -->
         <div class="idioma-container">
-            <button class="btn-icon" id="idioma-btn" title="Idioma">
-                <img src="imagenes/idioma.png" alt="Idioma">
+            <button class="btn-icon" id="idioma-btn" title="Idioma" data-i18n-title="nav.language">
+                <img src="imagenes/idioma.png" alt="Idioma" data-i18n-alt="aria.language">
             </button>
 
             <!-- Menú desplegable -->
@@ -89,28 +89,28 @@
 
 
 
-        <button class="btn-icon" id="modo-btn" title="Modo claro/oscuro">
-            <img id="modo-icon" src="imagenes/luna.png" alt="Modo claro/oscuro">
+        <button class="btn-icon" id="modo-btn" title="Modo claro/oscuro" data-i18n-title="mode.title">
+            <img id="modo-icon" src="imagenes/luna.png" alt="Modo claro/oscuro" data-i18n-alt="aria.lightDarkMode">
         </button>
 
 
 
-            <a href="login.html" class="login">Inicio sesión /Registrarse</a>
+            <a href="login.html" class="login" data-i18n="nav.login">Inicio sesión /Registrarse</a>
             
             <div class="perfil-container">
-                <img src="imagenes/imagen_perfil.png" alt="icono perfil" class="perfil-icon">
+                <img src="imagenes/imagen_perfil.png" alt="icono perfil" data-i18n-alt="aria.profile" class="perfil-icon">
                 <div class="perfil-menu">
                     <div class="perfil-header">
-                        <div class="perfil-img"><img src="imagenes/imagen_perfil.png" alt="Perfil"></div>
-                        <span>Nombre</span>
+                        <div class="perfil-img"><img src="imagenes/imagen_perfil.png" alt="Perfil" data-i18n-alt="nav.profile"></div>
+                        <span data-i18n="common.name">Nombre</span>
                     </div>
                     <ul>
-                        <li><a href="miPerfil.html"><img src="imagenes/imagen_perfil.png" alt=""> Perfil</a></li>
-                        <li><a href="#" id="open-notifs"><img src="imagenes/campanita.png" alt=""> Notificaciones</a></li>
-                        <li><a class ="menu-item" href="miPerfil.html#postsSection"><img src="imagenes/lapiz.png" alt=""> Publicaciones</a></li>
-                        <li><a href="crearPubli.html" style="color: white;"><img src="imagenes/admin.png" alt="">Admin</a></li>
+                        <li><a href="miPerfil.html"><img src="imagenes/imagen_perfil.png" alt="Perfil" data-i18n-alt="nav.profile"> <span data-i18n="nav.profile">Perfil</span></a></li>
+                        <li><a href="#" id="open-notifs"><img src="imagenes/campanita.png" alt="Notificaciones" data-i18n-alt="nav.notifications"> <span data-i18n="nav.notifications">Notificaciones</span></a></li>
+                        <li><a class ="menu-item" href="miPerfil.html#postsSection"><img src="imagenes/lapiz.png" alt="Publicaciones" data-i18n-alt="nav.myPosts"> <span data-i18n="nav.myPosts">Publicaciones</span></a></li>
+                        <li><a href="crearPubli.html" style="color: white;"><img src="imagenes/admin.png" alt="Admin" data-i18n-alt="nav.admin"> <span data-i18n="nav.admin">Admin</span></a></li>
 
-                        <li><a href="#" class="cerrar-sesion"><img src="imagenes/cerra_sesion.png" alt=""> Cerrar sesión</a></li>
+                        <li><a href="#" class="cerrar-sesion"><img src="imagenes/cerra_sesion.png" alt="Cerrar sesión" data-i18n-alt="nav.logout"> <span data-i18n="nav.logout">Cerrar sesión</span></a></li>
                     </ul>
                 </div>
             </div>
@@ -124,8 +124,8 @@
         <!-- Sección: Tendencias -->
         <section class="tendencias container" aria-labelledby="tituloTendencias">
             <header class="section-header">
-                <h1 id="tituloTendencias">Tendencias</h1>
-                <p class="section-subtitle">Las publicaciones más likeadas del momento</p>
+                <h1 id="tituloTendencias" data-i18n="pub.trendingTitle">Tendencias</h1>
+                <p class="section-subtitle" data-i18n="pub.trendingSubtitle">Las publicaciones más likeadas del momento</p>
             </header>
 
             <!-- Grid de publicaciones (máximo 4 por fila) -->
@@ -526,13 +526,13 @@
             </div>
 
             <div class="acciones-grid">
-                <button class="btn cargar-mas" id="moreTodas" type="button">Cargar más</button>
+                <button class="btn cargar-mas" id="moreTodas" type="button" data-i18n="pub.loadMore">Cargar más</button>
             </div>
             <div class="sentinel" data-section="todas" aria-hidden="true"></div>
         </section>
 
         <!-- Botón flotante para crear publicación -->
-        <a class="btn-crear-publicacion" href="crear_publicacion.html" aria-label="Crear publicación">Crear publicación</a>
+        <a class="btn-crear-publicacion" href="crear_publicacion.html" aria-label="Crear publicación" data-i18n-aria-label="pub.createPost" data-i18n="pub.createPost">Crear publicación</a>
     </main>
 
     <!-- Recursos específicos de esta página -->
@@ -540,9 +540,10 @@
     <script src="javascript/publicaciones_main.js" defer></script>
 
     <footer>
-        <p>Copyright &copy; 2025, Soy Mundialista</p>
+        <p data-i18n="footer.copyright">Copyright &copy; 2025, Soy Mundialista</p>
     </footer>
 
+<script src="javascript/i18n.js"></script>
 <script src="javascript/script.js"></script>
 
 

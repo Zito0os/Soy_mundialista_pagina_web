@@ -28,18 +28,18 @@
             <ul class="header-menu" id="header-menu">
                 <li class="submenu">
                     <a class="menu-item" href="crearPubli.html">
-                        <span class="arrow" style="opacity:0;">&#9662;</span>Paginas
+                        <span class="arrow" style="opacity:0;">&#9662;</span><span data-i18n="adminNav.pages">Paginas</span>
                     </a>
                     
                 </li>
                 <li class="submenu">
                     <a class="menu-item" href="crear_categoria.html">
-                        <span class="arrow" style="opacity:0;">&#9662;</span>Categorias
+                        <span class="arrow" style="opacity:0;">&#9662;</span><span data-i18n="adminNav.categories">Categorias</span>
                     </a>
                 </li>
                 <li class="submenu">
                     <a class="menu-item" href="adminPubli.html">
-                        <span class="arrow" style="opacity:0;">&#9662;</span>Administrar
+                        <span class="arrow" style="opacity:0;">&#9662;</span><span data-i18n="adminNav.manage">Administrar</span>
                     </a>
                 </li>
 
@@ -48,8 +48,8 @@
 
         <div class="acciones">
             <!-- Botón de búsqueda -->
-        <button class="btn-icon" id="buscar-btn" title="Buscar">
-            <img src="imagenes/lupa.png" alt="Buscar">
+        <button class="btn-icon" id="buscar-btn" title="Buscar" data-i18n-title="search.open">
+            <img src="imagenes/lupa.png" alt="Buscar" data-i18n-alt="search.search">
         </button>
 
 
@@ -58,13 +58,13 @@
         <!-- Panel de búsqueda -->
         <div id="panel-busqueda" class="panel-busqueda">
             <div class="busqueda-header">
-                <span>¿Qué estás buscando?</span>
-                <button id="cerrar-busqueda" class="cerrar-btn">✖</button>
+                <span data-i18n="search.prompt">¿Qué estás buscando?</span>
+                <button id="cerrar-busqueda" class="cerrar-btn" aria-label="Cerrar" data-i18n-aria-label="common.close">✖</button>
             </div>
 
             <div class="contenedor-input">
-                <img src="imagenes/lupa.png" alt="Buscar" class="icono-lupa">
-                <input type="text" placeholder="Escribe aquí tu búsqueda..." id="input-busqueda">
+                <img src="imagenes/lupa.png" alt="Buscar" class="icono-lupa" data-i18n-alt="search.search">
+                <input type="text" placeholder="Escribe aquí tu búsqueda..." id="input-busqueda" data-i18n-placeholder="search.placeholder">
             </div>
         </div>
 
@@ -75,8 +75,8 @@
 
                 <!-- Botón de idioma -->
         <div class="idioma-container">
-            <button class="btn-icon" id="idioma-btn" title="Idioma">
-                <img src="imagenes/idioma.png" alt="Idioma">
+            <button class="btn-icon" id="idioma-btn" title="Idioma" data-i18n-title="mode.language">
+                <img src="imagenes/idioma.png" alt="Idioma" data-i18n-alt="mode.language">
             </button>
 
             <!-- Menú desplegable -->
@@ -93,13 +93,13 @@
 
 
 
-        <button class="btn-icon" id="modo-btn" title="Modo claro/oscuro">
-            <img id="modo-icon" src="imagenes/luna.png" alt="Modo claro/oscuro">
+        <button class="btn-icon" id="modo-btn" title="Modo claro/oscuro" data-i18n-title="mode.toggle">
+            <img id="modo-icon" src="imagenes/luna.png" alt="Modo claro/oscuro" data-i18n-alt="mode.toggle">
         </button>
 
 
 
-            <a href="login.html" class="login">Inicio sesión /Registrarse</a>
+            <a href="login.html" class="login" data-i18n="nav.login">Inicio sesión /Registrarse</a>
             
             <div class="perfil-container">
                 <img src="imagenes/imagen_perfil.png" alt="icono perfil" class="perfil-icon">
@@ -110,11 +110,11 @@
                     </div>
                     <ul>
                         <li><a href="miPerfil.html"><img src="imagenes/imagen_perfil.png" alt=""> Perfil</a></li>
-                        <li><a href="#" id="open-notifs"><img src="imagenes/campanita.png" alt=""> Notificaciones</a></li>
-                        <li><a class ="menu-item" href="miPerfil.html#postsSection"><img src="imagenes/lapiz.png" alt=""> Publicaciones</a></li>
-                        <li><a href="crearPubli.html" style="color: white;"><img src="imagenes/admin.png" alt="">Admin</a></li>
+                        <li><a href="#" id="open-notifs"><img src="imagenes/campanita.png" alt=""> <span data-i18n="notifications.title">Notificaciones</span></a></li>
+                        <li><a class ="menu-item" href="miPerfil.html#postsSection"><img src="imagenes/lapiz.png" alt=""> <span data-i18n="profilePage.posts">Publicaciones</span></a></li>
+                        <li><a href="crearPubli.html" style="color: white;"><img src="imagenes/admin.png" alt=""> <span data-i18n="adminNav.manage">Admin</span></a></li>
 
-                        <li><a href="#" class="cerrar-sesion"><img src="imagenes/cerra_sesion.png" alt=""> Cerrar sesión</a></li>
+                        <li><a href="#" class="cerrar-sesion"><img src="imagenes/cerra_sesion.png" alt=""> <span data-i18n="profilePage.logout">Cerrar sesión</span></a></li>
                     </ul>
                 </div>
             </div>
@@ -125,36 +125,36 @@
     <!-- MAIN CONTENT -->
     <main class="crear-page">
         <div class="container">
-            <h1 class="page-title">Diseñar página</h1>
+            <h1 class="page-title" data-i18n="createPage.title">Diseñar página</h1>
 
-            <form class="crear-form" id="crearForm" aria-label="Formulario para diseñar página">
+            <form class="crear-form" id="crearForm" aria-label="Formulario para diseñar página" data-i18n-aria-label="createPage.formAria">
                 <div class="form-grid">
                     <!-- COLUMNA IZQUIERDA -->
                     <div class="form-column left-column">
                         <!-- Nombre de la página -->
                         <div class="form-group">
-                            <label for="nombrePagina">Nombre de la página</label>
-                            <input type="text" id="nombrePagina" name="nombrePagina" placeholder="Ej: Mundial Qatar 2022" required>
+                            <label for="nombrePagina" data-i18n="createPage.pageName">Nombre de la página</label>
+                            <input type="text" id="nombrePagina" name="nombrePagina" placeholder="Ej: Mundial Qatar 2022" data-i18n-placeholder="createPage.pageNamePlaceholder" required>
                         </div>
 
                         <!-- Año -->
                         <div class="form-group">
-                            <label for="anio">Año</label>
-                            <input type="number" id="anio" name="anio" placeholder="2024" min="1900" max="2100" required>
+                            <label for="anio" data-i18n="createPage.year">Año</label>
+                            <input type="number" id="anio" name="anio" placeholder="2024" data-i18n-placeholder="createPage.yearPlaceholder" min="1900" max="2100" required>
                         </div>
 
                         <!-- Imagen principal -->
                         <div class="form-group upload-group">
-                            <label for="imagenPrincipal">Imagen</label>
+                            <label for="imagenPrincipal" data-i18n="createPage.image">Imagen</label>
                             <div class="upload-area" id="uploadAreaPrincipal">
                                 <div class="upload-placeholder">
                                     <span class="upload-icon">📷</span>
-                                    <p>Imagen<br>(CARGAR CONTENIDO)</p>
+                                    <p data-i18n-html="createPage.imageSlot">Imagen<br>(CARGAR CONTENIDO)</p>
                                 </div>
-                                <img id="previewPrincipal" class="upload-preview" alt="Vista previa">
+                                <img id="previewPrincipal" class="upload-preview" alt="Vista previa" data-i18n-alt="createPage.preview">
                             </div>
                             <input type="file" id="imagenPrincipal" name="imagenPrincipal" accept="image/*" class="file-input">
-                            <button type="button" class="btn-upload" id="btnUploadPrincipal">Cargar imagen</button>
+                            <button type="button" class="btn-upload" id="btnUploadPrincipal" data-i18n="createPage.imageUpload">Cargar imagen</button>
                         </div>
                     </div>
 
@@ -162,28 +162,28 @@
                     <div class="form-column right-column">
                         <!-- Logotipo -->
                         <div class="form-group upload-group">
-                            <label for="logotipo">Logotipo</label>
+                            <label for="logotipo" data-i18n="createPage.logo">Logotipo</label>
                             <div class="upload-area small" id="uploadAreaLogo">
                                 <div class="upload-placeholder">
                                     <span class="upload-icon">🖼️</span>
-                                    <p>Imagen<br>(CARGAR CONTENIDO)</p>
+                                    <p data-i18n-html="createPage.logoSlot">Imagen<br>(CARGAR CONTENIDO)</p>
                                 </div>
-                                <img id="previewLogo" class="upload-preview" alt="Vista previa logotipo">
+                                <img id="previewLogo" class="upload-preview" alt="Vista previa logotipo" data-i18n-alt="createPage.previewLogo">
                             </div>
                             <input type="file" id="logotipo" name="logotipo" accept="image/*" class="file-input">
-                            <button type="button" class="btn-upload" id="btnUploadLogo">Cargar imagen</button>
+                            <button type="button" class="btn-upload" id="btnUploadLogo" data-i18n="createPage.logoUpload">Cargar imagen</button>
                         </div>
 
                         <!-- Descripción -->
                         <div class="form-group">
-                            <label for="descripcion">Descripción de la página</label>
-                            <textarea id="descripcion" name="descripcion" rows="6" placeholder="Escribe una descripción detallada..." required></textarea>
+                            <label for="descripcion" data-i18n="createPage.description">Descripción de la página</label>
+                            <textarea id="descripcion" name="descripcion" rows="6" placeholder="Escribe una descripción detallada..." data-i18n-placeholder="createPage.descriptionPlaceholder" required></textarea>
                         </div>
 
                         <!-- Botones de acción -->
                         <div class="form-actions">
-                            <button type="button" class="btn btn-secondary" id="btnBorrar">Borrar</button>
-                            <button type="submit" class="btn btn-primary" id="btnCrear">Crear página</button>
+                            <button type="button" class="btn btn-secondary" id="btnBorrar" data-i18n="createPage.delete">Borrar</button>
+                            <button type="submit" class="btn btn-primary" id="btnCrear" data-i18n="createPage.create">Crear página</button>
                         </div>
                     </div>
                 </div>
@@ -196,6 +196,7 @@
     </footer>
 
     <!-- Scripts -->
+    <script src="javascript/i18n.js"></script>
     <script src="javascript/script.js"></script>
     <script src="javascript/crearPubli.js"></script>
     <script src="javascript/script_barra.js"></script>

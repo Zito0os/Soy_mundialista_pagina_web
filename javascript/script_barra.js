@@ -33,6 +33,63 @@ if(buscarBtn && panelBusqueda && cerrarBusqueda && inputBusqueda){
         panelBusqueda.classList.remove("show");
         inputBusqueda.value = "";
     });
+
+    // Redirección por palabras clave: si el usuario escribe y presiona Enter,
+    // ciertas palabras clave llevan a la página de perfil.
+    const keywordRedirects = [
+        'cuenta', 'borrar cuenta', 'eliminar cuenta', 'perfil', 'mi perfil', 'mi cuenta', 'editar perfil'
+    ];
+
+    // Normalización robusta (tildes y espacios) y keywords pre-normalizados
+    const normalize = (s) => (s || '')
+        .toString()
+        .trim()
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/\s+/g, ' ');
+    const normalizedKeywords = keywordRedirects.map(k => normalize(k));
+
+    
+
+    function handleSearchQuery(q){
+        if(!q) return false;
+            const qNorm = normalize(q);
+            for(const kw of normalizedKeywords){
+            if(qNorm.includes(kw)){
+                // Cerrar paneles visuales y navegar
+                panelBusqueda.classList.remove('show');
+                const overlay = document.getElementById('overlay-blur');
+                if(overlay) overlay.classList.remove('show');
+                window.location.href = 'miPerfil.html';
+                return true;
+            }
+        }
+        return false;
+    }
+
+    // Manejo robusto de "Enter" con compatibilidad y protección contra dobles ejecuciones
+    let _lastSearchAt = 0;
+    function _onSearchEnter(e){
+        const isEnter = e.key === 'Enter' || e.code === 'Enter' || e.keyCode === 13 || e.which === 13;
+        if(!isEnter) return;
+        e.preventDefault();
+        const now = Date.now();
+        if(now - _lastSearchAt < 500) return; // evitar ejecuciones duplicadas
+        _lastSearchAt = now;
+        handleSearchQuery(inputBusqueda.value);
+    }
+    inputBusqueda.addEventListener('keydown', _onSearchEnter);
+    inputBusqueda.addEventListener('keypress', _onSearchEnter);
+
+        // Fallback global: si el panel está visible y se presiona Enter en cualquier parte, ejecutar búsqueda
+        document.addEventListener('keydown', (e)=>{
+            const isEnter = e.key === 'Enter' || e.code === 'Enter' || e.keyCode === 13 || e.which === 13;
+            if(!isEnter) return;
+            if(!panelBusqueda.classList.contains('show')) return;
+            e.preventDefault();
+            handleSearchQuery(inputBusqueda.value);
+        });
 }
 
 
@@ -284,10 +341,7 @@ document.addEventListener('click', (e) => {
 })();
 
 
-
-
-
-// ===== ACCESIBILIDAD (TTS, daltónico, alto contraste) + I18N simple =====
+// ===== ACCESIBILIDAD (TTS, daltónico, alto contraste) =====
 (function(){
     const LS = window.localStorage;
 
@@ -363,108 +417,12 @@ document.addEventListener('click', (e) => {
         });
     }
 
-    const I18N = {
-        es: {
-            'skip': 'Saltar al contenido',
-            'nav.worldcups': 'Mundiales',
-            'nav.posts': 'Publicaciones',
-            'nav.legends': 'Leyendas',
-            'nav.login': 'Inicio sesión /Registrarse',
-            'nav.search.title': '¿Qué estás buscando?',
-            'search.placeholder': 'Escribe aquí tu búsqueda...',
-            'nav.mode.title': 'Modo claro/oscuro',
-            'perfil.profile': 'Perfil',
-            'perfil.notifications': 'Notificaciones',
-            'perfil.myPosts': 'Publicaciones',
-            'perfil.admin': 'Admin',
-            'perfil.logout': 'Cerrar sesión',
-        },
-        en: {
-            'skip': 'Skip to content',
-            'nav.worldcups': 'World Cups',
-            'nav.posts': 'Posts',
-            'nav.legends': 'Legends',
-            'nav.login': 'Sign in / Sign up',
-            'nav.search.title': 'What are you looking for?',
-            'search.placeholder': 'Type your search here...',
-            'nav.mode.title': 'Light/Dark mode',
-            'perfil.profile': 'Profile',
-            'perfil.notifications': 'Notifications',
-            'perfil.myPosts': 'My posts',
-            'perfil.admin': 'Admin',
-            'perfil.logout': 'Log out',
-        },
-        fr: {
-            'skip': 'Aller au contenu',
-            'nav.worldcups': 'Coupes du monde',
-            'nav.posts': 'Publications',
-            'nav.legends': 'Légendes',
-            'nav.login': 'Se connecter / S’inscrire',
-            'nav.search.title': 'Que cherchez-vous ? ',
-            'search.placeholder': 'Tapez votre recherche ici...',
-            'nav.mode.title': 'Mode clair/sombre',
-            'perfil.profile': 'Profil',
-            'perfil.notifications': 'Notifications',
-            'perfil.myPosts': 'Mes publications',
-            'perfil.admin': 'Admin',
-            'perfil.logout': 'Se déconnecter',
-        }
-    };
-
-    function currentLang(){ try { return LS.getItem('lang') || 'es'; } catch { return 'es'; } }
-    function t(key, lang=currentLang()){ return (I18N[lang] && I18N[lang][key]) || (I18N.es[key] || key); }
-    function applyLang(lang=currentLang()){
-        // data-i18n
-        document.querySelectorAll('[data-i18n]').forEach(el => {
-            const key = el.getAttribute('data-i18n');
-            const text = t(key, lang);
-            if (text) el.textContent = text;
-        });
-        document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
-            const key = el.getAttribute('data-i18n-placeholder');
-            const text = t(key, lang);
-            if (text) el.setAttribute('placeholder', text);
-        });
-        // Navbar comunes
-        const wc = document.querySelector('a.menu-item[href="Mundial_main.html"]');
-        if (wc) wc.textContent = t('nav.worldcups', lang);
-        const posts = document.querySelector('a.menu-item[href="publicaciones_main.html"]');
-        if (posts) posts.textContent = t('nav.posts', lang);
-        const legends = document.querySelector('a.menu-item[href="leyendas.html"]');
-        if (legends) legends.textContent = t('nav.legends', lang);
-        const login = document.querySelector('a.login');
-        if (login) login.textContent = t('nav.login', lang);
-        // Search
-        const searchTitle = document.querySelector('#panel-busqueda .busqueda-header span');
-        if (searchTitle) searchTitle.textContent = t('nav.search.title', lang);
-        const input = document.getElementById('input-busqueda');
-        if (input) input.setAttribute('placeholder', t('search.placeholder', lang));
-        const modoBtnEl = document.getElementById('modo-btn');
-        if (modoBtnEl) modoBtnEl.title = t('nav.mode.title', lang);
-        // Skip link
-        const skip = document.querySelector('.skip-link');
-        if (skip) skip.textContent = t('skip', lang);
-    }
-
-    function wireLanguageMenu(){
-        const items = document.querySelectorAll('.idioma-menu a');
-        items.forEach(a => {
-            a.addEventListener('click', (e) => {
-                e.preventDefault();
-                const txt = (a.textContent || '').toLowerCase();
-                const lang = txt.includes('ingl') ? 'en' : txt.includes('franc') ? 'fr' : 'es';
-                try { LS.setItem('lang', lang); } catch {}
-                applyLang(lang);
-            });
-        });
-    }
+    
 
     document.addEventListener('DOMContentLoaded', () => {
         ensureMainAndSkipLink();
         insertAccButtons();
         wireAccButtons();
-        applyLang(currentLang());
-        wireLanguageMenu();
     });
 })();
 

@@ -1,3 +1,17 @@
+/*
+ * leyendas.js - comportamiento de la página de Leyendas
+ * ---------------------------------------------------
+ * Este script gestiona:
+ * - El buscador de leyendas (campo + botón) que intenta encontrar una de
+ *   las seis tarjetas existentes y redirigir a `jugador.html?player=clave`.
+ * - El efecto parallax / hover de las tarjetas
+ * - La accesibilidad (keydown -> click) y las animaciones de entrada
+ * - Notificaciones tipo "toast" para feedback al usuario
+ *
+ * La búsqueda implementa una canonicalización simple (quita acentos,
+ * pasa a minúsculas, espacios→underscore) y luego intenta encontrar la
+ * tarjeta por `data-player` o por el texto visible en `.player-name`.
+ */
 document.addEventListener('DOMContentLoaded', () => {
     // ===== BUSCADOR =====
     const buscarBtn = document.getElementById('buscar-leyenda');
@@ -26,34 +40,102 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function realizarBusqueda() {
-        const valor = inputBuscador.value.trim().toLowerCase();
-        
-        if (!valor) {
+        const raw = inputBuscador.value.trim();
+
+        if (!raw) {
             mostrarToast('Por favor ingresa el nombre de un jugador', 'warning');
             inputBuscador.focus();
             return;
         }
 
-        // Animación de búsqueda
+        // pequeña animación del botón
         buscarBtn.style.transform = 'scale(0.95)';
-        setTimeout(() => {
-            buscarBtn.style.transform = '';
-        }, 200);
+        setTimeout(() => { buscarBtn.style.transform = ''; }, 200);
 
-        // Simulación de búsqueda
-        mostrarToast(`Buscando: ${valor.charAt(0).toUpperCase() + valor.slice(1)}...`, 'info');
-
-        // Aquí iría la lógica real de búsqueda
-        setTimeout(() => {
-            // Simular resultado
-            const encontrado = Math.random() > 0.3; // 70% de éxito
-            if (encontrado) {
-                mostrarToast(`Jugador encontrado! Redirigiendo...`, 'success');
-                // setTimeout(() => window.location.href = 'jugador.html', 1500);
-            } else {
-                mostrarToast(`No se encontró información sobre "${valor}"`, 'error');
+        // canon(name)
+        // --------------
+        // Devuelve una versión canónica de `name` que facilita la comparación:
+        // - Normaliza Unicode (NFD) para separar letras y marcas diacríticas
+        // - Elimina marcas diacríticas (acentos)
+        // - Pasa a minúsculas
+        // - Reemplaza espacios por guiones bajos
+        // - Elimina caracteres no alfanuméricos
+        // Esto permite que entradas como "Gerd Müller" y "gerd_muller" sean
+        // comparables con la misma clave `gerd_muller`.
+        function canon(name) {
+            if (!name || typeof name !== 'string') return '';
+            try {
+                const n = name.normalize ? name.normalize('NFD') : name;
+                const stripped = n.replace(/[\u0300-\u036f]/g, '');
+                return stripped.toLowerCase().replace(/\s+/g, '_').replace(/[^a-z0-9_]/g, '');
+            } catch (e) {
+                return name.toLowerCase().replace(/\s+/g, '_').replace(/[^a-z0-9_]/g, '');
             }
-        }, 1200);
+        }
+
+        const queryCanon = canon(raw);
+
+        // Buscar entre las tarjetas existentes
+        const allCards = Array.from(document.querySelectorAll('.leyenda-card'));
+        // Matching priority (explicado):
+        // 1) Coincidencia EXACTA con el atributo `data-player` (clave canónica).
+        // 2) Coincidencia EXACTA con el nombre visible dentro de la tarjeta.
+        // 3) Para consultas de 1 carácter: coincidencia por startsWith (evita
+        //    demasiados falsos positivos cuando el usuario teclea una letra).
+        // 4) Para consultas de 2+ caracteres: permitimos coincidencias parciales
+        //    (includes / startsWith) en `data-player` o en el nombre canónico.
+        // Esta priorización asegura que las coincidencias más exactas ganen.
+        let match = null;
+
+        // 1) data-player exact
+        match = allCards.find(card => {
+            const dp = (card.getAttribute('data-player') || '').toLowerCase();
+            return dp && dp === queryCanon;
+        });
+
+        // 2) visible name exact
+        if (!match) {
+            match = allCards.find(card => {
+                const nameEl = card.querySelector('.player-name');
+                if (!nameEl) return false;
+                const nameCanon = canon(nameEl.textContent || '');
+                return nameCanon === queryCanon;
+            });
+        }
+
+        const qLen = queryCanon.length;
+
+        // 3/4) partial matches
+        if (!match && qLen > 0) {
+            if (qLen === 1) {
+                // para 1 carácter: usar startsWith para reducir falsos positivos
+                match = allCards.find(card => {
+                    const dp = (card.getAttribute('data-player') || '').toLowerCase();
+                    const nameEl = card.querySelector('.player-name');
+                    const nameCanon = nameEl ? canon(nameEl.textContent || '') : '';
+                    return (dp && dp.startsWith(queryCanon)) || (nameCanon && nameCanon.startsWith(queryCanon));
+                });
+            } else {
+                // para 2+ caracteres: permitir includes/startsWith (partial match)
+                match = allCards.find(card => {
+                    const dp = (card.getAttribute('data-player') || '').toLowerCase();
+                    const nameEl = card.querySelector('.player-name');
+                    const nameCanon = nameEl ? canon(nameEl.textContent || '') : '';
+                    return (dp && (dp.includes(queryCanon) || dp.startsWith(queryCanon))) || (nameCanon && (nameCanon.includes(queryCanon) || nameCanon.startsWith(queryCanon)));
+                });
+            }
+        }
+
+        if (match) {
+            const foundKey = match.getAttribute('data-player') || queryCanon;
+            mostrarToast(`Jugador encontrado! Redirigiendo...`, 'success');
+            try { localStorage.setItem('selectedPlayer', foundKey); } catch (e) {}
+            setTimeout(() => {
+                window.location.href = 'jugador.html?player=' + encodeURIComponent(foundKey);
+            }, 600);
+        } else {
+            mostrarToast(`No se encontró información sobre "${raw}"`, 'error');
+        }
     }
 
     // ===== ANIMACIONES DE ENTRADA =====
@@ -105,6 +187,54 @@ document.addEventListener('DOMContentLoaded', () => {
 
         card.addEventListener('mouseleave', () => {
             card.style.transform = '';
+        });
+        
+        // Intercept click to store selected player and then navigate to jugador.html
+        card.addEventListener('click', (e) => {
+            // allow clicks on internal links/buttons to behave normally
+            e.preventDefault();
+
+            // Try to extract the player name from the card (expected .player-name inside card)
+            let nameEl = card.querySelector('.player-name');
+            let rawName = nameEl ? nameEl.textContent.trim() : '';
+
+            if (!rawName) {
+                // fallback: try data-player attribute if present
+                rawName = card.getAttribute('data-player') || card.dataset.player || '';
+            }
+
+            if (!rawName) {
+                // nothing to store; just follow link
+                window.location.href = card.href || 'jugador.html';
+                return;
+            }
+
+            // canonicalize key: remove diacritics, lowercase, replace spaces with underscore
+            function canonicalize(name) {
+                try {
+                    // normalize and strip combining marks (diacritics)
+                    const normalized = name.normalize ? name.normalize('NFD') : name;
+                    const withoutDiacritics = normalized.replace(/[\u0300-\u036f]/g, '');
+                    return withoutDiacritics.toLowerCase().replace(/\s+/g, '_').replace(/[^a-z0-9_]/g, '');
+                } catch (e) {
+                    return name.toLowerCase().replace(/\s+/g, '_').replace(/[^a-z0-9_]/g, '');
+                }
+            }
+
+            // Prefer an explicit data-player attribute (already canonical), fallback to canonicalized visible name
+            const dataPlayerAttr = card.getAttribute('data-player') || card.dataset.player || '';
+            const canonical = dataPlayerAttr ? dataPlayerAttr : canonicalize(rawName);
+
+            try {
+                localStorage.setItem('selectedPlayer', canonical);
+                console.debug('leyendas: saved selectedPlayer =', canonical);
+            } catch (err) {
+                console.debug('leyendas: could not save selectedPlayer', err);
+            }
+
+            // Navigate including the player key as a URL parameter to guarantee jugador.js receives it
+            const targetUrl = 'jugador.html?player=' + encodeURIComponent(canonical);
+            window.location.href = targetUrl;
         });
     });
 

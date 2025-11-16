@@ -108,10 +108,12 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     formLogin.addEventListener("submit", (e) => {
-      // Valida los campos al enviar el formulario de login.
+      // Intercepta el submit, valida y, si es válido, redirige a pagina.html
+      e.preventDefault();
       const okEmail = validateLoginEmail();
       const okPass = validateLoginPass();
-      if (!okEmail || !okPass) e.preventDefault();
+      if (!okEmail || !okPass) return;
+      window.location.href = "pagina.html";
     });
   }
 
