@@ -138,7 +138,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 notifPanel.innerHTML = `
                         <div class="notif-header">
                             <div class="notif-title">Notificaciones</div>
-                            <button class="notif-close" id="closeNotifs" aria-label="Cerrar">✖</button>
+                            <button class="notif-close" id="closeNotifs" aria-label="Cerrar" tabindex="-1">✖</button>
                         </div>
                         <ul class="notif-list">
                             <li class="notif-item">
@@ -187,11 +187,17 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             notifPanel.classList.add('show');
             notifPanel.setAttribute('aria-hidden', 'false');
+            // Make focusable elements accessible when panel is open
+            const closeBtn = notifPanel.querySelector('#closeNotifs');
+            if (closeBtn) closeBtn.removeAttribute('tabindex');
         };
         const close = () => {
                 notifPanel.classList.remove('show');
                 notifPanel.setAttribute('aria-hidden', 'true');
                 overlay && overlay.classList.remove('show');
+                // Prevent focusable elements from being accessible when panel is hidden
+                const closeBtn = notifPanel.querySelector('#closeNotifs');
+                if (closeBtn) closeBtn.setAttribute('tabindex', '-1');
         };
 
         if (openNotifs) openNotifs.addEventListener('click', (e) => { e.preventDefault(); open(); });

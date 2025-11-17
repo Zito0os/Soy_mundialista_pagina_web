@@ -134,7 +134,7 @@
                 <!-- FOTO Y ACCIONES -->
                 <aside class="perfil-card" aria-label="Foto y acciones" data-i18n-aria-label="profilePage.photoActions">
                     <div class="foto-wrap">
-                        <img id="profilePhoto" src="imagenes/Gerd_Muller.jpg" alt="Foto de perfil">
+                        <img id="profilePhoto" src="imagenes/mvp.jpg" alt="Foto de perfil">
                         <input id="filePhoto" type="file" accept="image/*" class="visually-hidden">
                         <button id="btnChangePhoto" class="edit-photo" title="Cambiar foto" data-i18n-title="profilePage.changePhoto">✎</button>
                     </div>
@@ -160,17 +160,38 @@
                     </div>
 
                     <div class="info-grid" role="table" aria-label="Información personal" data-i18n-aria-label="profilePage.personalInfo">
-                        <div class="info-column">
-                            <div class="info-row"><span class="label" data-i18n="profilePage.realName">Nombre real</span><span id="nombre">Juan Pérez</span></div>
-                            <div class="info-row"><span class="label" data-i18n="profilePage.age">Edad</span><span id="edad">30</span></div>
-                            <div class="info-row"><span class="label" data-i18n="profilePage.gender">Género</span><span id="genero">Masculino</span></div>
+                        <div class="info-column" role="rowgroup">
+                            <div class="info-row" role="row">
+                                <span class="label" role="cell" data-i18n="profilePage.realName">Nombre real</span>
+                                <span id="nombre" role="cell">Juan Pérez</span>
+                            </div>
+                            <div class="info-row" role="row">
+                                <span class="label" role="cell" data-i18n="profilePage.age">Edad</span>
+                                <span id="edad" role="cell">30</span>
+                            </div>
+                            <div class="info-row" role="row">
+                                <span class="label" role="cell" data-i18n="profilePage.gender">Género</span>
+                                <span id="genero" role="cell">Masculino</span>
+                            </div>
                         </div>
 
-                        <div class="info-column">
-                            <div class="info-row"><span class="label" data-i18n="profilePage.country">País</span><span id="pais">Alemania</span></div>
-                            <div class="info-row"><span class="label" data-i18n="profilePage.nationality">Nacionalidad</span><span id="nacionalidad">Alemana</span></div>
-                            <div class="info-row"><span class="label" data-i18n="profilePage.email">Correo</span><span id="correo">juan.perez@example.com</span></div>
-                            <div class="info-row"><span class="label" data-i18n="profilePage.password">Contraseña</span><span id="password">********</span></div>
+                        <div class="info-column" role="rowgroup">
+                            <div class="info-row" role="row">
+                                <span class="label" role="cell" data-i18n="profilePage.country">País</span>
+                                <span id="pais" role="cell">Alemania</span>
+                            </div>
+                            <div class="info-row" role="row">
+                                <span class="label" role="cell" data-i18n="profilePage.nationality">Nacionalidad</span>
+                                <span id="nacionalidad" role="cell">Alemana</span>
+                            </div>
+                            <div class="info-row" role="row">
+                                <span class="label" role="cell" data-i18n="profilePage.email">Correo</span>
+                                <span id="correo" role="cell">juan.perez@example.com</span>
+                            </div>
+                            <div class="info-row" role="row">
+                                <span class="label" role="cell" data-i18n="profilePage.password">Contraseña</span>
+                                <span id="password" role="cell">********</span>
+                            </div>
                         </div>
                     </div>
 
@@ -201,7 +222,7 @@
             <div class="posts-grid" id="postsGrid">
                 <!-- Post ejemplo 1 -->
                 <article class="post-card" data-id="1">
-                    <div class="post-media"><img src="imagenes/noticia_1_img.jpg" alt="Gol inolvidable"></div>
+                    <div class="post-media"><img src="imagenes/inglaterra.jpg" alt="Gol inolvidable"></div>
                     <div class="post-body">
                         <h3 class="post-title" data-i18n="posts.gol.title">Gol inolvidable</h3>
                         <div class="post-category"><span class="label" data-i18n="posts.category">Categoría:</span> <span data-i18n="cat.Gol">Gol</span></div>
@@ -221,7 +242,7 @@
                             <div class="comments-list">
                                 <!-- Comentarios prototipados -->
                                 <div class="comment-item">
-                                    <img src="imagenes/messi.jpeg" alt="Usuario" class="comment-avatar">
+                                    <img src="imagenes/messi.jpg" alt="Usuario" class="comment-avatar">
                                     <div class="comment-content">
                                         <div class="comment-header">
                                             <span class="comment-author">@maria_gomez</span>
@@ -231,7 +252,7 @@
                                     </div>
                                 </div>
                                 <div class="comment-item">
-                                    <img src="imagenes/messi.jpeg" alt="Usuario" class="comment-avatar">
+                                    <img src="imagenes/messi.jpg" alt="Usuario" class="comment-avatar">
                                     <div class="comment-content">
                                         <div class="comment-header">
                                             <span class="comment-author">@carlos_futbol</span>
@@ -241,7 +262,7 @@
                                     </div>
                                 </div>
                                 <div class="comment-item">
-                                    <img src="imagenes/messi.jpeg" alt="Usuario" class="comment-avatar">
+                                    <img src="imagenes/messi.jpg" alt="Usuario" class="comment-avatar">
                                     <div class="comment-content">
                                         <div class="comment-header">
                                             <span class="comment-author">@futbol_lover</span>
@@ -266,7 +287,7 @@
 
                 <!-- Post ejemplo 2 -->
                 <article class="post-card" data-id="2">
-                    <div class="post-media"><img src="imagenes/noticia_1_img.jpg" alt="Resumen del partido"></div>
+                    <div class="post-media"><img src="imagenes/inglaterra.jpg" alt="Resumen del partido"></div>
                     <div class="post-body">
                         <h3 class="post-title" data-i18n="posts.resumen.title">Resumen del partido</h3>
                         <div class="post-category"><span class="label" data-i18n="posts.category">Categoría:</span> <span data-i18n="cat.Momento">Momento</span></div>
@@ -286,7 +307,7 @@
                             <div class="comments-list">
                                 <!-- Comentarios prototipados -->
                                 <div class="comment-item">
-                                    <img src="imagenes/messi.jpeg" alt="Usuario" class="comment-avatar">
+                                    <img src="imagenes/messi.jpg" alt="Usuario" class="comment-avatar">
                                     <div class="comment-content">
                                         <div class="comment-header">
                                             <span class="comment-author">@pedro_analyst</span>
@@ -296,7 +317,7 @@
                                     </div>
                                 </div>
                                 <div class="comment-item">
-                                    <img src="imagenes/messi.jpeg" alt="Usuario" class="comment-avatar">
+                                    <img src="imagenes/messi.jpg" alt="Usuario" class="comment-avatar">
                                     <div class="comment-content">
                                         <div class="comment-header">
                                             <span class="comment-author">@ana_deportes</span>
@@ -321,7 +342,7 @@
 
                 <!-- Post ejemplo 3 (Favorito) -->
                 <article class="post-card" data-id="3" data-is-favorite="true">
-                    <div class="post-media"><img src="imagenes/noticia_1_img.jpg" alt="Historia del Mundial"></div>
+                    <div class="post-media"><img src="imagenes/inglaterra.jpg" alt="Historia del Mundial"></div>
                     <div class="post-body">
                         <h3 class="post-title" data-i18n="posts.historia.title">Historia del Mundial 1974</h3>
                         <div class="post-category"><span class="label" data-i18n="posts.category">Categoría:</span> <span data-i18n="cat.Ganador">Ganador</span></div>
@@ -341,7 +362,7 @@
                             <div class="comments-list">
                                 <!-- Comentarios prototipados -->
                                 <div class="comment-item">
-                                    <img src="imagenes/messi.jpeg" alt="Usuario" class="comment-avatar">
+                                    <img src="imagenes/messi.jpg" alt="Usuario" class="comment-avatar">
                                     <div class="comment-content">
                                         <div class="comment-header">
                                             <span class="comment-author">@historia_futbol</span>
@@ -351,7 +372,7 @@
                                     </div>
                                 </div>
                                 <div class="comment-item">
-                                    <img src="imagenes/messi.jpeg" alt="Usuario" class="comment-avatar">
+                                    <img src="imagenes/messi.jpg" alt="Usuario" class="comment-avatar">
                                     <div class="comment-content">
                                         <div class="comment-header">
                                             <span class="comment-author">@futbol_retro</span>
@@ -361,7 +382,7 @@
                                     </div>
                                 </div>
                                 <div class="comment-item">
-                                    <img src="imagenes/messi.jpeg" alt="Usuario" class="comment-avatar">
+                                    <img src="imagenes/messi.jpg" alt="Usuario" class="comment-avatar">
                                     <div class="comment-content">
                                         <div class="comment-header">
                                             <span class="comment-author">@alemania_fan</span>
@@ -374,7 +395,7 @@
 
                             <!-- Formulario para nuevo comentario -->
                             <div class="comment-form">
-                                <img src="imagenes/Ronaldo_Brasil.png" alt="Tu foto" class="comment-avatar">
+                                <img src="imagenes/Ronaldo_Brasil.jpg" alt="Tu foto" class="comment-avatar">
                                 <div class="comment-input-wrapper">
                                     <textarea class="comment-input" placeholder="Escribe un comentario..." rows="2"></textarea>
                                     <button class="btn-send-comment">Enviar</button>

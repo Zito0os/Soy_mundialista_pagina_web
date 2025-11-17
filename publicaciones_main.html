@@ -3,13 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <title>Soy Mundialista</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <link href="css/estilo.css" rel="stylesheet">
     <link href="css/barra.css" rel="stylesheet">
 </head>
 <body>
     <header class="navbar">
         <a href="pagina.html" class="logo">
-            <img src="imagenes/logo_1.png" alt="logo" data-i18n-alt="nav.logo">
+            <img src="imagenes/logo_1.png" alt="logo" data-i18n-alt="nav.logo" width="40" height="40">
             <span>Soy Mundialista</span>
         </a>
 
@@ -45,7 +46,7 @@
         <div class="acciones">
             <!-- Botón de búsqueda -->
         <button class="btn-icon" id="buscar-btn" title="Buscar" data-i18n-title="search.open">
-            <img src="imagenes/lupa.png" alt="Buscar" data-i18n-alt="search.open">
+            <img src="imagenes/lupa.png" alt="Buscar" data-i18n-alt="search.open" width="26" height="26">
         </button>
 
 
@@ -59,7 +60,7 @@
             </div>
 
             <div class="contenedor-input">
-                <img src="imagenes/lupa.png" alt="Buscar" data-i18n-alt="search.open" class="icono-lupa">
+                <img src="imagenes/lupa.png" alt="Buscar" data-i18n-alt="search.open" class="icono-lupa" width="26" height="26">
                 <input type="text" placeholder="Escribe aquí tu búsqueda..." data-i18n-placeholder="search.placeholder" id="input-busqueda">
             </div>
         </div>
@@ -72,7 +73,7 @@
                 <!-- Botón de idioma -->
         <div class="idioma-container">
             <button class="btn-icon" id="idioma-btn" title="Idioma" data-i18n-title="mode.language">
-                <img src="imagenes/idioma.png" alt="Idioma" data-i18n-alt="mode.language">
+                <img src="imagenes/idioma.png" alt="Idioma" data-i18n-alt="mode.language" width="26" height="26">
             </button>
 
             <!-- Menú desplegable -->
@@ -90,7 +91,7 @@
 
 
         <button class="btn-icon" id="modo-btn" title="Modo claro/oscuro" data-i18n-title="mode.toggle">
-            <img id="modo-icon" src="imagenes/luna.png" alt="Modo claro/oscuro" data-i18n-alt="mode.toggle">
+            <img id="modo-icon" src="imagenes/luna.png" alt="Modo claro/oscuro" data-i18n-alt="mode.toggle" width="26" height="26">
         </button>
 
 
@@ -98,19 +99,19 @@
             <a href="login.html" class="login" data-i18n="nav.login">Inicio sesión /Registrarse</a>
             
             <div class="perfil-container">
-                <img src="imagenes/imagen_perfil.png" alt="icono perfil" data-i18n-alt="aria.profile" class="perfil-icon">
+                <img src="imagenes/imagen_perfil.png" alt="icono perfil" data-i18n-alt="aria.profile" class="perfil-icon" width="40" height="40">
                 <div class="perfil-menu">
                     <div class="perfil-header">
-                        <div class="perfil-img"><img src="imagenes/imagen_perfil.png" alt="Perfil" data-i18n-alt="nav.profile"></div>
+                        <div class="perfil-img"><img src="imagenes/imagen_perfil.png" alt="Perfil" data-i18n-alt="nav.profile" width="50" height="50"></div>
                         <span data-i18n="common.name">Nombre</span>
                     </div>
                     <ul>
-                        <li><a href="miPerfil.html"><img src="imagenes/imagen_perfil.png" alt="Perfil" data-i18n-alt="nav.profile"> <span data-i18n="nav.profile">Perfil</span></a></li>
-                        <li><a href="#" id="open-notifs"><img src="imagenes/campanita.png" alt="Notificaciones" data-i18n-alt="nav.notifications"> <span data-i18n="nav.notifications">Notificaciones</span></a></li>
-                        <li><a class ="menu-item" href="miPerfil.html#postsSection"><img src="imagenes/lapiz.png" alt="Publicaciones" data-i18n-alt="nav.myPosts"> <span data-i18n="nav.myPosts">Publicaciones</span></a></li>
-                        <li><a href="crearPubli.html" style="color: white;"><img src="imagenes/admin.png" alt="Admin" data-i18n-alt="nav.admin"> <span data-i18n="nav.admin">Admin</span></a></li>
+                        <li><a href="miPerfil.html"><img src="imagenes/imagen_perfil.png" alt="Perfil" data-i18n-alt="nav.profile" width="20" height="20"> <span data-i18n="nav.profile">Perfil</span></a></li>
+                        <li><a href="#" id="open-notifs"><img src="imagenes/campanita.png" alt="Notificaciones" data-i18n-alt="nav.notifications" width="20" height="20"> <span data-i18n="nav.notifications">Notificaciones</span></a></li>
+                        <li><a class ="menu-item" href="miPerfil.html#postsSection"><img src="imagenes/lapiz.png" alt="Publicaciones" data-i18n-alt="nav.myPosts" width="20" height="20"> <span data-i18n="nav.myPosts">Publicaciones</span></a></li>
+                        <li><a href="crearPubli.html" style="color: white;"><img src="imagenes/admin.png" alt="Admin" data-i18n-alt="nav.admin" width="20" height="20"> <span data-i18n="nav.admin">Admin</span></a></li>
 
-                        <li><a href="#" class="cerrar-sesion"><img src="imagenes/cerra_sesion.png" alt="Cerrar sesión" data-i18n-alt="nav.logout"> <span data-i18n="nav.logout">Cerrar sesión</span></a></li>
+                        <li><a href="#" class="cerrar-sesion"><img src="imagenes/cerra_sesion.png" alt="Cerrar sesión" data-i18n-alt="nav.logout" width="20" height="20"> <span data-i18n="nav.logout">Cerrar sesión</span></a></li>
                     </ul>
                 </div>
             </div>
@@ -134,7 +135,7 @@
 
                 <!-- 1 -->
                 <article class="post-card" data-category="gol">
-                    <div class="post-media"><img src="imagenes/noticia_1_img.jpg" alt="Golazo de Messi en Qatar 2022" loading="lazy"></div>
+                    <div class="post-media"><img src="imagenes/noticia_1_img.jpg" alt="Golazo de Messi en Qatar 2022" width="640" height="360" loading="lazy"></div>
                     <div class="post-body">
                         <h3 class="post-title" data-i18n="posts.messi.title">Golazo de Messi</h3>
                         <p class="post-text" data-i18n="posts.messi.desc">Definición magistral al ángulo en cuartos de final. Técnica y frialdad.</p>
@@ -152,7 +153,7 @@
                         <div class="comments-section" style="display: none;">
                             <div class="comments-list">
                                 <div class="comment-item">
-                                    <img src="imagenes/icono_perfil.png" alt="Usuario" class="comment-avatar">
+                                    <img src="imagenes/icono_perfil.png" alt="Usuario" class="comment-avatar" width="40" height="40">
                                     <div class="comment-content">
                                         <div class="comment-header">
                                             <span class="comment-author">@maria_gomez</span>
@@ -162,7 +163,7 @@
                                     </div>
                                 </div>
                                 <div class="comment-item">
-                                    <img src="imagenes/icono_perfil.png" alt="Usuario" class="comment-avatar">
+                                    <img src="imagenes/icono_perfil.png" alt="Usuario" class="comment-avatar" width="40" height="40">
                                     <div class="comment-content">
                                         <div class="comment-header">
                                             <span class="comment-author">@carlos_futbol</span>
@@ -173,7 +174,7 @@
                                 </div>
                             </div>
                             <div class="comment-form">
-                                <img src="imagenes/icono_perfil.png" alt="Tu foto" class="comment-avatar">
+                                <img src="imagenes/icono_perfil.png" alt="Tu foto" class="comment-avatar" width="40" height="40">
                                 <div class="comment-input-wrapper">
                                     <textarea class="comment-input" placeholder="Escribe un comentario..." data-i18n-placeholder="common.commentPlaceholder" rows="2"></textarea>
                                     <button class="btn-send-comment" data-i18n="common.send">Enviar</button>
@@ -185,7 +186,7 @@
 
                 <!-- 2 -->
                 <article class="post-card" data-category="atajadas">
-                    <div class="post-media"><img src="imagenes/argentina.webp" alt="Atajada del Dibu Martínez" loading="lazy"></div>
+                    <div class="post-media"><img src="imagenes/argentina.webp" alt="Atajada del Dibu Martínez" width="640" height="360" loading="lazy"></div>
                     <div class="post-body">
                         <h3 class="post-title" data-i18n="posts.dibu.title">Atajada clave de Dibu</h3>
                         <p class="post-text" data-i18n="posts.dibu.desc">Una parada que cambió la historia en el minuto 120.</p>
@@ -203,7 +204,7 @@
 
                 <!-- 3 -->
                 <article class="post-card" data-category="momento">
-                    <div class="post-media"><img src="imagenes/francia.webp" alt="Abrazo del equipo tras el pitazo final" loading="lazy"></div>
+                    <div class="post-media"><img src="imagenes/francia.webp" alt="Abrazo del equipo tras el pitazo final" width="640" height="360" loading="lazy"></div>
                     <div class="post-body">
                         <h3 class="post-title" data-i18n="posts.abrazo.title">Abrazo del equipo</h3>
                         <p class="post-text" data-i18n="posts.abrazo.desc">Un instante eterno: unión y entrega total en la celebración.</p>
@@ -221,7 +222,7 @@
 
                 <!-- 4 -->
                 <article class="post-card" data-category="hinchada">
-                    <div class="post-media"><img src="imagenes/brasil.png" alt="Hinchas cantando en la tribuna" loading="lazy"></div>
+                    <div class="post-media"><img src="imagenes/brasil.jpg" alt="Hinchas cantando en la tribuna" width="640" height="360" loading="lazy"></div>
                     <div class="post-body">
                         <h3 class="post-title" data-i18n="posts.hinchada.title">Hinchada que no para</h3>
                         <p class="post-text" data-i18n="posts.hinchada.desc">Cánticos que erizan la piel durante los 90 minutos.</p>
@@ -239,7 +240,7 @@
 
                 <!-- 5 (oculta al inicio) -->
                 <article class="post-card is-hidden" data-category="ganador">
-                    <div class="post-media"><img src="imagenes/españa.jpg" alt="Equipo levantando el trofeo" loading="lazy"></div>
+                    <div class="post-media"><img src="imagenes/españa.jpg" alt="Equipo levantando el trofeo" width="640" height="360" loading="lazy"></div>
                     <div class="post-body">
                         <h3 class="post-title" data-i18n="posts.vuelta.title">La vuelta olímpica</h3>
                         <p class="post-text" data-i18n="posts.vuelta.desc">El momento soñado por generaciones: la tercera estrella.</p>
@@ -257,7 +258,7 @@
 
                 <!-- 6 (oculta al inicio) -->
                 <article class="post-card is-hidden" data-category="foto">
-                    <div class="post-media"><img src="imagenes/españa.jpg" alt="Foto icónica del partido" loading="lazy"></div>
+                    <div class="post-media"><img src="imagenes/españa.jpg" alt="Foto icónica del partido" width="640" height="360" loading="lazy"></div>
                     <div class="post-body">
                         <h3 class="post-title" data-i18n="posts.foto.title">Foto icónica</h3>
                         <p class="post-text" data-i18n="posts.foto.desc">Una imagen que lo dice todo: épica y emoción pura.</p>
@@ -275,7 +276,7 @@
 
                 <!-- 7 (oculta al inicio) -->
                 <article class="post-card is-hidden" data-category="momento">
-                    <div class="post-media"><img src="imagenes/españa.jpg" alt="DT dando indicaciones" loading="lazy"></div>
+                    <div class="post-media"><img src="imagenes/españa.jpg" alt="DT dando indicaciones" width="640" height="360" loading="lazy"></div>
                     <div class="post-body">
                         <h3 class="post-title" data-i18n="posts.charla.title">Charla técnica del DT</h3>
                         <p class="post-text" data-i18n="posts.charla.desc">Claves tácticas que revirtieron el resultado en segundos.</p>
@@ -293,7 +294,7 @@
 
                 <!-- 8 (oculta al inicio) -->
                 <article class="post-card is-hidden" data-category="gol">
-                    <div class="post-media"><img src="imagenes/españa.jpg" alt="Cobro de tiro libre" loading="lazy"></div>
+                    <div class="post-media"><img src="imagenes/españa.jpg" alt="Cobro de tiro libre" width="640" height="360" loading="lazy"></div>
                     <div class="post-body">
                         <h3 class="post-title" data-i18n="posts.tiro.title">Tiro libre letal</h3>
                         <p class="post-text" data-i18n="posts.tiro.desc">Ejecución perfecta por encima de la barrera a la escuadra.</p>
@@ -337,7 +338,7 @@
             <div class="posts-grid" id="gridTodas" aria-live="polite">
                 <!-- Primera fila (visibles) -->
                 <article class="post-card" data-category="gol">
-                    <div class="post-media"><img src="imagenes/inglaterra.png" alt="Gol de chilena" loading="lazy"></div>
+                    <div class="post-media"><img src="imagenes/inglaterra.png" alt="Gol de chilena" width="640" height="360" loading="lazy"></div>
                     <div class="post-body">
                         <h3 class="post-title" data-i18n="posts.chilena.title">Chilena espectacular</h3>
                         <p class="post-text" data-i18n="posts.chilena.desc">Acrobacia y precisión para abrir el marcador.</p>
@@ -354,7 +355,7 @@
                 </article>
 
                 <article class="post-card" data-category="atajadas">
-                    <div class="post-media"><img src="imagenes/inglaterra.png" alt="Atajada mano cambiada" loading="lazy"></div>
+                    <div class="post-media"><img src="imagenes/inglaterra.png" alt="Atajada mano cambiada" width="640" height="360" loading="lazy"></div>
                     <div class="post-body">
                         <h3 class="post-title" data-i18n="posts.mano.title">Mano cambiada salvadora</h3>
                         <p class="post-text" data-i18n="posts.mano.desc">Reflejos felinos al ángulo superior.</p>
@@ -371,7 +372,7 @@
                 </article>
 
                 <article class="post-card" data-category="momento">
-                    <div class="post-media"><img src="imagenes/inglaterra.png" alt="Último esfuerzo del equipo" loading="lazy"></div>
+                    <div class="post-media"><img src="imagenes/inglaterra.png" alt="Último esfuerzo del equipo" width="640" height="360" loading="lazy"></div>
                     <div class="post-body">
                         <h3 class="post-title" data-i18n="posts.aliento.title">Último aliento</h3>
                         <p class="post-text" data-i18n="posts.aliento.desc">Cuando el corazón empuja más que las piernas.</p>
@@ -388,7 +389,7 @@
                 </article>
 
                 <article class="post-card" data-category="hinchada">
-                    <div class="post-media"><img src="imagenes/inglaterra.png" alt="Hinchas celebrando" loading="lazy"></div>
+                    <div class="post-media"><img src="imagenes/inglaterra.png" alt="Hinchas celebrando" width="640" height="360" loading="lazy"></div>
                     <div class="post-body">
                         <h3 class="post-title" data-i18n="posts.fiesta.title">Fiesta en la tribuna</h3>
                         <p class="post-text" data-i18n="posts.fiesta.desc">Colores, cantos y pasión que contagian.</p>
@@ -406,7 +407,7 @@
 
                 <!-- Resto (ocultos inicialmente para lazy loading) -->
                 <article class="post-card is-hidden" data-category="ganador">
-                    <div class="post-media"><img src="imagenes/inglaterra.png" alt="Equipo campeón" loading="lazy"></div>
+                    <div class="post-media"><img src="imagenes/inglaterra.png" alt="Equipo campeón" width="640" height="360" loading="lazy"></div>
                     <div class="post-body">
                         <h3 class="post-title" data-i18n="posts.campeon.title">Campeón merecido</h3>
                         <p class="post-text" data-i18n="posts.campeon.desc">Trabajo, talento y fe para alcanzar la gloria.</p>
@@ -423,7 +424,7 @@
                 </article>
 
                 <article class="post-card is-hidden" data-category="foto">
-                    <div class="post-media"><img src="imagenes/inglaterra.png" alt="Retrato del jugador del partido" loading="lazy"></div>
+                    <div class="post-media"><img src="imagenes/inglaterra.png" alt="Retrato del jugador del partido" width="640" height="360" loading="lazy"></div>
                     <div class="post-body">
                         <h3 class="post-title" data-i18n="posts.retrato.title">Retrato del héroe</h3>
                         <p class="post-text" data-i18n="posts.retrato.desc">La mirada que lo dice todo tras el pitazo final.</p>
@@ -440,7 +441,7 @@
                 </article>
 
                 <article class="post-card is-hidden" data-category="sin-categoria">
-                    <div class="post-media"><img src="imagenes/inglaterra.png" alt="Detrás de cámaras en vestuarios" loading="lazy"></div>
+                    <div class="post-media"><img src="imagenes/inglaterra.png" alt="Detrás de cámaras en vestuarios" width="640" height="360" loading="lazy"></div>
                     <div class="post-body">
                         <h3 class="post-title" data-i18n="posts.detras.title">Detrás de cámaras</h3>
                         <p class="post-text" data-i18n="posts.detras.desc">Historias que no salen en TV pero quedan para siempre.</p>
@@ -457,7 +458,7 @@
                 </article>
 
                 <article class="post-card is-hidden" data-category="gol">
-                    <div class="post-media"><img src="imagenes/inglaterra.png" alt="Contraataque y definición" loading="lazy"></div>
+                    <div class="post-media"><img src="imagenes/inglaterra.png" alt="Contraataque y definición" width="640" height="360" loading="lazy"></div>
                     <div class="post-body">
                         <h3 class="post-title" data-i18n="posts.contra.title">Contra letal</h3>
                         <p class="post-text" data-i18n="posts.contra.desc">Velocidad y precisión para liquidar el partido.</p>
@@ -474,7 +475,7 @@
                 </article>
 
                 <article class="post-card is-hidden" data-category="atajadas">
-                    <div class="post-media"><img src="imagenes/inglaterra.png" alt="Portero despejando de puños" loading="lazy"></div>
+                    <div class="post-media"><img src="imagenes/inglaterra.png" alt="Portero despejando de puños" width="640" height="360" loading="lazy"></div>
                     <div class="post-body">
                         <h3 class="post-title" data-i18n="posts.seguridad.title">Seguridad aérea</h3>
                         <p class="post-text" data-i18n="posts.seguridad.desc">Salida de puños que evitó el empate en el descuento.</p>
@@ -491,7 +492,7 @@
                 </article>
 
                 <article class="post-card is-hidden" data-category="momento">
-                    <div class="post-media"><img src="imagenes/inglaterra.png" alt="Jugador debutando en Mundial" loading="lazy"></div>
+                    <div class="post-media"><img src="imagenes/inglaterra.png" alt="Jugador debutando en Mundial" width="640" height="360" loading="lazy"></div>
                     <div class="post-body">
                         <h3 class="post-title" data-i18n="posts.debut.title">Debut soñado</h3>
                         <p class="post-text" data-i18n="posts.debut.desc">Primer partido y gol: una noche inolvidable.</p>
@@ -508,7 +509,7 @@
                 </article>
 
                 <article class="post-card is-hidden" data-category="hinchada">
-                    <div class="post-media"><img src="imagenes/inglaterra.png" alt="Bandera gigante en la tribuna" loading="lazy"></div>
+                    <div class="post-media"><img src="imagenes/inglaterra.png" alt="Bandera gigante en la tribuna" width="640" height="360" loading="lazy"></div>
                     <div class="post-body">
                         <h3 class="post-title" data-i18n="posts.bandera.title">Bandera gigante</h3>
                         <p class="post-text" data-i18n="posts.bandera.desc">Símbolo de unidad y orgullo en cada match.</p>
