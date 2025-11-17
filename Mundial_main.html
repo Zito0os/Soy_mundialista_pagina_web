@@ -9,12 +9,12 @@
 <body>
     <header class="navbar">
         <a href="pagina.html" class="logo">
-            <img src="imagenes/logo_1.png" alt="logo">
+            <img src="imagenes/logo_1.png" alt="logo" data-i18n-alt="nav.logo">
             <span>Soy Mundialista</span>
         </a>
 
     <!-- Menú hamburguesa (visible solo en pantallas pequeñas) -->
-        <button class="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="headerMenu">
+        <button class="hamburger" aria-label="Abrir menú" data-i18n-aria-label="common.openMenu" aria-expanded="false" aria-controls="headerMenu">
             <span class="hamburger-box">
                 <span class="hamburger-inner"></span>
             </span>
@@ -25,18 +25,18 @@
             <ul class="header-menu" id="header-menu">
                 <li class="submenu">
                     <a class="menu-item" href="Mundial_main.html">
-                        <span class="arrow" style="opacity:0;">&#9662;</span>Mundiales
+                        <span class="arrow" style="opacity:0;">&#9662;</span><span data-i18n="nav.worldcups">Mundiales</span>
                     </a>
                     
                 </li>
                 <li class="submenu">
                     <a class="menu-item" href="publicaciones_main.html">
-                        <span class="arrow" style="opacity:0;">&#9662;</span>Publicaciones
+                        <span class="arrow" style="opacity:0;">&#9662;</span><span data-i18n="nav.posts">Publicaciones</span>
                     </a>
                 </li>
                 <li class="submenu" >
                     <a class="menu-item" href="leyendas.html">
-                        <span class="arrow" style="opacity:0;">&#9662;</span>Leyendas
+                        <span class="arrow" style="opacity:0;">&#9662;</span><span data-i18n="nav.legends">Leyendas</span>
                     </a>
                 </li>
             </ul>
@@ -44,8 +44,8 @@
 
         <div class="acciones">
             <!-- Botón de búsqueda -->
-        <button class="btn-icon" id="buscar-btn" title="Buscar">
-            <img src="imagenes/lupa.png" alt="Buscar">
+        <button class="btn-icon" id="buscar-btn" title="Buscar" data-i18n-title="search.open">
+            <img src="imagenes/lupa.png" alt="Buscar" data-i18n-alt="search.open">
         </button>
 
 
@@ -54,13 +54,13 @@
         <!-- Panel de búsqueda -->
         <div id="panel-busqueda" class="panel-busqueda">
             <div class="busqueda-header">
-                <span>¿Qué estás buscando?</span>
-                <button id="cerrar-busqueda" class="cerrar-btn">✖</button>
+                <span data-i18n="search.prompt">¿Qué estás buscando?</span>
+                <button id="cerrar-busqueda" class="cerrar-btn" aria-label="Cerrar" data-i18n-aria-label="common.close">✖</button>
             </div>
 
             <div class="contenedor-input">
-                <img src="imagenes/lupa.png" alt="Buscar" class="icono-lupa">
-                <input type="text" placeholder="Escribe aquí tu búsqueda..." id="input-busqueda">
+                <img src="imagenes/lupa.png" alt="Buscar" class="icono-lupa" data-i18n-alt="search.open">
+                <input type="text" placeholder="Escribe aquí tu búsqueda..." data-i18n-placeholder="search.placeholder" id="input-busqueda">
             </div>
         </div>
 
@@ -71,16 +71,16 @@
 
                 <!-- Botón de idioma -->
         <div class="idioma-container">
-            <button class="btn-icon" id="idioma-btn" title="Idioma">
-                <img src="imagenes/idioma.png" alt="Idioma">
+            <button class="btn-icon" id="idioma-btn" title="Idioma" data-i18n-title="mode.language">
+                <img src="imagenes/idioma.png" alt="Idioma" data-i18n-alt="mode.language">
             </button>
 
             <!-- Menú desplegable de idioma -->
             <div class="idioma-menu">
                 <ul>
-                    <li><a href="#">Español</a></li>
-                    <li><a href="#">Inglés</a></li>
-                    <li><a href="#">Francés</a></li>
+                    <li><a href="#" data-lang="es">Español</a></li>
+                    <li><a href="#" data-lang="en">Inglés</a></li>
+                    <li><a href="#" data-lang="fr">Francés</a></li>
                 </ul>
             </div>
         </div>
@@ -89,13 +89,13 @@
 
 
 
-        <button class="btn-icon" id="modo-btn" title="Modo claro/oscuro">
-            <img id="modo-icon" src="imagenes/luna.png" alt="Modo claro/oscuro">
+        <button class="btn-icon" id="modo-btn" title="Modo claro/oscuro" data-i18n-title="mode.toggle">
+            <img id="modo-icon" src="imagenes/luna.png" alt="Modo claro/oscuro" data-i18n-alt="mode.toggle">
         </button>
 
 
 
-            <a href="login.html" class="login">Inicio sesión /Registrarse</a>
+            <a href="login.html" class="login" data-i18n="nav.login">Inicio sesión /Registrarse</a>
             
             <div class="perfil-container">
                 <img src="imagenes/imagen_perfil.png" alt="icono perfil" class="perfil-icon">
@@ -105,12 +105,12 @@
                         <span>Nombre</span>
                     </div>
                     <ul>
-                        <li><a href="miPerfil.html"><img src="imagenes/imagen_perfil.png" alt=""> Perfil</a></li>
-                        <li><a href="#" id="open-notifs"><img src="imagenes/campanita.png" alt=""> Notificaciones</a></li>
-                        <li><a class ="menu-item" href="miPerfil.html#postsSection"><img src="imagenes/lapiz.png" alt=""> Publicaciones</a></li>
-                        <li><a href="crearPubli.html" style="color: white;"><img src="imagenes/admin.png" alt="">Admin</a></li>
+                        <li><a href="miPerfil.html"><img src="imagenes/imagen_perfil.png" alt=""><span data-i18n="nav.profile"> Perfil</span></a></li>
+                        <li><a href="#" id="open-notifs"><img src="imagenes/campanita.png" alt=""><span data-i18n="nav.notifications"> Notificaciones</span></a></li>
+                        <li><a class ="menu-item" href="miPerfil.html#postsSection"><img src="imagenes/lapiz.png" alt=""><span data-i18n="nav.myPosts"> Publicaciones</span></a></li>
+                        <li><a href="crearPubli.html" style="color: white;"><img src="imagenes/admin.png" alt=""><span data-i18n="nav.admin">Admin</span></a></li>
 
-                        <li><a href="#" class="cerrar-sesion"><img src="imagenes/cerra_sesion.png" alt=""> Cerrar sesión</a></li>
+                        <li><a href="#" class="cerrar-sesion"><img src="imagenes/cerra_sesion.png" alt=""><span data-i18n="nav.logout"> Cerrar sesión</span></a></li>
                     </ul>
                 </div>
             </div>
@@ -124,18 +124,18 @@
 
 
     <main>
-        <h1>Copa Mundial de Fútbol</h1>
+        <h1 data-i18n="worldcup.mainTitle">Copa Mundial de Fútbol</h1>
 
         <div class="contenedor-mundial">
             <img src="imagenes/copa.webp" alt="Copa del mundo" class="imagen-copa">
 
-            <span class="texto texto-1">
+            <span class="texto texto-1" data-i18n="worldcup.description1">
                 La Copa Mundial de la FIFA, también conocida como Copa Mundial de Fútbol,
                 Copa del Mundo o simplemente Mundial es el principal torneo internacional 
                 oficial de fútbol masculino a nivel de selecciones nacionales en el mundo.
             </span>
 
-            <span class="texto texto-2">
+            <span class="texto texto-2" data-i18n="worldcup.description2">
                 Este evento deportivo se realiza cada cuatro años desde 1930,
                 cuando en aquel momento se llamaba Campeonato Mundial de Fútbol,
                 con la excepción de 1942 y 1946, en los que se suspendió debido al 
@@ -148,12 +148,39 @@
         </div>
 
         
+
+        <section class="worldcup-section">
+            <h2 data-i18n="worldcup.sectionHistoryTitle">Historia</h2>
+            <p class="texto" data-i18n="worldcup.history1">Nacida en 1930 en Uruguay, la Copa del Mundo ha evolucionado...</p>
+            <p class="texto" data-i18n="worldcup.history2">A lo largo de las décadas surgieron rivalidades memorables...</p>
+        </section>
+
+        <section class="worldcup-section">
+            <h2 data-i18n="worldcup.sectionFormatTitle">Formato</h2>
+            <p class="texto" data-i18n="worldcup.format1">El certamen se compone de una fase de grupos...</p>
+            <p class="texto" data-i18n="worldcup.format2">Cada confederación dispone de cupos definidos...</p>
+        </section>
+
+        <section class="worldcup-section">
+            <h2 data-i18n="worldcup.sectionHostsTitle">Sedes</h2>
+            <p class="texto" data-i18n="worldcup.hosts1">La elección de sedes considera infraestructura...</p>
+        </section>
+
+        <section class="worldcup-section">
+            <h2 data-i18n="worldcup.sectionRecordsTitle">Récords y Leyendas</h2>
+            <p class="texto" data-i18n="worldcup.records1">Brasil es el máximo campeón...</p>
+        </section>
+
+        <section class="worldcup-section">
+            <h2 data-i18n="worldcup.sectionNextTitle">Próxima edición</h2>
+            <p class="texto" data-i18n="worldcup.next1">En 2026, Canadá, México y Estados Unidos organizarán...</p>
+        </section>
     </main>
 
-        <section class="ganadores-section">
-        <h2>Selecciones Ganadoras</h2>
+    <section class="ganadores-section">
+        <h2 data-i18n="worldcup.winnersTitle">Selecciones Ganadoras</h2>
         <div class="ganadores-wrapper">
-            <button class="carousel-btn prev" aria-label="Anterior">◀</button>
+            <button class="carousel-btn prev" aria-label="Anterior" data-i18n-aria-label="common.prev">◀</button>
             <div class="ganadores-carousel">
                 <div class="ganadores-container">
             <!-- 2022-2018 -->
@@ -322,7 +349,7 @@
             </a>
                 </div>
             </div>
-            <button class="carousel-btn next" aria-label="Siguiente">▶</button>
+            <button class="carousel-btn next" aria-label="Siguiente" data-i18n-aria-label="common.next">▶</button>
         </div>
     </section>
 
@@ -334,10 +361,11 @@
 
 
     <footer>
-        <p>Copyright &copy; 2025, Soy Mundialista</p>
+        <p data-i18n="footer.copyright">Copyright &copy; 2025, Soy Mundialista</p>
     </footer>
 
 
+<script src="javascript/i18n.js"></script>
 <script src="javascript/script_barra.js"></script>
 <script src="javascript/script.js"></script>
 <script src="javascript/main_mundial.js"></script>

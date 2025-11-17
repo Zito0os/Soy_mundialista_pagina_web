@@ -14,7 +14,7 @@
         </a>
 
         <!-- HAMBURGER (visible solo en pantallas pequeñas) -->
-        <button class="hamburger" aria-label="Abrir menú" data-i18n-aria-label="aria.openMenu" aria-expanded="false" aria-controls="headerMenu">
+        <button class="hamburger" aria-label="Abrir menú" data-i18n-aria-label="common.openMenu" aria-expanded="false" aria-controls="headerMenu">
             <span class="hamburger-box">
                 <span class="hamburger-inner"></span>
             </span>
@@ -44,8 +44,8 @@
 
         <div class="acciones">
             <!-- Botón de búsqueda -->
-        <button class="btn-icon" id="buscar-btn" title="Buscar" data-i18n-title="aria.search">
-            <img src="imagenes/lupa.png" alt="Buscar" data-i18n-alt="aria.search">
+        <button class="btn-icon" id="buscar-btn" title="Buscar" data-i18n-title="search.open">
+            <img src="imagenes/lupa.png" alt="Buscar" data-i18n-alt="search.open">
         </button>
 
 
@@ -54,12 +54,12 @@
         <!-- Panel de búsqueda -->
         <div id="panel-busqueda" class="panel-busqueda">
             <div class="busqueda-header">
-                <span data-i18n="search.title">¿Qué estás buscando?</span>
-                <button id="cerrar-busqueda" class="cerrar-btn">✖</button>
+                <span data-i18n="search.prompt">¿Qué estás buscando?</span>
+                <button id="cerrar-busqueda" class="cerrar-btn" aria-label="Cerrar" data-i18n-aria-label="common.close">✖</button>
             </div>
 
             <div class="contenedor-input">
-                <img src="imagenes/lupa.png" alt="Buscar" data-i18n-alt="aria.search" class="icono-lupa">
+                <img src="imagenes/lupa.png" alt="Buscar" data-i18n-alt="search.open" class="icono-lupa">
                 <input type="text" placeholder="Escribe aquí tu búsqueda..." data-i18n-placeholder="search.placeholder" id="input-busqueda">
             </div>
         </div>
@@ -71,16 +71,16 @@
 
                 <!-- Botón de idioma -->
         <div class="idioma-container">
-            <button class="btn-icon" id="idioma-btn" title="Idioma" data-i18n-title="nav.language">
-                <img src="imagenes/idioma.png" alt="Idioma" data-i18n-alt="aria.language">
+            <button class="btn-icon" id="idioma-btn" title="Idioma" data-i18n-title="mode.language">
+                <img src="imagenes/idioma.png" alt="Idioma" data-i18n-alt="mode.language">
             </button>
 
             <!-- Menú desplegable -->
             <div class="idioma-menu">
                 <ul>
-                    <li><a href="#">Español</a></li>
-                    <li><a href="#">Inglés</a></li>
-                    <li><a href="#">Francés</a></li>
+                    <li><a href="#" data-lang="es">Español</a></li>
+                    <li><a href="#" data-lang="en">Inglés</a></li>
+                    <li><a href="#" data-lang="fr">Francés</a></li>
                 </ul>
             </div>
         </div>
@@ -89,8 +89,8 @@
 
 
 
-        <button class="btn-icon" id="modo-btn" title="Modo claro/oscuro" data-i18n-title="mode.title">
-            <img id="modo-icon" src="imagenes/luna.png" alt="Modo claro/oscuro" data-i18n-alt="aria.lightDarkMode">
+        <button class="btn-icon" id="modo-btn" title="Modo claro/oscuro" data-i18n-title="mode.toggle">
+            <img id="modo-icon" src="imagenes/luna.png" alt="Modo claro/oscuro" data-i18n-alt="mode.toggle">
         </button>
 
 
@@ -136,8 +136,8 @@
                 <article class="post-card" data-category="gol">
                     <div class="post-media"><img src="imagenes/noticia_1_img.jpg" alt="Golazo de Messi en Qatar 2022" loading="lazy"></div>
                     <div class="post-body">
-                        <h3 class="post-title">Golazo de Messi</h3>
-                        <p class="post-text">Definición magistral al ángulo en cuartos de final. Técnica y frialdad.</p>
+                        <h3 class="post-title" data-i18n="posts.messi.title">Golazo de Messi</h3>
+                        <p class="post-text" data-i18n="posts.messi.desc">Definición magistral al ángulo en cuartos de final. Técnica y frialdad.</p>
                         <div class="post-meta">
                             <div class="meta-left">
                                 <button class="icon-btn like-btn" aria-pressed="false">❤ <span class="count">12400</span></button>
@@ -175,8 +175,8 @@
                             <div class="comment-form">
                                 <img src="imagenes/icono_perfil.png" alt="Tu foto" class="comment-avatar">
                                 <div class="comment-input-wrapper">
-                                    <textarea class="comment-input" placeholder="Escribe un comentario..." rows="2"></textarea>
-                                    <button class="btn-send-comment">Enviar</button>
+                                    <textarea class="comment-input" placeholder="Escribe un comentario..." data-i18n-placeholder="common.commentPlaceholder" rows="2"></textarea>
+                                    <button class="btn-send-comment" data-i18n="common.send">Enviar</button>
                                 </div>
                             </div>
                         </div>
@@ -187,8 +187,8 @@
                 <article class="post-card" data-category="atajadas">
                     <div class="post-media"><img src="imagenes/argentina.webp" alt="Atajada del Dibu Martínez" loading="lazy"></div>
                     <div class="post-body">
-                        <h3 class="post-title">Atajada clave de Dibu</h3>
-                        <p class="post-text">Una parada que cambió la historia en el minuto 120.</p>
+                        <h3 class="post-title" data-i18n="posts.dibu.title">Atajada clave de Dibu</h3>
+                        <p class="post-text" data-i18n="posts.dibu.desc">Una parada que cambió la historia en el minuto 120.</p>
                         <div class="post-meta">
                             <div class="meta-left">
                                 <button class="icon-btn like-btn" aria-pressed="false">❤ <span class="count">10900</span></button>
@@ -205,8 +205,8 @@
                 <article class="post-card" data-category="momento">
                     <div class="post-media"><img src="imagenes/francia.webp" alt="Abrazo del equipo tras el pitazo final" loading="lazy"></div>
                     <div class="post-body">
-                        <h3 class="post-title">Abrazo del equipo</h3>
-                        <p class="post-text">Un instante eterno: unión y entrega total en la celebración.</p>
+                        <h3 class="post-title" data-i18n="posts.abrazo.title">Abrazo del equipo</h3>
+                        <p class="post-text" data-i18n="posts.abrazo.desc">Un instante eterno: unión y entrega total en la celebración.</p>
                         <div class="post-meta">
                             <div class="meta-left">
                                 <button class="icon-btn like-btn" aria-pressed="false">❤ <span class="count">9800</span></button>
@@ -223,8 +223,8 @@
                 <article class="post-card" data-category="hinchada">
                     <div class="post-media"><img src="imagenes/brasil.png" alt="Hinchas cantando en la tribuna" loading="lazy"></div>
                     <div class="post-body">
-                        <h3 class="post-title">Hinchada que no para</h3>
-                        <p class="post-text">Cánticos que erizan la piel durante los 90 minutos.</p>
+                        <h3 class="post-title" data-i18n="posts.hinchada.title">Hinchada que no para</h3>
+                        <p class="post-text" data-i18n="posts.hinchada.desc">Cánticos que erizan la piel durante los 90 minutos.</p>
                         <div class="post-meta">
                             <div class="meta-left">
                                 <button class="icon-btn like-btn" aria-pressed="false">❤ <span class="count">8600</span></button>
@@ -241,8 +241,8 @@
                 <article class="post-card is-hidden" data-category="ganador">
                     <div class="post-media"><img src="imagenes/españa.jpg" alt="Equipo levantando el trofeo" loading="lazy"></div>
                     <div class="post-body">
-                        <h3 class="post-title">La vuelta olímpica</h3>
-                        <p class="post-text">El momento soñado por generaciones: la tercera estrella.</p>
+                        <h3 class="post-title" data-i18n="posts.vuelta.title">La vuelta olímpica</h3>
+                        <p class="post-text" data-i18n="posts.vuelta.desc">El momento soñado por generaciones: la tercera estrella.</p>
                         <div class="post-meta">
                             <div class="meta-left">
                                 <button class="icon-btn like-btn" aria-pressed="false">❤ <span class="count">7200</span></button>
@@ -259,8 +259,8 @@
                 <article class="post-card is-hidden" data-category="foto">
                     <div class="post-media"><img src="imagenes/españa.jpg" alt="Foto icónica del partido" loading="lazy"></div>
                     <div class="post-body">
-                        <h3 class="post-title">Foto icónica</h3>
-                        <p class="post-text">Una imagen que lo dice todo: épica y emoción pura.</p>
+                        <h3 class="post-title" data-i18n="posts.foto.title">Foto icónica</h3>
+                        <p class="post-text" data-i18n="posts.foto.desc">Una imagen que lo dice todo: épica y emoción pura.</p>
                         <div class="post-meta">
                             <div class="meta-left">
                                 <button class="icon-btn like-btn" aria-pressed="false">❤ <span class="count">6900</span></button>
@@ -277,8 +277,8 @@
                 <article class="post-card is-hidden" data-category="momento">
                     <div class="post-media"><img src="imagenes/españa.jpg" alt="DT dando indicaciones" loading="lazy"></div>
                     <div class="post-body">
-                        <h3 class="post-title">Charla técnica del DT</h3>
-                        <p class="post-text">Claves tácticas que revirtieron el resultado en segundos.</p>
+                        <h3 class="post-title" data-i18n="posts.charla.title">Charla técnica del DT</h3>
+                        <p class="post-text" data-i18n="posts.charla.desc">Claves tácticas que revirtieron el resultado en segundos.</p>
                         <div class="post-meta">
                             <div class="meta-left">
                                 <button class="icon-btn like-btn" aria-pressed="false">❤ <span class="count">5100</span></button>
@@ -295,8 +295,8 @@
                 <article class="post-card is-hidden" data-category="gol">
                     <div class="post-media"><img src="imagenes/españa.jpg" alt="Cobro de tiro libre" loading="lazy"></div>
                     <div class="post-body">
-                        <h3 class="post-title">Tiro libre letal</h3>
-                        <p class="post-text">Ejecución perfecta por encima de la barrera a la escuadra.</p>
+                        <h3 class="post-title" data-i18n="posts.tiro.title">Tiro libre letal</h3>
+                        <p class="post-text" data-i18n="posts.tiro.desc">Ejecución perfecta por encima de la barrera a la escuadra.</p>
                         <div class="post-meta">
                             <div class="meta-left">
                                 <button class="icon-btn like-btn" aria-pressed="false">❤ <span class="count">4700</span></button>
@@ -311,7 +311,7 @@
             </div>
 
             <div class="acciones-grid">
-                <button class="btn cargar-mas" id="moreTendencias" type="button">Cargar más</button>
+                <button class="btn cargar-mas" id="moreTendencias" type="button" data-i18n="pub.loadMore">Cargar más</button>
             </div>
             <div class="sentinel" data-section="tendencias" aria-hidden="true"></div>
         </section>
@@ -319,17 +319,17 @@
         <!-- Sección: Todas las publicaciones -->
         <section id = "aqui" class="todas-publicaciones container" aria-labelledby="tituloTodas">
             <header class="section-header">
-                <h2 id="tituloTodas">Todas las publicaciones</h2>
+                <h2 id="tituloTodas" data-i18n="pub.allPostsTitle">Todas las publicaciones</h2>
                 <!-- Filtros por categoría -->
                 <nav class="filtro-categorias" aria-label="Filtrar publicaciones por categoría">
-                    <button class="filtro active" data-filter="todas" type="button">Todas</button>
-                    <button class="filtro" data-filter="gol" type="button">Gol</button>
-                    <button class="filtro" data-filter="atajadas" type="button">Atajada</button>
-                    <button class="filtro" data-filter="momento" type="button">Momento</button>
-                    <button class="filtro" data-filter="hinchada" type="button">Hinchada</button>
-                    <button class="filtro" data-filter="ganador" type="button">Ganador</button>
-                    <button class="filtro" data-filter="foto" type="button">Foto</button>
-                    <button class="filtro" data-filter="sin-categoria" type="button">Sin categoría</button>
+                    <button class="filtro active" data-filter="todas" type="button" data-i18n="profilePage.filterAll">Todas</button>
+                    <button class="filtro" data-filter="gol" type="button" data-i18n="cat.Gol">Gol</button>
+                    <button class="filtro" data-filter="atajadas" type="button" data-i18n="cat.Atajada">Atajada</button>
+                    <button class="filtro" data-filter="momento" type="button" data-i18n="cat.Momento">Momento</button>
+                    <button class="filtro" data-filter="hinchada" type="button" data-i18n="cat.Hinchada">Hinchada</button>
+                    <button class="filtro" data-filter="ganador" type="button" data-i18n="cat.Ganador">Ganador</button>
+                    <button class="filtro" data-filter="foto" type="button" data-i18n="cat.Foto">Foto</button>
+                    <button class="filtro" data-filter="sin-categoria" type="button" data-i18n="cat.Sin categoría">Sin categoría</button>
                 </nav>
             </header>
 
@@ -339,8 +339,8 @@
                 <article class="post-card" data-category="gol">
                     <div class="post-media"><img src="imagenes/inglaterra.png" alt="Gol de chilena" loading="lazy"></div>
                     <div class="post-body">
-                        <h3 class="post-title">Chilena espectacular</h3>
-                        <p class="post-text">Acrobacia y precisión para abrir el marcador.</p>
+                        <h3 class="post-title" data-i18n="posts.chilena.title">Chilena espectacular</h3>
+                        <p class="post-text" data-i18n="posts.chilena.desc">Acrobacia y precisión para abrir el marcador.</p>
                         <div class="post-meta">
                             <div class="meta-left">
                                 <button class="icon-btn like-btn" aria-pressed="false">❤ <span class="count">2100</span></button>
@@ -356,8 +356,8 @@
                 <article class="post-card" data-category="atajadas">
                     <div class="post-media"><img src="imagenes/inglaterra.png" alt="Atajada mano cambiada" loading="lazy"></div>
                     <div class="post-body">
-                        <h3 class="post-title">Mano cambiada salvadora</h3>
-                        <p class="post-text">Reflejos felinos al ángulo superior.</p>
+                        <h3 class="post-title" data-i18n="posts.mano.title">Mano cambiada salvadora</h3>
+                        <p class="post-text" data-i18n="posts.mano.desc">Reflejos felinos al ángulo superior.</p>
                         <div class="post-meta">
                             <div class="meta-left">
                                 <button class="icon-btn like-btn" aria-pressed="false">❤ <span class="count">1700</span></button>
@@ -373,8 +373,8 @@
                 <article class="post-card" data-category="momento">
                     <div class="post-media"><img src="imagenes/inglaterra.png" alt="Último esfuerzo del equipo" loading="lazy"></div>
                     <div class="post-body">
-                        <h3 class="post-title">Último aliento</h3>
-                        <p class="post-text">Cuando el corazón empuja más que las piernas.</p>
+                        <h3 class="post-title" data-i18n="posts.aliento.title">Último aliento</h3>
+                        <p class="post-text" data-i18n="posts.aliento.desc">Cuando el corazón empuja más que las piernas.</p>
                         <div class="post-meta">
                             <div class="meta-left">
                                 <button class="icon-btn like-btn" aria-pressed="false">❤ <span class="count">1300</span></button>
@@ -390,8 +390,8 @@
                 <article class="post-card" data-category="hinchada">
                     <div class="post-media"><img src="imagenes/inglaterra.png" alt="Hinchas celebrando" loading="lazy"></div>
                     <div class="post-body">
-                        <h3 class="post-title">Fiesta en la tribuna</h3>
-                        <p class="post-text">Colores, cantos y pasión que contagian.</p>
+                        <h3 class="post-title" data-i18n="posts.fiesta.title">Fiesta en la tribuna</h3>
+                        <p class="post-text" data-i18n="posts.fiesta.desc">Colores, cantos y pasión que contagian.</p>
                         <div class="post-meta">
                             <div class="meta-left">
                                 <button class="icon-btn like-btn" aria-pressed="false">❤ <span class="count">2900</span></button>
@@ -408,8 +408,8 @@
                 <article class="post-card is-hidden" data-category="ganador">
                     <div class="post-media"><img src="imagenes/inglaterra.png" alt="Equipo campeón" loading="lazy"></div>
                     <div class="post-body">
-                        <h3 class="post-title">Campeón merecido</h3>
-                        <p class="post-text">Trabajo, talento y fe para alcanzar la gloria.</p>
+                        <h3 class="post-title" data-i18n="posts.campeon.title">Campeón merecido</h3>
+                        <p class="post-text" data-i18n="posts.campeon.desc">Trabajo, talento y fe para alcanzar la gloria.</p>
                         <div class="post-meta">
                             <div class="meta-left">
                                 <button class="icon-btn like-btn" aria-pressed="false">❤ <span class="count">3400</span></button>
@@ -425,8 +425,8 @@
                 <article class="post-card is-hidden" data-category="foto">
                     <div class="post-media"><img src="imagenes/inglaterra.png" alt="Retrato del jugador del partido" loading="lazy"></div>
                     <div class="post-body">
-                        <h3 class="post-title">Retrato del héroe</h3>
-                        <p class="post-text">La mirada que lo dice todo tras el pitazo final.</p>
+                        <h3 class="post-title" data-i18n="posts.retrato.title">Retrato del héroe</h3>
+                        <p class="post-text" data-i18n="posts.retrato.desc">La mirada que lo dice todo tras el pitazo final.</p>
                         <div class="post-meta">
                             <div class="meta-left">
                                 <button class="icon-btn like-btn" aria-pressed="false">❤ <span class="count">1100</span></button>
@@ -442,8 +442,8 @@
                 <article class="post-card is-hidden" data-category="sin-categoria">
                     <div class="post-media"><img src="imagenes/inglaterra.png" alt="Detrás de cámaras en vestuarios" loading="lazy"></div>
                     <div class="post-body">
-                        <h3 class="post-title">Detrás de cámaras</h3>
-                        <p class="post-text">Historias que no salen en TV pero quedan para siempre.</p>
+                        <h3 class="post-title" data-i18n="posts.detras.title">Detrás de cámaras</h3>
+                        <p class="post-text" data-i18n="posts.detras.desc">Historias que no salen en TV pero quedan para siempre.</p>
                         <div class="post-meta">
                             <div class="meta-left">
                                 <button class="icon-btn like-btn" aria-pressed="false">❤ <span class="count">820</span></button>
@@ -459,8 +459,8 @@
                 <article class="post-card is-hidden" data-category="gol">
                     <div class="post-media"><img src="imagenes/inglaterra.png" alt="Contraataque y definición" loading="lazy"></div>
                     <div class="post-body">
-                        <h3 class="post-title">Contra letal</h3>
-                        <p class="post-text">Velocidad y precisión para liquidar el partido.</p>
+                        <h3 class="post-title" data-i18n="posts.contra.title">Contra letal</h3>
+                        <p class="post-text" data-i18n="posts.contra.desc">Velocidad y precisión para liquidar el partido.</p>
                         <div class="post-meta">
                             <div class="meta-left">
                                 <button class="icon-btn like-btn" aria-pressed="false">❤ <span class="count">1600</span></button>
@@ -476,8 +476,8 @@
                 <article class="post-card is-hidden" data-category="atajadas">
                     <div class="post-media"><img src="imagenes/inglaterra.png" alt="Portero despejando de puños" loading="lazy"></div>
                     <div class="post-body">
-                        <h3 class="post-title">Seguridad aérea</h3>
-                        <p class="post-text">Salida de puños que evitó el empate en el descuento.</p>
+                        <h3 class="post-title" data-i18n="posts.seguridad.title">Seguridad aérea</h3>
+                        <p class="post-text" data-i18n="posts.seguridad.desc">Salida de puños que evitó el empate en el descuento.</p>
                         <div class="post-meta">
                             <div class="meta-left">
                                 <button class="icon-btn like-btn" aria-pressed="false">❤ <span class="count">940</span></button>
@@ -493,8 +493,8 @@
                 <article class="post-card is-hidden" data-category="momento">
                     <div class="post-media"><img src="imagenes/inglaterra.png" alt="Jugador debutando en Mundial" loading="lazy"></div>
                     <div class="post-body">
-                        <h3 class="post-title">Debut soñado</h3>
-                        <p class="post-text">Primer partido y gol: una noche inolvidable.</p>
+                        <h3 class="post-title" data-i18n="posts.debut.title">Debut soñado</h3>
+                        <p class="post-text" data-i18n="posts.debut.desc">Primer partido y gol: una noche inolvidable.</p>
                         <div class="post-meta">
                             <div class="meta-left">
                                 <button class="icon-btn like-btn" aria-pressed="false">❤ <span class="count">1200</span></button>
@@ -510,8 +510,8 @@
                 <article class="post-card is-hidden" data-category="hinchada">
                     <div class="post-media"><img src="imagenes/inglaterra.png" alt="Bandera gigante en la tribuna" loading="lazy"></div>
                     <div class="post-body">
-                        <h3 class="post-title">Bandera gigante</h3>
-                        <p class="post-text">Una marea de colores que cubrió todo el estadio.</p>
+                        <h3 class="post-title" data-i18n="posts.bandera.title">Bandera gigante</h3>
+                        <p class="post-text" data-i18n="posts.bandera.desc">Símbolo de unidad y orgullo en cada match.</p>
                         <div class="post-meta">
                             <div class="meta-left">
                                 <button class="icon-btn like-btn" aria-pressed="false">❤ <span class="count">1500</span></button>

@@ -80,9 +80,9 @@
             <!-- Menú desplegable -->
             <div class="idioma-menu">
                 <ul>
-                    <li><a href="#">Español</a></li>
-                    <li><a href="#">Inglés</a></li>
-                    <li><a href="#">Francés</a></li>
+                    <li><a href="#" data-lang="es">Español</a></li>
+                    <li><a href="#" data-lang="en">Inglés</a></li>
+                    <li><a href="#" data-lang="fr">Francés</a></li>
                 </ul>
             </div>
         </div>
@@ -127,14 +127,14 @@
             <div class="hero-overlay"></div>
             <div class="hero-content">
                 <div class="player-info">
-                    <h1 class="player-name">MIROSLAV KLOSE</h1>
+                    <h1 class="player-name" data-i18n="player.name">MIROSLAV KLOSE</h1>
                     <div class="player-details">
                         <span class="detail-item">
-                            <img src="imagenes/bander_alemania.png" alt="Alemania" class="flag-icon">
-                            Alemania
+                            <img src="imagenes/bander_alemania.png" alt="Alemania" class="flag-icon" data-i18n-alt="player.countryAlt">
+                            <span data-i18n="player.country">Alemania</span>
                         </span>
-                        <span class="detail-item">Delantero</span>
-                        <span class="detail-item">46 años</span>
+                        <span class="detail-item" data-i18n="player.positionForward">Delantero</span>
+                        <span class="detail-item" data-i18n="player.ageYears">46 años</span>
                     </div>
                 </div>
             </div>
@@ -143,25 +143,20 @@
         <!-- Biografía -->
         <section class="bio-section animate-on-scroll">
             <div class="container">
-                <h2 class="section-title">Biografía</h2>
-                <p class="bio-text">
-                    Miroslav Klose es una leyenda del fútbol alemán y el máximo goleador en la historia de los Mundiales con 16 goles. 
-                    Nacido en Polonia pero nacionalizado alemán, Klose se convirtió en un ícono gracias a su instinto goleador y su célebre 
-                    celebración de mortales. Jugó cuatro Copas del Mundo (2002, 2006, 2010, 2014), coronándose campeón en Brasil 2014. 
-                    Su dedicación, humildad y efectividad lo convirtieron en uno de los delanteros más respetados de su generación.
-                </p>
+                <h2 class="section-title" data-i18n="player.bioTitle">Biografía</h2>
+                <p class="bio-text" data-i18n="player.bioContent">Miroslav Klose es una leyenda...</p>
             </div>
         </section>
 
         <!-- Estadísticas -->
         <section class="stats-section animate-on-scroll">
             <div class="container">
-                <h2 class="section-title">Estadísticas de Carrera</h2>
+                <h2 class="section-title" data-i18n="player.statsTitle">Estadísticas de Carrera</h2>
                 <div class="stats-grid">
                     <div class="stat-card">
                         <div class="stat-icon">⚽</div>
                         <div class="stat-number" data-target="16">0</div>
-                        <div class="stat-label">Goles en Mundiales</div>
+                        <div class="stat-label" data-i18n="player.stat.worldCupGoals">Goles en Mundiales</div>
                         <div class="stat-progress">
                             <div class="stat-bar" data-width="100"></div>
                         </div>
@@ -170,7 +165,7 @@
                     <div class="stat-card">
                         <div class="stat-icon">🎯</div>
                         <div class="stat-number" data-target="71">0</div>
-                        <div class="stat-label">Goles con Alemania</div>
+                        <div class="stat-label" data-i18n="player.stat.nationalGoals">Goles con Alemania</div>
                         <div class="stat-progress">
                             <div class="stat-bar" data-width="90"></div>
                         </div>
@@ -179,7 +174,7 @@
                     <div class="stat-card">
                         <div class="stat-icon">🏟️</div>
                         <div class="stat-number" data-target="137">0</div>
-                        <div class="stat-label">Partidos Internacionales</div>
+                        <div class="stat-label" data-i18n="player.stat.internationalCaps">Partidos Internacionales</div>
                         <div class="stat-progress">
                             <div class="stat-bar" data-width="85"></div>
                         </div>
@@ -188,7 +183,7 @@
                     <div class="stat-card">
                         <div class="stat-icon">🟨</div>
                         <div class="stat-number" data-target="4">0</div>
-                        <div class="stat-label">Mundiales Disputados</div>
+                        <div class="stat-label" data-i18n="player.stat.worldCupsPlayed">Mundiales Disputados</div>
                         <div class="stat-progress">
                             <div class="stat-bar stat-bar-yellow" data-width="80"></div>
                         </div>
@@ -200,38 +195,38 @@
         <!-- Premios -->
         <section class="awards-section animate-on-scroll">
             <div class="container">
-                <h2 class="section-title">Premios y Logros</h2>
+                <h2 class="section-title" data-i18n="player.awardsTitle">Premios y Logros</h2>
                 <div class="awards-grid">
                     <div class="award-card">
                         <div class="award-image">
                             <span class="award-trophy">🏆</span>
                         </div>
-                        <h3 class="award-title">Copa del Mundo</h3>
-                        <p class="award-description">Campeón Mundial Brasil 2014 con Alemania</p>
+                        <h3 class="award-title" data-i18n="player.award.worldCup">Copa del Mundo</h3>
+                        <p class="award-description" data-i18n="player.award.worldCupDesc">Campeón Mundial Brasil 2014 con Alemania</p>
                     </div>
 
                     <div class="award-card">
                         <div class="award-image">
                             <span class="award-trophy">⚽</span>
                         </div>
-                        <h3 class="award-title">Máximo Goleador Mundial</h3>
-                        <p class="award-description">16 goles en Copas del Mundo - Récord histórico</p>
+                        <h3 class="award-title" data-i18n="player.award.topScorer">Máximo Goleador Mundial</h3>
+                        <p class="award-description" data-i18n="player.award.topScorerDesc">16 goles en Copas del Mundo - Récord histórico</p>
                     </div>
 
                     <div class="award-card">
                         <div class="award-image">
                             <span class="award-trophy">🥇</span>
                         </div>
-                        <h3 class="award-title">Bota de Oro Mundial</h3>
-                        <p class="award-description">Máximo goleador de Alemania 2006 (5 goles)</p>
+                        <h3 class="award-title" data-i18n="player.award.boot">Bota de Oro Mundial</h3>
+                        <p class="award-description" data-i18n="player.award.bootDesc">Máximo goleador de Alemania 2006 (5 goles)</p>
                     </div>
 
                     <div class="award-card">
                         <div class="award-image">
                             <span class="award-trophy">🌟</span>
                         </div>
-                        <h3 class="award-title">Bundesliga</h3>
-                        <p class="award-description">2 veces campeón de liga y máximo goleador (2005-06)</p>
+                        <h3 class="award-title" data-i18n="player.award.league">Bundesliga</h3>
+                        <p class="award-description" data-i18n="player.award.leagueDesc">2 veces campeón de liga y máximo goleador (2005-06)</p>
                     </div>
                 </div>
             </div>
@@ -242,6 +237,7 @@
         <p>Copyright &copy; 2025, Soy Mundialista</p>
     </footer>
 
+    <script src="javascript/i18n.js"></script>
     <script src="javascript/script.js"></script>
     <script src="javascript/jugador.js"></script>
     <script src="javascript/script_barra.js"></script>

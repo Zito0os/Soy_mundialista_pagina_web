@@ -12,16 +12,8 @@
 // ----- Datos de ejemplo (Publicaciones) -----
 const POSTS = Array.from({ length: 40 }).map((_, i) => ({
   id: i + 1,
-  titulo: [
-    'Gol inolvidable',
-    'Resumen del partido',
-    'Curiosidades del torneo',
-    'Top estadísticas',
-    'Crónica de semifinal',
-    'Jugador del partido',
-  ][i % 6],
-  texto:
-    'Breve descripción de la publicación con detalles, análisis o una curiosidad interesante del Mundial.',
+  tituloKey: `wcSolo.posts.title${(i % 6) + 1}`,
+  textoKey: 'wcSolo.posts.desc',
   img: 'imagenes/noticia_1_img.jpg',
   likes: Math.floor(Math.random() * 100),
   comentarios: Math.floor(Math.random() * 30),
@@ -29,14 +21,21 @@ const POSTS = Array.from({ length: 40 }).map((_, i) => ({
   categoria: ['noticias', 'curiosidades', 'estadisticas'][i % 3],
 }));
 
-const SAMPLE_AUTHORS = ['@maria_gomez','@carlos_futbol','@ana_deportes','@pedro_analyst','@futbol_lover','@historia_futbol'];
-const SAMPLE_TEXTS = [
-  '¡Increíble análisis! Ese gol fue histórico.',
-  'La táctica que usaron fue perfecta, muy buena explicación.',
-  'Excelente resumen, muy completo con las estadísticas.',
-  'Me encantaron las curiosidades que compartiste 👏',
-  'Ese momento cambió el partido completamente 🔥',
-  'Las anécdotas que compartiste son increíbles, no las conocía.'
+const SAMPLE_AUTHORS_KEYS = [
+  'wcSolo.posts.comments.author1',
+  'wcSolo.posts.comments.author2',
+  'wcSolo.posts.comments.author3',
+  'wcSolo.posts.comments.author4',
+  'wcSolo.posts.comments.author5',
+  'wcSolo.posts.comments.author6'
+];
+const SAMPLE_TEXTS_KEYS = [
+  'wcSolo.posts.comments.text1',
+  'wcSolo.posts.comments.text2',
+  'wcSolo.posts.comments.text3',
+  'wcSolo.posts.comments.text4',
+  'wcSolo.posts.comments.text5',
+  'wcSolo.posts.comments.text6'
 ];
 const SAMPLE_TIMES = ['Hace 30 min', 'Hace 1 hora', 'Hace 3 horas', 'Hace 1 día'];
 
@@ -44,18 +43,18 @@ function sampleCommentsHTML(seed = 0) {
   const n = 2 + (seed % 2);
   let html = '';
   for (let i = 0; i < n; i++) {
-    const a = SAMPLE_AUTHORS[(seed + i) % SAMPLE_AUTHORS.length];
-    const t = SAMPLE_TEXTS[(seed + i) % SAMPLE_TEXTS.length];
+    const aKey = SAMPLE_AUTHORS_KEYS[(seed + i) % SAMPLE_AUTHORS_KEYS.length];
+    const tKey = SAMPLE_TEXTS_KEYS[(seed + i) % SAMPLE_TEXTS_KEYS.length];
     const time = SAMPLE_TIMES[i % SAMPLE_TIMES.length];
     html += `
       <div class="comment-item">
         <img src="imagenes/messi.jpeg" alt="Usuario" class="comment-avatar">
         <div class="comment-content">
           <div class="comment-header">
-            <span class="comment-author">${a}</span>
+            <span class="comment-author" data-i18n="${aKey}"></span>
             <span class="comment-time">${time}</span>
           </div>
-          <p class="comment-text">${t}</p>
+          <p class="comment-text" data-i18n="${tKey}"></p>
         </div>
       </div>
     `;
@@ -92,6 +91,32 @@ async function loadMundiales() {
   const res = await fetch('data/mundiales.json', { cache: 'no-store' });
   if (!res.ok) throw new Error('No se pudo cargar mundiales.json');
   return res.json();
+}
+
+// Genera estructura por defecto (grupos y fase final) cuando no hay datos del año
+function buildDefaultTournament(year){
+  const groupKeys = ['A','B','C','D','E','F'];
+  const grupos = groupKeys.reduce((acc,k)=>{
+    acc[k] = { tabla: [], partidos: [] };
+    return acc;
+  }, {});
+  const placeholder = { a: 'Por definir', b: 'Por definir', r: '-' };
+  const faseFinal = {
+    octavos: Array.from({length:8}, ()=> ({...placeholder})),
+    cuartos: Array.from({length:4}, ()=> ({...placeholder})),
+    semifinal: Array.from({length:2}, ()=> ({...placeholder})),
+    final: [ { ...placeholder } ]
+  };
+  return {
+    year,
+    host: '—',
+    dates: '',
+    teams: '',
+    image: '',
+    description: 'Información próximamente.',
+    grupos,
+    faseFinal
+  };
 }
 
 // ----- Banderas: utilitario para obtener la ruta del icono -----
@@ -176,32 +201,50 @@ function flagPathForTeam(name = ''){
   return file ? `imagenes/${file}` : '';
 }
 
+// Utility to re-apply i18n translations after dynamic content injection
+function reapplyI18n(){
+  if(window.i18nReapply){
+    window.i18nReapply();
+  }
+}
+
 // ----- Render header -----
 function renderHeader(data){
   const img = document.querySelector('.imagen-mundial');
   const titulo = document.getElementById('tituloMundial');
   const ul = document.querySelector('.datos-mundial');
   const intro = document.querySelector('.intro');
-  if (titulo) titulo.textContent = `Mundial ${data.year}`;
+  if (titulo){
+    if(data.year === 2022){
+      titulo.setAttribute('data-i18n','wcSolo.cardTitle2022');
+    }
+    titulo.textContent = `Mundial ${data.year}`;
+  }
   if (img && data.image) img.src = data.image;
   if (ul) {
     ul.innerHTML = '';
     const items = [
-      { k: 'Sede', v: data.host },
-      { k: 'Fechas', v: data.dates },
-      { k: 'Equipos', v: data.teams },
-      { k: 'Campeón', v: data.champion },
-      { k: 'Subcampeón', v: data.runnerUp },
-      { k: 'Goleador', v: data.topScorer },
+      { k: 'Sede', key: 'wcSolo.hostLabel', v: data.host, vKey: 'wcSolo.hostValue2022' },
+      { k: 'Fechas', key: 'wcSolo.datesLabel', v: data.dates },
+      { k: 'Equipos', key: 'wcSolo.teamsLabel', v: data.teams },
+      { k: 'Campeón', key: 'wcSolo.winnerLabel', v: data.champion, vKey: 'wcSolo.championValue2022' },
+      { k: 'Subcampeón', key: 'wcSolo.runnerUpLabel', v: data.runnerUp, vKey: 'wcSolo.runnerUpValue2022' },
+      { k: 'Goleador', key: 'wcSolo.scorerLabel', v: data.topScorer, vKey: 'wcSolo.scorerValue2022' },
     ];
     items.forEach(it => {
       if (it.v === undefined || it.v === null || it.v === '') return;
       const li = document.createElement('li');
-      li.innerHTML = `<strong>${it.k}:</strong> ${it.v}`;
+      const label = `<strong data-i18n="${it.key}">${it.k}:</strong>`;
+      const value = it.vKey ? `<span data-i18n="${it.vKey}">${it.v}</span>` : it.v;
+      li.innerHTML = `${label} ${value}`;
       ul.appendChild(li);
     });
   }
-  if (intro && data.description) intro.textContent = data.description;
+  if (intro && data.description){
+    if(data.year === 2022){ intro.setAttribute('data-i18n','wcSolo.summary2022'); }
+    intro.textContent = data.description;
+  }
+  reapplyI18n();
 }
 
 // ----- Render grupos (dinámico: A..H o A..F según data) -----
@@ -237,8 +280,14 @@ function renderGroupPanel(key, group, year){
       <table>
         <thead>
           <tr>
-            <th style="text-align:left;padding-left:14px">Equipo</th>
-            <th>PJ</th><th>G</th><th>E</th><th>P</th><th>GF</th><th>GC</th><th>Pts</th>
+            <th style="text-align:left;padding-left:14px" data-i18n="wcSolo.table.team">Equipo</th>
+            <th data-i18n="wcSolo.table.played">PJ</th>
+            <th data-i18n="wcSolo.table.won">G</th>
+            <th data-i18n="wcSolo.table.draw">E</th>
+            <th data-i18n="wcSolo.table.lost">P</th>
+            <th data-i18n="wcSolo.table.goalsFor">GF</th>
+            <th data-i18n="wcSolo.table.goalsAgainst">GC</th>
+            <th data-i18n="wcSolo.table.points">Pts</th>
           </tr>
         </thead>
         <tbody></tbody>
@@ -285,6 +334,7 @@ function renderGroups(grupos, year){
     btn.setAttribute('role','tab');
     btn.dataset.grupo = k;
     btn.setAttribute('aria-selected', idx === 0 ? 'true' : 'false');
+    btn.setAttribute('data-i18n', `wcSolo.group${k}`);
     btn.textContent = `Grupo ${k}`;
     btn.addEventListener('click', () => selectGroup(k));
     track && track.appendChild(btn);
@@ -295,6 +345,7 @@ function renderGroups(grupos, year){
   keys.forEach(k => renderGroupPanel(k, grupos[k], year));
   // seleccionar primero
   if (keys.length) selectGroup(keys[0]);
+  reapplyI18n();
 }
 
 // ----- Render Fase Final -----
@@ -317,6 +368,7 @@ function renderFaseFinal(data){
     stack.className = 'stack';
     const h = document.createElement('h5');
     h.className = 'round-title';
+    h.setAttribute('data-i18n', title); // relies on existing keys Octavos/Cuartos/Semifinal/Final
     h.textContent = title;
     stack.appendChild(h);
     lista.forEach(m => {
@@ -329,15 +381,16 @@ function renderFaseFinal(data){
       const imgB = fb ? `<img class="team-flag" src="${fb}" alt="${m.b || ''}" onerror="this.style.display='none'">` : '';
       a.innerHTML = `
         <div class="vs-row">
-          <div class="team-col"><span class="team">${m.a || '-'}</span>${imgA}</div>
-          <span class="vs">VS</span>
-          <div class="team-col right"><span class="team">${m.b || '-'}</span>${imgB}</div>
+          <div class="team-col"><span class="team">${m.a || '-'} </span>${imgA}</div>
+          <span class="vs" data-i18n="wcSolo.vs">VS</span>
+          <div class="team-col right"><span class="team">${m.b || '-'} </span>${imgB}</div>
         </div>
-        <div class="meta">Marcador: ${m.r || '-'}</div>`;
+        <div class="meta"><span data-i18n="wcSolo.scoreLabel">Marcador:</span> ${m.r || '-'} </div>`;
       stack.appendChild(a);
     });
     container.appendChild(stack);
   });
+  reapplyI18n();
 }
 
 // ----- Render Publicaciones -----
@@ -353,12 +406,13 @@ function crearCard(post) {
   const art = document.createElement('article');
   art.className = 'post-card';
   art.dataset.category = post.categoria;
+  const catKey = `wcSolo.posts.cat.${post.categoria}`;
   art.innerHTML = `
-    <div class="post-media"><img src="${post.img}" alt="${post.titulo}"></div>
+    <div class="post-media"><img src="${post.img}" alt="Post image"></div>
     <div class="post-body">
-      <h3 class="post-title">${post.titulo}</h3>
-      <div class="post-category"><span class="label">Categoría:</span> ${post.categoria}</div>
-      <p class="post-text">${post.texto}</p>
+      <h3 class="post-title" data-i18n="${post.tituloKey}"></h3>
+      <div class="post-category"><span class="label" data-i18n="wcSolo.posts.categoryLabel"></span> <span data-i18n="${catKey}"></span></div>
+      <p class="post-text" data-i18n="${post.textoKey}"></p>
       <div class="post-meta">
         <div class="meta-left">
           <button class="icon-btn like-btn" aria-pressed="false">❤ <span class="count">${post.likes}</span></button>
@@ -374,10 +428,10 @@ function crearCard(post) {
           ${sampleCommentsHTML(post.id)}
         </div>
         <div class="comment-form">
-          <img src="imagenes/Ronaldo_Brasil.png" alt="Tu foto" class="comment-avatar">
+          <img src="imagenes/Ronaldo_Brasil.png" alt="User photo" class="comment-avatar">
           <div class="comment-input-wrapper">
-            <textarea class="comment-input" placeholder="Escribe un comentario..." rows="2"></textarea>
-            <button class="btn-send-comment">Enviar</button>
+            <textarea class="comment-input" data-i18n-placeholder="wcSolo.posts.commentPlaceholder" placeholder="Escribe un comentario..." rows="2"></textarea>
+            <button class="btn-send-comment" data-i18n="wcSolo.posts.sendBtn"></button>
           </div>
         </div>
       </div>
@@ -403,6 +457,7 @@ function renderMore(initial = false) {
   visibleCount += slice.length;
   const hasMore = visibleCount < fuente.length;
   if (btnCargarMas) btnCargarMas.style.display = hasMore ? 'inline-flex' : 'none';
+  reapplyI18n();
 }
 
 filtro?.addEventListener('change', () => renderMore(true));
@@ -439,13 +494,20 @@ window.addEventListener('DOMContentLoaded', async () => {
     const y = getYearParam();
     const dataset = await loadMundiales();
     const data = dataset[String(y)];
-    if (!data) throw new Error('No hay datos para el año ' + y);
-    renderHeader(data);
-    renderGroups(data.grupos, y);
-    renderFaseFinal(data);
+    const toRender = (data && data.grupos) ? data : buildDefaultTournament(y);
+    renderHeader(toRender);
+    renderGroups(toRender.grupos, y);
+    renderFaseFinal(toRender);
   } catch (err) {
     console.warn('Fallo al cargar datos dinámicos:', err);
-    // Mantiene contenido estático si falla
+    // Fallback absoluto si incluso falla la carga
+    try{
+      const y = getYearParam();
+      const def = buildDefaultTournament(y);
+      renderHeader(def);
+      renderGroups(def.grupos, y);
+      renderFaseFinal(def);
+    }catch(e){ /* noop */ }
   }
 });
 

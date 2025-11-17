@@ -21,7 +21,7 @@
         </a>
 
         <!-- HAMBURGER (visible solo en pantallas pequeñas) -->
-        <button class="hamburger" aria-label="Abrir menú" data-i18n-aria-label="aria.openMenu" aria-expanded="false" aria-controls="headerMenu">
+        <button class="hamburger" aria-label="Abrir menú" data-i18n-aria-label="common.openMenu" aria-expanded="false" aria-controls="headerMenu">
             <span class="hamburger-box">
                 <span class="hamburger-inner"></span>
             </span>
@@ -50,8 +50,8 @@
 
         <div class="acciones">
             <!-- Botón de búsqueda -->
-        <button class="btn-icon" id="buscar-btn" title="Buscar" data-i18n-title="aria.search">
-            <img src="imagenes/lupa.png" alt="Buscar" data-i18n-alt="aria.search">
+        <button class="btn-icon" id="buscar-btn" title="Buscar" data-i18n-title="search.open">
+            <img src="imagenes/lupa.png" alt="Buscar" data-i18n-alt="search.open">
         </button>
 
 
@@ -60,12 +60,12 @@
         <!-- Panel de búsqueda -->
         <div id="panel-busqueda" class="panel-busqueda">
             <div class="busqueda-header">
-                <span data-i18n="search.title">¿Qué estás buscando?</span>
-                <button id="cerrar-busqueda" class="cerrar-btn">✖</button>
+                <span data-i18n="search.prompt">¿Qué estás buscando?</span>
+                <button id="cerrar-busqueda" class="cerrar-btn" aria-label="Cerrar" data-i18n-aria-label="common.close">✖</button>
             </div>
 
             <div class="contenedor-input">
-                <img src="imagenes/lupa.png" alt="Buscar" data-i18n-alt="aria.search" class="icono-lupa">
+                <img src="imagenes/lupa.png" alt="Buscar" data-i18n-alt="search.open" class="icono-lupa">
                 <input type="text" placeholder="Escribe aquí tu búsqueda..." data-i18n-placeholder="search.placeholder" id="input-busqueda">
             </div>
         </div>
@@ -77,16 +77,16 @@
 
                 <!-- Botón de idioma -->
         <div class="idioma-container">
-            <button class="btn-icon" id="idioma-btn" title="Idioma" data-i18n-title="nav.language">
-                <img src="imagenes/idioma.png" alt="Idioma" data-i18n-alt="aria.language">
+            <button class="btn-icon" id="idioma-btn" title="Idioma" data-i18n-title="mode.language">
+                <img src="imagenes/idioma.png" alt="Idioma" data-i18n-alt="mode.language">
             </button>
 
             <!-- Menú desplegable -->
             <div class="idioma-menu">
                 <ul>
-                    <li><a href="#">Español</a></li>
-                    <li><a href="#">Inglés</a></li>
-                    <li><a href="#">Francés</a></li>
+                    <li><a href="#" data-lang="es">Español</a></li>
+                    <li><a href="#" data-lang="en">Inglés</a></li>
+                    <li><a href="#" data-lang="fr">Francés</a></li>
                 </ul>
             </div>
         </div>
@@ -95,8 +95,8 @@
 
 
 
-        <button class="btn-icon" id="modo-btn" title="Modo claro/oscuro" data-i18n-title="mode.title">
-            <img id="modo-icon" src="imagenes/luna.png" alt="Modo claro/oscuro" data-i18n-alt="aria.lightDarkMode">
+        <button class="btn-icon" id="modo-btn" title="Modo claro/oscuro" data-i18n-title="mode.toggle">
+            <img id="modo-icon" src="imagenes/luna.png" alt="Modo claro/oscuro" data-i18n-alt="mode.toggle">
         </button>
 
 
@@ -202,9 +202,9 @@
                 <article class="post-card" data-id="1">
                     <div class="post-media"><img src="imagenes/noticia_1_img.jpg" alt="Gol inolvidable"></div>
                     <div class="post-body">
-                        <h3 class="post-title">Gol inolvidable</h3>
-                        <div class="post-category"><span class="label">Categoría:</span> Gol</div>
-                        <p class="post-text">Análisis del gol que cambió la historia del torneo y la táctica detrás del momento.</p>
+                        <h3 class="post-title" data-i18n="posts.gol.title">Gol inolvidable</h3>
+                        <div class="post-category"><span class="label" data-i18n="posts.category">Categoría:</span> <span data-i18n="cat.Gol">Gol</span></div>
+                        <p class="post-text" data-i18n="posts.gol.desc">Análisis del gol que cambió la historia del torneo y la táctica detrás del momento.</p>
                         <div class="post-meta">
                             <div class="meta-left">
                                 <button class="icon-btn like-btn" aria-pressed="false" data-count="10">❤ <span class="count">10</span></button>
@@ -267,9 +267,9 @@
                 <article class="post-card" data-id="2">
                     <div class="post-media"><img src="imagenes/noticia_1_img.jpg" alt="Resumen del partido"></div>
                     <div class="post-body">
-                        <h3 class="post-title">Resumen del partido</h3>
-                        <div class="post-category"><span class="label">Categoría:</span> Momento</div>
-                        <p class="post-text">Crónica y mejores momentos del último encuentro, con estadísticas y curiosidades.</p>
+                        <h3 class="post-title" data-i18n="posts.resumen.title">Resumen del partido</h3>
+                        <div class="post-category"><span class="label" data-i18n="posts.category">Categoría:</span> <span data-i18n="cat.Momento">Momento</span></div>
+                        <p class="post-text" data-i18n="posts.resumen.desc">Crónica y mejores momentos del último encuentro, con estadísticas y curiosidades.</p>
                         <div class="post-meta">
                             <div class="meta-left">
                                 <button class="icon-btn like-btn" aria-pressed="false" data-count="24">❤ <span class="count">24</span></button>
@@ -322,9 +322,9 @@
                 <article class="post-card" data-id="3" data-is-favorite="true">
                     <div class="post-media"><img src="imagenes/noticia_1_img.jpg" alt="Historia del Mundial"></div>
                     <div class="post-body">
-                        <h3 class="post-title">Historia del Mundial 1974</h3>
-                        <div class="post-category"><span class="label">Categoría:</span> Ganador</div>
-                        <p class="post-text">Un repaso por uno de los mundiales más emocionantes de la historia, con anécdotas y momentos inolvidables.</p>
+                        <h3 class="post-title" data-i18n="posts.historia.title">Historia del Mundial 1974</h3>
+                        <div class="post-category"><span class="label" data-i18n="posts.category">Categoría:</span> <span data-i18n="cat.Ganador">Ganador</span></div>
+                        <p class="post-text" data-i18n="posts.historia.desc">Un repaso por uno de los mundiales más emocionantes de la historia, con anécdotas y momentos inolvidables.</p>
                         <div class="post-meta">
                             <div class="meta-left">
                                 <button class="icon-btn like-btn liked" aria-pressed="true" data-count="45">❤ <span class="count">45</span></button>

@@ -10,34 +10,34 @@
 
   <header class="navbar">
     <a href="pagina.html" class="logo">
-      <img src="imagenes/logo_1.png" alt="logo" />
+      <img src="imagenes/logo_1.png" alt="logo" data-i18n-alt="nav.logo" />
       <span>Soy Mundialista</span>
     </a>
   </header>
 
   <main class="mundial-page container fase-final-page">
     <div style="display:flex;align-items:center;justify-content:space-between;margin:8px 0 16px">
-      <h1>Fase final</h1>
+      <h1 data-i18n="bracket.title">Fase final</h1>
       <div style="display:flex;gap:10px">
-        <a class="btn ir-fase-final" href="Mundial_solo.html">Volver a grupos</a>
+        <a class="btn ir-fase-final" href="Mundial_solo.html" data-i18n="bracket.backToGroups">Volver a grupos</a>
       </div>
     </div>
 
     <section class="fase-final" aria-labelledby="hFase">
-      <h2 id="hFase" style="margin-bottom:10px">Eliminación directa</h2>
-      <p class="intro">Selecciona un partido para ver estadísticas. Diseño inspirado en el bracket de referencia.</p>
+      <h2 id="hFase" style="margin-bottom:10px" data-i18n="bracket.directElimination">Eliminación directa</h2>
+      <p class="intro" data-i18n="bracket.intro">Selecciona un partido para ver estadísticas. Diseño inspirado en el bracket de referencia.</p>
       <div id="faseGrid" class="fase-grid"></div>
     </section>
 
     <!-- Modal reutilizado -->
     <div id="modalKO" class="modal oculto" aria-hidden="true" role="dialog" aria-modal="true">
       <div class="modal-dialog" role="document">
-        <button class="modal-close" data-close aria-label="Cerrar">✖</button>
+        <button class="modal-close" data-close aria-label="Cerrar" data-i18n-aria-label="common.close">✖</button>
         <div id="contenidoKO" class="estadisticas-partido"></div>
       </div>
     </div>
   </main>
-
+  <script src="javascript/i18n.js"></script>
   <script src="javascript/fase_final.js"></script>
 </body>
 </html>

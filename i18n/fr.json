@@ -1,0 +1,369 @@
+{
+  "lang": "fr",
+  "_textMap": {
+    "Mundiales": "Coupes du Monde",
+    "Publicaciones": "Publications",
+    "Leyendas": "Légendes",
+    "Partidos del Mundial": "Matchs de la Coupe du monde",
+    "Ver fase final": "Voir la phase finale",
+    "Cargar más": "Charger plus",
+    "Fase final": "Phase finale",
+    "Octavos": "Huitièmes",
+    "Cuartos": "Quarts",
+    "Semifinal": "Demi-finales",
+    "Final": "Finale",
+    "Estadísticas": "Statistiques",
+    "Estadísticas del equipo": "Statistiques de l'équipe",
+    "Volver": "Retour",
+    "Sede:": "Hôte :",
+    "Año:": "Année :",
+    "Buscar": "Rechercher",
+    "¿Qué estás buscando?": "Que recherchez-vous ?",
+    "Escribe aquí tu búsqueda...": "Tapez votre recherche ici...",
+    "Selecciona una sede": "Sélectionnez un hôte",
+    "Selecciona un año": "Sélectionnez une année",
+    "Elige una sede": "Choisissez un hôte",
+    "Elige un año": "Choisissez une année",
+    "mode.toggle": "Mode clair/sombre",
+    "Todas": "Toutes",
+    "Noticias": "Actualités",
+    "Curiosidades": "Anecdotes",
+    "nav.login": "Se connecter / S'inscrire",
+    "notifications.title": "Notifications",
+    "profilePage.posts": "Publications",
+    "profilePage.logout": "Se déconnecter",
+    "common.close": "Fermer",
+    "mode.language": "Langue",
+    "search.open": "Rechercher",
+    "search.search": "Rechercher",
+    "search.prompt": "Que recherchez-vous ?",
+    "search.placeholder": "Tapez votre recherche ici...",
+    "adminNav.pages": "Pages",
+    "adminNav.categories": "Catégories",
+    "adminNav.manage": "Gérer",
+    "admin.title": "Publications à vérifier",
+    "admin.filtersLabel": "Filtres des publications",
+    "admin.venue": "Hôte",
+    "admin.year": "Année",
+    "admin.search": "Rechercher",
+    "admin.viewMore": "Voir plus",
+    "admin.accept": "Accepter",
+    "admin.reject": "Rejeter",
+    "create.title": "Créer une publication",
+    "create.image": "Image",
+    "create.acceptedFormats": "Formats acceptés : JPG, PNG ou GIF. Taille recommandée < 2 Mo.",
+    "create.uploadImage": "Télécharger l'image",
+    "create.previewAlt": "Aperçu de l'image de la publication",
+    "create.postTitleLabel": "Titre de la publication",
+    "create.postTitlePlaceholder": "Ex. : Reprise de volée en pleine lucarne",
+    "create.descriptionLabel": "Description ou contenu",
+    "create.descriptionPlaceholder": "Écrivez les détails de la publication ici...",
+    "create.categoryLabel": "Catégorie",
+    "create.categorySelect": "Sélectionner une catégorie",
+    "create.markFeatured": "Marquer comme à la une",
+    "create.markTrending": "Marquer comme tendance",
+    "create.cancel": "Annuler",
+    "create.publish": "Publier",
+    "categories.title": "Catégories",
+    "categories.create": "Créer",
+    "categories.edit": "Éditer",
+    "categories.categoryName": "Nom de la catégorie",
+    "categories.nameRequired": "Le nom est obligatoire.",
+    "categories.toEditLabel": "Catégories",
+    "categories.select": "Sélectionner",
+    "categories.nameOld": "Ancien nom",
+    "categories.nameNew": "Nouveau nom",
+    "categories.nameNewRequired": "Le nouveau nom est obligatoire.",
+    "categories.startEdit": "Éditer",
+    "categories.accept": "Accepter",
+    "categories.cancel": "Annuler",
+    "cat.Gol": "But",
+    "cat.Atajada": "Arrêt",
+    "cat.Momento": "Moment",
+    "cat.Hinchada": "Supporters",
+    "cat.Ganador": "Vainqueur",
+    "cat.Foto": "Photo",
+    "cat.Sin categoria": "Sans catégorie",
+    "cat.Sin categoría": "Sans categoría",
+    "createPage.title": "Concevoir la page",
+    "createPage.formAria": "Formulaire pour concevoir la page",
+    "createPage.pageName": "Nom de la page",
+    "createPage.pageNamePlaceholder": "Ex : Coupe du Monde Qatar 2022",
+    "createPage.year": "Année",
+    "createPage.yearPlaceholder": "2024",
+    "createPage.image": "Image",
+    "createPage.imageSlot": "Image<br>(TÉLÉCHARGER CONTENU)",
+    "createPage.preview": "Aperçu",
+    "createPage.imageUpload": "Télécharger l'image",
+    "createPage.logo": "Logo",
+    "createPage.logoSlot": "Image<br>(TÉLÉCHARGER CONTENU)",
+    "createPage.previewLogo": "Aperçu du logo",
+    "createPage.logoUpload": "Télécharger l'image",
+    "createPage.description": "Description de la page",
+    "createPage.descriptionPlaceholder": "Écrivez une description détaillée...",
+    "createPage.delete": "Supprimer",
+    "createPage.create": "Créer la page",
+    "bracket.title": "Phase finale",
+    "bracket.backToGroups": "Retour aux groupes",
+    "bracket.directElimination": "Élimination directe",
+    "bracket.intro": "Sélectionnez un match pour voir les statistiques. Design inspiré du bracket de référence.",
+    "player.positionForward": "Attaquant",
+    "player.ageYears": "46 ans",
+    "player.bioTitle": "Biographie",
+    "player.bioContent": "Miroslav Klose est une légende du football allemand et le meilleur buteur de l'histoire des Coupes du Monde avec 16 buts. Né en Pologne et naturalisé allemand, il est devenu emblématique grâce à son instinct de buteur et ses célébrations en salto. Il a disputé quatre Coupes du Monde (2002, 2006, 2010, 2014), remportant le titre au Brésil 2014. Sa détermination, son humilité et son efficacité lui ont valu le respect mondial.",
+    "player.statsTitle": "Statistiques de carrière",
+    "player.stat.worldCupGoals": "Buts en Coupes du Monde",
+    "player.stat.nationalGoals": "Buts avec l'Allemagne",
+    "player.stat.internationalCaps": "Matchs internationaux",
+    "player.stat.worldCupsPlayed": "Coupes du Monde disputées",
+    "player.awardsTitle": "Récompenses et succès",
+    "player.award.worldCup": "Coupe du Monde",
+    "player.award.worldCupDesc": "Champion du Monde Brésil 2014 avec l'Allemagne",
+    "player.award.topScorer": "Meilleur buteur mondial",
+    "player.award.topScorerDesc": "16 buts en Coupe du Monde - Record historique",
+    "player.award.boot": "Soulier d'Or Coupe du Monde",
+    "player.award.bootDesc": "Meilleur buteur Allemagne 2006 (5 buts)",
+    "player.award.league": "Bundesliga",
+    "player.award.leagueDesc": "Double champion & meilleur buteur (2005-06)",
+    "legends.heroTitle": "Légendes du Football Mondial",
+    "legends.heroSubtitle": "Découvrez les meilleurs buteurs et passeurs de l'histoire",
+    "legends.searchLabel": "Rechercher joueur",
+    "legends.searchPlaceholder": "Exemple : Messi, Pelé, Maradona...",
+    "legends.searchButton": "Rechercher",
+    "legends.category.scorersTitle": "Meilleurs buteurs",
+    "legends.category.scorersDesc": "Joueurs avec le plus de buts en Coupe du Monde",
+    "legends.category.assistersTitle": "Meilleurs passeurs",
+    "legends.category.assistersDesc": "Joueurs avec le plus de passes décisives en Coupe du Monde",
+    "legends.viewProfile": "Voir profil",
+    "login.backTitle": "Retour",
+    "login.back": "Retour",
+    "login.brandSoy": "Soy",
+    "login.brandMundialista": "Mundialista",
+    "login.trophyAlt": "Trophée",
+    "login.signInTitle": "Se connecter",
+    "login.emailPlaceholder": "Email",
+    "login.passwordPlaceholder": "Mot de passe",
+    "login.forgot": "Mot de passe oublié",
+    "login.signInButton": "Connexion",
+    "login.continueGoogle": "Continuer avec Google",
+    "login.newToSm": "Nouveau sur SM ?",
+    "login.createYourAccount": "Créer votre compte",
+    "login.registerTitle": "Créer un compte",
+    "login.fullNameLabel": "Nom complet",
+    "login.fullNamePlaceholder": "Votre nom complet",
+    "login.birthdayLabel": "Date de naissance",
+    "login.profilePhotoLabel": "Photo de profil",
+    "login.genderLabel": "Genre",
+    "login.genderSelect": "Sélectionnez votre genre",
+    "login.genderMale": "Masculin",
+    "login.genderFemale": "Féminin",
+    "login.genderOther": "Autre",
+    "login.genderPreferNotSay": "Préférer ne pas dire",
+    "login.birthCountryLabel": "Pays de naissance",
+    "login.birthCountryPlaceholder": "Exemple : Mexique",
+    "login.nationalityLabel": "Nationalité",
+    "login.nationalityPlaceholder": "Exemple : Mexicaine",
+    "login.emailLabel": "Courriel",
+    "login.emailPlaceholder2": "vous@courriel.com",
+    "login.passwordLabel": "Mot de passe d'accès",
+    "login.passwordCreatePlaceholder": "Créer un mot de passe",
+    "login.registerButton": "S'inscrire",
+    "login.alreadyHaveAccount": "Vous avez déjà un compte ?",
+    "login.signInSwitch": "Se connecter",
+    "profilePage.pageTitle": "Mon compte",
+    "profilePage.edit": "Éditer",
+    "profilePage.myPosts": "Mes publications",
+    "profilePage.likes": "J'aime",
+    "profilePage.deleteAccount": "Supprimer le compte",
+    "profilePage.usernameLabel": "Nom d'utilisateur",
+    "profilePage.realName": "Nom réel",
+    "profilePage.age": "Âge",
+    "profilePage.gender": "Genre",
+    "profilePage.country": "Pays",
+    "profilePage.nationality": "Nationalité",
+    "profilePage.email": "Courriel",
+    "profilePage.password": "Mot de passe",
+    "profilePage.description": "Description",
+    "profilePage.postsTitle": "Mes Publications",
+    "profilePage.filterAll": "Toutes",
+    "profilePage.filterFav": "Favoris",
+    "profilePage.changePhoto": "Changer la photo",
+    "profilePage.photoActions": "Photo et actions",
+    "profilePage.userData": "Données utilisateur",
+    "profilePage.personalInfo": "Informations personnelles",
+    "nav.worldcups": "Coupes du Monde",
+    "nav.posts": "Publications",
+    "nav.legends": "Légendes",
+    "nav.profile": "Profil",
+    "nav.notifications": "Notifications",
+    "nav.myPosts": "Mes publications",
+    "nav.admin": "Admin",
+    "nav.logout": "Déconnexion",
+    "nav.language": "Langue",
+    "nav.logo": "logo",
+    "common.prev": "Précédent",
+    "common.next": "Suivant",
+    "common.send": "Envoyer",
+    "common.commentPlaceholder": "Écrire un commentaire...",
+    "common.name": "Nom",
+    "common.openMenu": "Ouvrir le menu",
+    "common.viewMore": "Voir plus",
+    "worldcup.mainTitle": "Coupe du Monde de la FIFA",
+    "worldcup.description1": "La Coupe du Monde de la FIFA, également connue sous le nom de Coupe du Monde de Football, Coupe du Monde ou simplement Mundial, est le principal tournoi international officiel de football masculin au niveau des équipes nationales dans le monde.",
+    "worldcup.description2": "Cet événement sportif se déroule tous les quatre ans depuis 1930, lorsqu'il s'appelait Championnat du Monde de Football, à l'exception de 1942 et 1946, années où il a été suspendu en raison du développement et des conséquences de la Seconde Guerre mondiale, respectivement. Il comporte deux étapes principales : un processus de qualification auquel participent plus de 200 équipes nationales et une phase finale organisée tous les quatre ans dans un lieu défini à l'avance, à laquelle participeront 48 équipes à partir de l'édition 2026 ; sur une période d'environ un mois.",
+    "worldcup.winnersTitle": "Sélections gagnantes",
+    "worldcup.sectionHistoryTitle": "Histoire",
+    "worldcup.history1": "Née en 1930 en Uruguay, la Coupe du Monde a évolué en format, en nombre de participants et en exigences pour les hôtes, ajoutant des qualifications continentales et des règlements et technologies modernes.",
+    "worldcup.history2": "Au fil des décennies, des rivalités emblématiques, des joueurs légendaires et des moments inoubliables ont façonné la culture du football, faisant du tournoi l'événement sportif le plus regardé au monde.",
+    "worldcup.sectionFormatTitle": "Format",
+    "worldcup.format1": "Le tournoi comprend une phase de groupes suivie d'éliminations directes. Dès 2026, le plateau s'élargit à 48 équipes, augmentant le nombre de matchs et la représentation mondiale.",
+    "worldcup.format2": "Chaque confédération (AFC, CAF, CONCACAF, CONMEBOL, OFC et UEFA) dispose de places attribuées. La FIFA met à jour périodiquement les systèmes de qualification et les calendriers pour équilibrer compétitivité et spectacle.",
+    "worldcup.sectionHostsTitle": "Pays hôtes",
+    "worldcup.hosts1": "La sélection des hôtes prend en compte l'infrastructure, les stades, le transport, l'hébergement et l'héritage. L'événement stimule l'investissement et les échanges culturels, marquant durablement les villes hôtes.",
+    "worldcup.sectionRecordsTitle": "Records & Légendes",
+    "worldcup.records1": "Le Brésil détient le plus de titres ; Miroslav Klose possède le record de buts en Coupe du Monde. Des icônes comme Pelé, Maradona, Zidane et Messi ont marqué des époques par leurs performances mémorables.",
+    "worldcup.sectionNextTitle": "Prochaine édition",
+    "worldcup.next1": "En 2026, le Canada, le Mexique et les États-Unis coorganiseront la première Coupe du Monde à 48 équipes, avec un accent sur la durabilité et l'expérience des supporters.",
+    "news.worldcup2026Title": "Coupe du Monde 2026 : Tout proche",
+    "news.worldcup2026ImgAlt": "Calendrier et sites de la Coupe du Monde 2026 au Canada, Mexique et États-Unis",
+    "news.worldcup2026.p1": "La Coupe du Monde 2026 sera la première avec 48 équipes et 104 matchs sur trois pays.",
+    "news.worldcup2026.p2": "Les villes hôtes préparent la logistique pour accueillir des milliers de supporters.",
+    "news.worldcup2026.p3": "Phase de groupes et éliminations dans des stades emblématiques alors que l'attente grandit.",
+    "news.worldcup2026.p4": "Accent sur la durabilité et l'expérience fan : mobilité, connectivité et services.",
+    "news.worldcup2026.p5": "Des activations culturelles et technologiques sont promises autour des sites pour une fête totale.",
+    "news.latestTitle": "À la une",
+    "news.side1.title": "Déception",
+    "news.side1.desc": "Mbappé, Soulier d'Or du mondial",
+    "news.side1.imgAlt": "Actualité sur le Soulier d'Or de Mbappé",
+    "news.side2.title": "ARGENTINE MVP !",
+    "news.side2.desc": "Les meilleurs joueurs de Qatar 2022",
+    "news.side2.imgAlt": "Actualité sur les meilleurs joueurs de Qatar 2022",
+    "pub.trendingTitle": "Tendances",
+    "pub.trendingSubtitle": "Publications les plus aimées du moment",
+    "pub.loadMore": "Charger plus",
+    "pub.allPostsTitle": "Toutes les publications",
+    "pub.createPost": "Créer une publication",
+    "footer.copyright": "Copyright © 2025, Soy Mundialista"
+    ,"posts.messi.title": "Superbe but de Messi"
+    ,"posts.messi.desc": "Finition magistrale dans l'angle en quarts de finale. Technique et sang-froid."
+    ,"posts.dibu.title": "Arrêt clé de Dibu"
+    ,"posts.dibu.desc": "Un arrêt qui a changé l'histoire à la 120e minute."
+    ,"posts.abrazo.title": "Étreinte de l'équipe"
+    ,"posts.abrazo.desc": "Un instant éternel : union et engagement total dans la célébration."
+    ,"posts.hinchada.title": "Supporters incessants"
+    ,"posts.hinchada.desc": "Chants qui donnent la chair de poule pendant 90 minutes."
+    ,"posts.vuelta.title": "Tour d'honneur"
+    ,"posts.vuelta.desc": "Le moment rêvé par des générations : la troisième étoile."
+    ,"posts.foto.title": "Photo iconique"
+    ,"posts.foto.desc": "Une image qui dit tout : épopée et émotion pure."
+    ,"posts.charla.title": "Consignes tactiques de l'entraîneur"
+    ,"posts.charla.desc": "Clés tactiques qui ont inversé le résultat en quelques secondes."
+    ,"posts.tiro.title": "Coup franc létal"
+    ,"posts.tiro.desc": "Exécution parfaite par-dessus le mur dans la lucarne."
+    ,"posts.chilena.title": "Retourné acrobatique spectaculaire"
+    ,"posts.chilena.desc": "Acrobatie et précision pour ouvrir le score."
+    ,"posts.mano.title": "Parade main changée salvatrice"
+    ,"posts.mano.desc": "Réflexes félins vers l'angle supérieur."
+    ,"posts.aliento.title": "Dernier souffle"
+    ,"posts.aliento.desc": "Quand le cœur pousse plus que les jambes."
+    ,"posts.fiesta.title": "Fête dans les tribunes"
+    ,"posts.fiesta.desc": "Couleurs, chants et passion contagieuse."
+    ,"posts.campeon.title": "Champion mérité"
+    ,"posts.campeon.desc": "Travail, talent et foi pour atteindre la gloire."
+    ,"posts.retrato.title": "Portrait du héros"
+    ,"posts.retrato.desc": "Le regard qui dit tout après le coup de sifflet final."
+    ,"posts.detras.title": "Coulisses"
+    ,"posts.detras.desc": "Histoires qui ne passent pas à la télé mais restent à jamais."
+    ,"posts.contra.title": "Contre-attaque létale"
+    ,"posts.contra.desc": "Vitesse et précision pour sceller le match."
+    ,"posts.seguridad.title": "Sécurité aérienne"
+    ,"posts.seguridad.desc": "Sortie de poings qui a évité l'égalisation dans le temps additionnel."
+    ,"posts.debut.title": "Début rêvé"
+    ,"posts.debut.desc": "Premier match et but : une nuit inoubliable."
+    ,"posts.bandera.title": "Drapeau géant"
+    ,"posts.bandera.desc": "Symbole d'unité et de fierté à chaque match."
+    ,"posts.gol.title": "But inoubliable"
+    ,"posts.gol.desc": "Analyse du but qui a changé l'histoire du tournoi et la tactique derrière ce moment."
+    ,"posts.resumen.title": "Résumé du match"
+    ,"posts.resumen.desc": "Chronique et meilleurs moments de la dernière rencontre, avec statistiques et anecdotes."
+    ,"posts.historia.title": "Histoire de la Coupe du Monde 1974"
+    ,"posts.historia.desc": "Un retour sur l'une des Coupes du Monde les plus palpitantes de l'histoire, avec anecdotes et moments inoubliables."
+    ,"posts.category": "Catégorie :"
+    ,"wcSolo.cardTitle2022": "Coupe du Monde 2022"
+    ,"wcSolo.hostLabel": "Hôte :"
+    ,"wcSolo.datesLabel": "Dates :"
+    ,"wcSolo.teamsLabel": "Équipes :"
+    ,"wcSolo.winnerLabel": "Champion :"
+    ,"wcSolo.runnerUpLabel": "Vice-champion :"
+    ,"wcSolo.scorerLabel": "Meilleur buteur :"
+    ,"wcSolo.hostValue2022": "Qatar"
+    ,"wcSolo.championValue2022": "Argentine"
+    ,"wcSolo.runnerUpValue2022": "France"
+    ,"wcSolo.scorerValue2022": "Kylian Mbappé (8)"
+    ,"wcSolo.summary2022": "Qatar 2022 a été la première Coupe du Monde au Moyen-Orient et la dernière avec 32 équipes. Un tournoi inoubliable avec une finale épique entre l’Argentine et la France."
+    ,"wcSolo.scoreLabel": "Score :"
+    ,"wcSolo.vs": "VS"
+    ,"wcSolo.groupA": "Groupe A"
+    ,"wcSolo.groupB": "Groupe B"
+    ,"wcSolo.groupC": "Groupe C"
+    ,"wcSolo.groupD": "Groupe D"
+    ,"wcSolo.groupE": "Groupe E"
+    ,"wcSolo.groupF": "Groupe F"
+    ,"wcSolo.groupG": "Groupe G"
+    ,"wcSolo.groupH": "Groupe H"
+    ,"wcSolo.table.team": "Équipe"
+    ,"wcSolo.table.played": "MJ"
+    ,"wcSolo.table.won": "V"
+    ,"wcSolo.table.draw": "N"
+    ,"wcSolo.table.lost": "D"
+    ,"wcSolo.table.goalsFor": "BP"
+    ,"wcSolo.table.goalsAgainst": "BC"
+    ,"wcSolo.table.points": "Pts"
+    ,"wcSolo.posts.title1": "But inoubliable"
+    ,"wcSolo.posts.title2": "Résumé du match"
+    ,"wcSolo.posts.title3": "Curiosités du tournoi"
+    ,"wcSolo.posts.title4": "Meilleures statistiques"
+    ,"wcSolo.posts.title5": "Chronique de demi-finale"
+    ,"wcSolo.posts.title6": "Joueur du match"
+    ,"wcSolo.posts.desc": "Brève description de la publication avec des détails, une analyse ou une curiosité intéressante sur la Coupe du Monde."
+    ,"wcSolo.posts.categoryLabel": "Catégorie :"
+    ,"wcSolo.posts.commentPlaceholder": "Écrire un commentaire..."
+    ,"wcSolo.posts.sendBtn": "Envoyer"
+    ,"wcSolo.posts.cat.noticias": "actualités"
+    ,"wcSolo.posts.cat.curiosidades": "curiosités"
+    ,"wcSolo.posts.cat.estadisticas": "statistiques"
+    ,"wcSolo.posts.comments.author1": "@maria_gomez"
+    ,"wcSolo.posts.comments.author2": "@carlos_futbol"
+    ,"wcSolo.posts.comments.author3": "@ana_deportes"
+    ,"wcSolo.posts.comments.author4": "@pedro_analyst"
+    ,"wcSolo.posts.comments.author5": "@futbol_lover"
+    ,"wcSolo.posts.comments.author6": "@historia_futbol"
+    ,"wcSolo.posts.comments.text1": "Incroyable analyse ! Ce but était historique."
+    ,"wcSolo.posts.comments.text2": "La tactique qu'ils ont utilisée était parfaite, très bonne explication."
+    ,"wcSolo.posts.comments.text3": "Excellent résumé, très complet avec les statistiques."
+    ,"wcSolo.posts.comments.text4": "J'ai adoré les curiosités que vous avez partagées 👏"
+    ,"wcSolo.posts.comments.text5": "Ce moment a complètement changé le match 🔥"
+    ,"wcSolo.posts.comments.text6": "Les anecdotes que vous avez partagées sont incroyables, je ne les connaissais pas."
+  },
+  "filters": {
+    "all": "Toutes",
+    "news": "Actualités",
+    "funFacts": "Anecdotes",
+    "stats": "Statistiques"
+  },
+  "statsPage": {
+    "back": "← Retour",
+    "tabStats": "Statistiques",
+    "teamStats": "Statistiques de l'équipe",
+    "shots": "Tirs",
+    "shotsOnTarget": "Tirs cadrés",
+    "possession": "Possession",
+    "passes": "Passes",
+    "passAccuracy": "Précision des passes",
+    "fouls": "Fautes",
+    "yellowCards": "Cartons jaunes",
+    "redCards": "Cartons rouges",
+    "offsides": "Hors-jeu",
+    "corners": "Corners"
+  }
+}

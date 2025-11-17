@@ -32,18 +32,18 @@
             <ul class="header-menu" id="header-menu">
                 <li class="submenu">
                     <a class="menu-item" href="Mundial_main.html">
-                        <span class="arrow" style="opacity:0;">&#9662;</span>Mundiales
+                        <span class="arrow" style="opacity:0;">&#9662;</span><span data-i18n="Mundiales">Mundiales</span>
                     </a>
                     
                 </li>
                 <li class="submenu">
                     <a class="menu-item" href="publicaciones_main.html">
-                        <span class="arrow" style="opacity:0;">&#9662;</span>Publicaciones
+                        <span class="arrow" style="opacity:0;">&#9662;</span><span data-i18n="Publicaciones">Publicaciones</span>
                     </a>
                 </li>
                 <li class="submenu" >
                     <a class="menu-item" href="leyendas.html">
-                        <span class="arrow" style="opacity:0;">&#9662;</span>Leyendas
+                        <span class="arrow" style="opacity:0;">&#9662;</span><span data-i18n="Leyendas">Leyendas</span>
                     </a>
                 </li>
             </ul>
@@ -51,8 +51,8 @@
 
         <div class="acciones">
             <!-- Botón de búsqueda -->
-        <button class="btn-icon" id="buscar-btn" title="Buscar">
-            <img src="imagenes/lupa.png" alt="Buscar">
+        <button class="btn-icon" id="buscar-btn" title="Buscar" data-i18n-title="search.open">
+            <img src="imagenes/lupa.png" alt="Buscar" data-i18n-alt="search.search">
         </button>
 
 
@@ -61,13 +61,13 @@
         <!-- Panel de búsqueda -->
         <div id="panel-busqueda" class="panel-busqueda">
             <div class="busqueda-header">
-                <span>¿Qué estás buscando?</span>
-                <button id="cerrar-busqueda" class="cerrar-btn">✖</button>
+                <span data-i18n="search.prompt">¿Qué estás buscando?</span>
+                <button id="cerrar-busqueda" class="cerrar-btn" aria-label="Cerrar" data-i18n-aria-label="common.close">✖</button>
             </div>
 
             <div class="contenedor-input">
-                <img src="imagenes/lupa.png" alt="Buscar" class="icono-lupa">
-                <input type="text" placeholder="Escribe aquí tu búsqueda..." id="input-busqueda">
+                <img src="imagenes/lupa.png" alt="Buscar" class="icono-lupa" data-i18n-alt="search.search">
+                <input type="text" placeholder="Escribe aquí tu búsqueda..." id="input-busqueda" data-i18n-placeholder="search.placeholder">
             </div>
         </div>
 
@@ -78,16 +78,16 @@
 
                 <!-- Botón de idioma -->
         <div class="idioma-container">
-            <button class="btn-icon" id="idioma-btn" title="Idioma">
-                <img src="imagenes/idioma.png" alt="Idioma">
+            <button class="btn-icon" id="idioma-btn" title="Idioma" data-i18n-title="mode.language">
+                <img src="imagenes/idioma.png" alt="Idioma" data-i18n-alt="mode.language">
             </button>
 
             <!-- Menú desplegable -->
             <div class="idioma-menu">
                 <ul>
-                    <li><a href="#">Español</a></li>
-                    <li><a href="#">Inglés</a></li>
-                    <li><a href="#">Francés</a></li>
+                    <li><a href="#" data-lang="es">Español</a></li>
+                    <li><a href="#" data-lang="en">Inglés</a></li>
+                    <li><a href="#" data-lang="fr">Francés</a></li>
                 </ul>
             </div>
         </div>
@@ -96,13 +96,13 @@
 
 
 
-        <button class="btn-icon" id="modo-btn" title="Modo claro/oscuro">
-            <img id="modo-icon" src="imagenes/luna.png" alt="Modo claro/oscuro">
+        <button class="btn-icon" id="modo-btn" title="Modo claro/oscuro" data-i18n-title="mode.toggle">
+            <img id="modo-icon" src="imagenes/luna.png" alt="Modo claro/oscuro" data-i18n-alt="mode.toggle">
         </button>
 
 
 
-            <a href="login.html" class="login">Inicio sesión /Registrarse</a>
+            <a href="login.html" class="login" data-i18n="nav.login">Inicio sesión /Registrarse</a>
             
             <div class="perfil-container">
                 <img src="imagenes/imagen_perfil.png" alt="icono perfil" class="perfil-icon">
@@ -132,7 +132,7 @@
 	<!-- MAIN CONTENT -->
 	<main class="crear-page crear-publicacion">
 		<div class="container">
-			<h1 class="page-title">Crear publicación</h1>
+            <h1 class="page-title" data-i18n="create.title">Crear publicación</h1>
 
 			<!-- Formulario: todos los textos/labels en el HTML -->
 			<form class="crear-form form-publicacion" id="crearPublicacionForm" aria-label="Formulario para crear una publicación" novalidate>
@@ -140,18 +140,18 @@
 					<!-- COLUMNA IZQUIERDA: Imagen -->
 					<div class="form-column left-column">
 						<div class="form-group upload-group">
-							<label for="imagenPublicacion">Imagen</label>
+                            <label for="imagenPublicacion" data-i18n="create.image">Imagen</label>
 							<!-- Área de carga con vista previa -->
 							<div class="upload-area" id="uploadAreaPublicacion">
-								<div class="upload-placeholder">
+                                <div class="upload-placeholder">
 									<span class="upload-icon">📷</span>
-									<p>Imagen<br>(CARGAR CONTENIDO)</p>
+                                    <p data-i18n="create.image">Imagen</p>
 								</div>
-								<img id="previewPublicacion" class="upload-preview" alt="Vista previa de la imagen de la publicación">
+                                <img id="previewPublicacion" class="upload-preview" alt="Vista previa de la imagen de la publicación" data-i18n-alt="create.previewAlt">
 							</div>
-							<input type="file" id="imagenPublicacion" name="imagenPublicacion" accept="image/*" class="file-input" aria-describedby="imagenHelp">
-							<small id="imagenHelp" class="help-text">Formatos aceptados: JPG, PNG o GIF. Peso recomendado &lt; 2MB.</small>
-							<button type="button" class="btn-upload" id="btnUploadPublicacion">Cargar imagen</button>
+                            <input type="file" id="imagenPublicacion" name="imagenPublicacion" accept="image/*" class="file-input" aria-describedby="imagenHelp">
+                            <small id="imagenHelp" class="help-text" data-i18n="create.acceptedFormats">Formatos aceptados: JPG, PNG o GIF. Peso recomendado &lt; 2MB.</small>
+                            <button type="button" class="btn-upload" id="btnUploadPublicacion" data-i18n="create.uploadImage">Cargar imagen</button>
 						</div>
 					</div>
 
@@ -159,47 +159,47 @@
 					<div class="form-column right-column">
 						<!-- Título de la publicación -->
 						<div class="form-group campo">
-							<label for="titulo">Título de la publicación</label>
-							<input type="text" id="titulo" name="titulo" placeholder="Ej: Golazo de volea al ángulo" required>
+                            <label for="titulo" data-i18n="create.postTitleLabel">Título de la publicación</label>
+                            <input type="text" id="titulo" name="titulo" placeholder="Ej: Golazo de volea al ángulo" data-i18n-placeholder="create.postTitlePlaceholder" required>
 						</div>
 
 						<!-- Descripción / Contenido -->
 						<div class="form-group campo">
-							<label for="contenido">Descripción o contenido</label>
-							<textarea id="contenido" name="contenido" rows="7" placeholder="Escribe aquí los detalles de la publicación..." required></textarea>
+                            <label for="contenido" data-i18n="create.descriptionLabel">Descripción o contenido</label>
+                            <textarea id="contenido" name="contenido" rows="7" placeholder="Escribe aquí los detalles de la publicación..." data-i18n-placeholder="create.descriptionPlaceholder" required></textarea>
 						</div>
 
 						<!-- Categoría -->
 						<div class="form-group campo">
-							<label for="categoria">Categoría</label>
+                            <label for="categoria" data-i18n="create.categoryLabel">Categoría</label>
 							<select id="categoria" name="categoria" required>
-								<option value="" selected>Seleccionar categoría</option>
-								<option value="Gol">Gol</option>
-								<option value="Atajada">Atajada</option>
-								<option value="Momento">Momento</option>
-								<option value="Hinchada">Hinchada</option>
-								<option value="Ganador">Ganador</option>
-								<option value="Foto">Foto</option>
-								<option value="Sin categoría">Sin categoría</option>
+                                <option value="" selected data-i18n="create.categorySelect">Seleccionar categoría</option>
+                                <option value="Gol" data-i18n="cat.Gol">Gol</option>
+                                <option value="Atajada" data-i18n="cat.Atajada">Atajada</option>
+                                <option value="Momento" data-i18n="cat.Momento">Momento</option>
+                                <option value="Hinchada" data-i18n="cat.Hinchada">Hinchada</option>
+                                <option value="Ganador" data-i18n="cat.Ganador">Ganador</option>
+                                <option value="Foto" data-i18n="cat.Foto">Foto</option>
+                                <option value="Sin categoría" data-i18n="cat.Sin categoría">Sin categoría</option>
 							</select>
 						</div>
 
 						<!-- Checks: destacada / tendencia -->
 						<div class="form-group checkbox-group">
 							<label class="checkbox-item">
-								<input type="checkbox" id="destacada" name="destacada">
-								<span>Marcar como destacada</span>
+                                <input type="checkbox" id="destacada" name="destacada">
+                                <span data-i18n="create.markFeatured">Marcar como destacada</span>
 							</label>
 							<label class="checkbox-item">
-								<input type="checkbox" id="tendencia" name="tendencia">
-								<span>Marcar como tendencia</span>
+                                <input type="checkbox" id="tendencia" name="tendencia">
+                                <span data-i18n="create.markTrending">Marcar como tendencia</span>
 							</label>
 						</div>
 
 						<!-- Botones de acción -->
 						<div class="form-actions">
-							<button type="button" class="btn btn-secondary btn-cancelar" id="btnCancelar">Cancelar</button>
-							<button type="submit" class="btn btn-primary btn-publicar" id="btnPublicar">Publicar</button>
+                            <button type="button" class="btn btn-secondary btn-cancelar" id="btnCancelar" data-i18n="create.cancel">Cancelar</button>
+                            <button type="submit" class="btn btn-primary btn-publicar" id="btnPublicar" data-i18n="create.publish">Publicar</button>
 						</div>
 					</div>
 				</div>
@@ -212,7 +212,8 @@
 	</footer>
 
 	<!-- Scripts del proyecto -->
-	<script src="javascript/script.js"></script>
+    <script src="javascript/i18n.js"></script>
+    <script src="javascript/script.js"></script>
 	<!-- Lógica específica de esta pantalla: vista previa, validación y navegación -->
 	<script src="javascript/crear_publicacion.js"></script>
 	<script src="javascript/script_barra.js"></script>

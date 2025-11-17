@@ -80,9 +80,9 @@
             <!-- Menú desplegable -->
             <div class="idioma-menu">
                 <ul>
-                    <li><a href="#">Español</a></li>
-                    <li><a href="#">Inglés</a></li>
-                    <li><a href="#">Francés</a></li>
+                    <li><a href="#" data-lang="es">Español</a></li>
+                    <li><a href="#" data-lang="en">Inglés</a></li>
+                    <li><a href="#" data-lang="fr">Francés</a></li>
                 </ul>
             </div>
         </div>
@@ -123,8 +123,8 @@
     <!-- HERO SECTION -->
     <section class="hero-leyendas">
         <div class="hero-content">
-            <h1 class="hero-title">Leyendas del Fútbol Mundial</h1>
-            <p class="hero-subtitle">Descubre a los máximos goleadores y asistentes de la historia</p>
+            <h1 class="hero-title" data-i18n="legends.heroTitle">Leyendas del Fútbol Mundial</h1>
+            <p class="hero-subtitle" data-i18n="legends.heroSubtitle">Descubre a los máximos goleadores y asistentes de la historia</p>
         </div>
     </section>
 
@@ -132,7 +132,7 @@
     <section class="search-section">
         <div class="container">
             <div class="search-card">
-                <label for="buscador-jugador" class="search-label">
+                <label for="buscador-jugador" class="search-label" data-i18n="legends.searchLabel">
                     <span class="search-icon">🔍</span>
                     Buscar jugador
                 </label>
@@ -141,9 +141,9 @@
                         type="text" 
                         id="buscador-jugador" 
                         class="search-input"
-                        placeholder="Ejemplo: Messi, Pelé, Maradona..."
+                        placeholder="Ejemplo: Messi, Pelé, Maradona..." data-i18n-placeholder="legends.searchPlaceholder"
                         aria-label="Buscar jugador">
-                    <button id="buscar-leyenda" class="search-btn">
+                    <button id="buscar-leyenda" class="search-btn" data-i18n="legends.searchButton">
                         <span>Buscar</span>
                         <span class="btn-arrow">→</span>
                     </button>
@@ -160,8 +160,8 @@
                 <header class="categoria-header">
                     <div class="categoria-icon">⚽</div>
                     <div>
-                        <h2 class="titulo-categoria">Máximos Goleadores</h2>
-                        <p class="categoria-desc">Los jugadores con más goles en la historia de los mundiales</p>
+                        <h2 class="titulo-categoria" data-i18n="legends.category.scorersTitle">Máximos Goleadores</h2>
+                        <p class="categoria-desc" data-i18n="legends.category.scorersDesc">Los jugadores con más goles en la historia de los mundiales</p>
                     </div>
                 </header>
                 
@@ -180,7 +180,7 @@
                                 <span class="player-stats">15 goles</span>
                             </div>
                             <div class="card-overlay">
-                                <span class="overlay-text">Ver perfil</span>
+                                <span class="overlay-text" data-i18n="legends.viewProfile">Ver perfil</span>
                             </div>
                         </a>
 
@@ -197,7 +197,7 @@
                                 <span class="player-stats">16 goles</span>
                             </div>
                             <div class="card-overlay">
-                                <span class="overlay-text">Ver perfil</span>
+                                <span class="overlay-text" data-i18n="legends.viewProfile">Ver perfil</span>
                             </div>
                         </a>
 
@@ -214,7 +214,7 @@
                                 <span class="player-stats">14 goles</span>
                             </div>
                             <div class="card-overlay">
-                                <span class="overlay-text">Ver perfil</span>
+                                <span class="overlay-text" data-i18n="legends.viewProfile">Ver perfil</span>
                             </div>
                         </a>
                     </div>
@@ -226,8 +226,8 @@
                 <header class="categoria-header">
                     <div class="categoria-icon">🎯</div>
                     <div>
-                        <h2 class="titulo-categoria">Máximos Asistentes</h2>
-                        <p class="categoria-desc">Los jugadores con más asistencias en copas del mundo</p>
+                        <h2 class="titulo-categoria" data-i18n="legends.category.assistersTitle">Máximos Asistentes</h2>
+                        <p class="categoria-desc" data-i18n="legends.category.assistersDesc">Los jugadores con más asistencias en copas del mundo</p>
                     </div>
                 </header>
                 
@@ -246,7 +246,7 @@
                                 <span class="player-stats">8 asistencias</span>
                             </div>
                             <div class="card-overlay">
-                                <span class="overlay-text">Ver perfil</span>
+                                <span class="overlay-text" data-i18n="legends.viewProfile">Ver perfil</span>
                             </div>
                         </a>
 
@@ -263,7 +263,7 @@
                                 <span class="player-stats">10 asistencias</span>
                             </div>
                             <div class="card-overlay">
-                                <span class="overlay-text">Ver perfil</span>
+                                <span class="overlay-text" data-i18n="legends.viewProfile">Ver perfil</span>
                             </div>
                         </a>
 
@@ -280,7 +280,7 @@
                                 <span class="player-stats">8 asistencias</span>
                             </div>
                             <div class="card-overlay">
-                                <span class="overlay-text">Ver perfil</span>
+                                <span class="overlay-text" data-i18n="legends.viewProfile">Ver perfil</span>
                             </div>
                         </a>
                     </div>
@@ -293,6 +293,7 @@
         <p>Copyright &copy; 2025, Soy Mundialista</p>
     </footer>
 
+    <script src="javascript/i18n.js"></script>
     <script src="javascript/script.js"></script>
     <script src="javascript/leyendas.js"></script>
     <script src="javascript/script_barra.js"></script>

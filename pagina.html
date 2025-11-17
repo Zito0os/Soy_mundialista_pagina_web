@@ -10,12 +10,12 @@
 <body>
     <header class="navbar">
         <a href="pagina.html" class="logo">
-            <img src="imagenes/logo_1.png" alt="logo">
+            <img src="imagenes/logo_1.png" alt="logo" data-i18n-alt="nav.logo">
             <span>Soy Mundialista</span>
         </a>
 
         <!-- HAMBURGER (visible solo en pantallas pequeñas) -->
-        <button class="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="header-menu">
+        <button class="hamburger" aria-label="Abrir menú" data-i18n-aria-label="common.openMenu" aria-expanded="false" aria-controls="header-menu">
             <span class="hamburger-box">
                 <span class="hamburger-inner"></span>
             </span>
@@ -26,18 +26,17 @@
             <ul class="header-menu" id="header-menu">
                 <li class="submenu">
                     <a class="menu-item" href="Mundial_main.html">
-                        <span class="arrow" style="opacity:0;">&#9662;</span><span>Mundiales</span>
+                        <span class="arrow" style="opacity:0;">&#9662;</span><span data-i18n="nav.worldcups">Mundiales</span>
                     </a>
-                    
                 </li>
                 <li class="submenu">
                     <a class="menu-item" href="publicaciones_main.html">
-                        <span class="arrow" style="opacity:0;">&#9662;</span><span>Publicaciones</span>
+                        <span class="arrow" style="opacity:0;">&#9662;</span><span data-i18n="nav.posts">Publicaciones</span>
                     </a>
                 </li>
                 <li class="submenu" >
                     <a class="menu-item" href="leyendas.html">
-                        <span class="arrow" style="opacity:0;">&#9662;</span><span>Leyendas</span>
+                        <span class="arrow" style="opacity:0;">&#9662;</span><span data-i18n="nav.legends">Leyendas</span>
                     </a>
                 </li>
             </ul>
@@ -45,8 +44,8 @@
 
         <div class="acciones">
             <!-- Botón de búsqueda -->
-        <button class="btn-icon" id="buscar-btn" title="Buscar">
-            <img src="imagenes/lupa.png" alt="Buscar">
+        <button class="btn-icon" id="buscar-btn" title="Buscar" data-i18n-title="search.open">
+            <img src="imagenes/lupa.png" alt="Buscar" data-i18n-alt="search.open">
         </button>
 
 
@@ -55,13 +54,13 @@
         <!-- Panel de búsqueda -->
         <div id="panel-busqueda" class="panel-busqueda">
             <div class="busqueda-header">
-                <span>¿Qué estás buscando?</span>
-                <button id="cerrar-busqueda" class="cerrar-btn">✖</button>
+                <span data-i18n="search.prompt">¿Qué estás buscando?</span>
+                <button id="cerrar-busqueda" class="cerrar-btn" aria-label="Cerrar" data-i18n-aria-label="common.close">✖</button>
             </div>
 
             <div class="contenedor-input">
-                <img src="imagenes/lupa.png" alt="Buscar" class="icono-lupa">
-                <input type="text" placeholder="Escribe aquí tu búsqueda..." id="input-busqueda">
+                <img src="imagenes/lupa.png" alt="Buscar" class="icono-lupa" data-i18n-alt="search.open">
+                <input type="text" placeholder="Escribe aquí tu búsqueda..." data-i18n-placeholder="search.placeholder" id="input-busqueda">
             </div>
         </div>
 
@@ -72,16 +71,16 @@
 
                 <!-- Botón de idioma -->
         <div class="idioma-container">
-            <button class="btn-icon" id="idioma-btn" title="Idioma">
-                <img src="imagenes/idioma.png" alt="Idioma">
+            <button class="btn-icon" id="idioma-btn" title="Idioma" data-i18n-title="mode.language">
+                <img src="imagenes/idioma.png" alt="Idioma" data-i18n-alt="mode.language">
             </button>
 
             <!-- Menú desplegable -->
             <div class="idioma-menu">
                 <ul>
-                    <li><a href="#">Español</a></li>
-                    <li><a href="#">Inglés</a></li>
-                    <li><a href="#">Francés</a></li>
+                    <li><a href="#" data-lang="es">Español</a></li>
+                    <li><a href="#" data-lang="en">Inglés</a></li>
+                    <li><a href="#" data-lang="fr">Francés</a></li>
                 </ul>
             </div>
         </div>
@@ -90,13 +89,13 @@
 
 
 
-        <button class="btn-icon" id="modo-btn" title="Modo claro/oscuro">
-            <img id="modo-icon" src="imagenes/luna.png" alt="Modo claro/oscuro">
+        <button class="btn-icon" id="modo-btn" title="Modo claro/oscuro" data-i18n-title="mode.toggle">
+            <img id="modo-icon" src="imagenes/luna.png" alt="Modo claro/oscuro" data-i18n-alt="mode.toggle">
         </button>
 
 
 
-            <a href="login.html" class="login">Inicio sesión /Registrarse</a>
+            <a href="login.html" class="login" data-i18n="nav.login">Inicio sesión /Registrarse</a>
             
             <div class="perfil-container">
                 <img src="imagenes/imagen_perfil.png" alt="icono perfil" class="perfil-icon">
@@ -106,12 +105,12 @@
                         <span>Nombre</span>
                     </div>
                     <ul>
-                        <li><a href="miPerfil.html"><img src="imagenes/imagen_perfil.png" alt="Perfil"> <span>Perfil</span></a></li>
-                        <li><a href="#" id="open-notifs"><img src="imagenes/campanita.png" alt="Notificaciones"> <span>Notificaciones</span></a></li>
-                        <li><a class ="menu-item" href="miPerfil.html#postsSection"><img src="imagenes/lapiz.png" alt="Publicaciones"> <span>Publicaciones</span></a></li>
-                        <li><a href="crearPubli.html" style="color: white;"><img src="imagenes/admin.png" alt="Admin"><span>Admin</span></a></li>
+                        <li><a href="miPerfil.html"><img src="imagenes/imagen_perfil.png" alt="Perfil"><span data-i18n="nav.profile"> Perfil</span></a></li>
+                        <li><a href="#" id="open-notifs"><img src="imagenes/campanita.png" alt="Notificaciones"><span data-i18n="notifications.title"> Notificaciones</span></a></li>
+                        <li><a class ="menu-item" href="miPerfil.html#postsSection"><img src="imagenes/lapiz.png" alt="Publicaciones"><span data-i18n="nav.myPosts"> Publicaciones</span></a></li>
+                        <li><a href="crearPubli.html" style="color: white;"><img src="imagenes/admin.png" alt="Admin"><span data-i18n="nav.admin">Admin</span></a></li>
 
-                        <li><a href="#" class="cerrar-sesion"><img src="imagenes/cerra_sesion.png" alt="Cerrar sesión"> <span>Cerrar sesión</span></a></li>
+                        <li><a href="#" class="cerrar-sesion"><img src="imagenes/cerra_sesion.png" alt="Cerrar sesión"><span data-i18n="nav.logout"> Cerrar sesión</span></a></li>
                     </ul>
                 </div>
             </div>
@@ -120,10 +119,10 @@
     </header>
 
     <!-- Panel lateral de notificaciones -->
-    <aside class="notif-panel" id="notifPanel" aria-hidden="true" aria-label="Notificaciones">
+    <aside class="notif-panel" id="notifPanel" aria-hidden="true" aria-label="Notificaciones" data-i18n-aria-label="notifications.title">
         <div class="notif-header">
-            <div class="notif-title">Notificaciones</div>
-            <button class="notif-close" id="closeNotifs" aria-label="Cerrar">✖</button>
+            <div class="notif-title" data-i18n="notifications.title">Notificaciones</div>
+            <button class="notif-close" id="closeNotifs" aria-label="Cerrar" data-i18n-aria-label="common.close">✖</button>
         </div>
         <ul class="notif-list">
             <li class="notif-item">
@@ -156,22 +155,22 @@
     <section id="Filtros">
         <form id="form-filtros" novalidate>
             <label>
-                <span class="filtro-texto">Sede:</span>
+                <span class="filtro-texto" data-i18n="Sede:">Sede:</span>
                 <select id="sede-select" required>
-                    <option value="">Selecciona una sede</option>
+                    <option value="" data-i18n="Selecciona una sede">Selecciona una sede</option>
                 </select>
-                <span class="error-msg" aria-live="polite">Elige una sede</span>
+                <span class="error-msg" aria-live="polite" data-i18n="Elige una sede">Elige una sede</span>
             </label>
 
             <label>
-                <span class="filtro-texto">Año:</span>
+                <span class="filtro-texto" data-i18n="Año:">Año:</span>
                 <select id="anio-select" required disabled>
-                    <option value="">Selecciona un año</option>
+                    <option value="" data-i18n="Selecciona un año">Selecciona un año</option>
                 </select>
-                <span class="error-msg" aria-live="polite">Elige un año</span>
+                <span class="error-msg" aria-live="polite" data-i18n="Elige un año">Elige un año</span>
             </label>
 
-            <button id="Buscar_boton" type="button">Buscar</button>
+            <button id="Buscar_boton" type="button" data-i18n="Buscar">Buscar</button>
         </form>
     </section>
 
@@ -206,18 +205,18 @@
 
 
 
-    <h2 id="titulo_1">Lo último</h2>
+    <h2 id="titulo_1" data-i18n="news.latestTitle">Lo último</h2>
         <hr class="separador">
 
         <div id="Noticias_contenedor">
             <article id="Articulo_principal">
                 <div class="texto_noticia">
                     
-                    <h3>Mundial 2026: A la vuelta de la esquina</h3>
-                    <p>Consulte el calendario de partidos del torneo en Canadá, México y EE. UU. con cada uno de los 104 partidos del evento de 48 equipos.</p>
-                    <a href="noticia_1.html" class="btn">Ver más</a>
+                    <h3 data-i18n="news.worldcup2026Title">Mundial 2026: A la vuelta de la esquina</h3>
+                    <p data-i18n="news.worldcup2026.p1">Consulte el calendario de partidos del torneo en Canadá, México y EE. UU. con cada uno de los 104 partidos del evento de 48 equipos.</p>
+                    <a href="noticia_1.html" class="btn" data-i18n="common.viewMore">Ver más</a>
                 </div>
-                <img id="imagen_noticia_1" src="imagenes/noticia_1_img.jpg" alt="Noticia 1">
+                <img id="imagen_noticia_1" src="imagenes/noticia_1_img.jpg" alt="Noticia 1" data-i18n-alt="news.worldcup2026ImgAlt">
                 
                 
             </article>
@@ -225,18 +224,18 @@
             <div class="noticias_secundarias">
                 <a href="#" class="enlace_articulo">
                     <article class="Articulo_secundario">
-                        <img src="imagenes/mbate_bota.jpg" alt="Noticia 2" class="noticia_secundaria_img">
-                        <h4>Decepción</h4>
-                        <p>Mbappé bota de oro del mundial</p>
+                        <img src="imagenes/mbate_bota.jpg" alt="Noticia 2" class="noticia_secundaria_img" data-i18n-alt="news.side1.imgAlt">
+                        <h4 data-i18n="news.side1.title">Decepción</h4>
+                        <p data-i18n="news.side1.desc">Mbappé bota de oro del mundial</p>
                     </article>
                 </a>
                 
                 
                 <a href="#" class="enlace_articulo">
                     <article class="Articulo_secundario">
-                        <img src="imagenes/mvp.jpg" alt="Noticia 3" class="noticia_secundaria_img">
-                        <h4>¡ARGENTINA MVP!</h4>
-                        <p>Los mejores jugadores de Qatar 2022</p>
+                        <img src="imagenes/mvp.jpg" alt="Noticia 3" class="noticia_secundaria_img" data-i18n-alt="news.side2.imgAlt">
+                        <h4 data-i18n="news.side2.title">¡ARGENTINA MVP!</h4>
+                        <p data-i18n="news.side2.desc">Los mejores jugadores de Qatar 2022</p>
                     </article>
                 </a>
 
@@ -245,9 +244,10 @@
         </div>
 
     <footer>
-        <p>Copyright &copy; 2025, Soy Mundialista</p>
+        <p data-i18n="footer.copyright">Copyright &copy; 2025, Soy Mundialista</p>
     </footer>
 
+<script src="javascript/i18n.js"></script>
 <script src="javascript/script.js"></script>
 
 <script>

@@ -204,17 +204,32 @@ document.addEventListener('DOMContentLoaded', () => {
 
 //MENU DE IDIOMA
 const idiomaBtn = document.getElementById('idioma-btn');
-const idiomaContainer = idiomaBtn.parentElement;
+if (idiomaBtn) {
+    const idiomaContainer = idiomaBtn.parentElement;
 
-idiomaBtn.addEventListener('click', (e) => {
-    e.stopPropagation(); // evita que el click cierre el menú inmediatamente
-    idiomaContainer.classList.toggle('active');
-});
+    idiomaBtn.addEventListener('click', (e) => {
+        e.stopPropagation(); // evita que el click cierre el menú inmediatamente
+        idiomaContainer.classList.toggle('active');
+    });
 
-// Cerrar el menú si se da click fuera
-document.addEventListener('click', () => {
-    idiomaContainer.classList.remove('active');
-});
+    // Cerrar el menú si se da click fuera
+    document.addEventListener('click', () => {
+        idiomaContainer.classList.remove('active');
+    });
+
+    // Cerrar el menú después de seleccionar un idioma
+    const idiomaMenu = idiomaContainer.querySelector('.idioma-menu');
+    if (idiomaMenu) {
+        idiomaMenu.addEventListener('click', (e) => {
+            if (e.target.tagName === 'A') {
+                // Esperar un momento para que el cambio de idioma se procese
+                setTimeout(() => {
+                    idiomaContainer.classList.remove('active');
+                }, 100);
+            }
+        });
+    }
+}
 
 
 

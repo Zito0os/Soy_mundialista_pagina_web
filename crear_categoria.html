@@ -31,18 +31,18 @@
             <ul class="header-menu" id="header-menu">
                 <li class="submenu">
                     <a class="menu-item" href="crearPubli.html">
-                        <span class="arrow" style="opacity:0;">&#9662;</span><span>Paginas</span>
+                        <span class="arrow" style="opacity:0;">&#9662;</span><span data-i18n="adminNav.pages">Paginas</span>
                     </a>
                     
                 </li>
                 <li class="submenu">
                     <a class="menu-item" href="crear_categoria.html">
-                        <span class="arrow" style="opacity:0;">&#9662;</span><span>Categorias</span>
+                        <span class="arrow" style="opacity:0;">&#9662;</span><span data-i18n="adminNav.categories">Categorias</span>
                     </a>
                 </li>
-				<li class="submenu">
+                <li class="submenu">
                     <a class="menu-item" href="adminPubli.html">
-                        <span class="arrow" style="opacity:0;">&#9662;</span><span>Administrar</span>
+                        <span class="arrow" style="opacity:0;">&#9662;</span><span data-i18n="adminNav.manage">Administrar</span>
                     </a>
                 </li>
 
@@ -51,8 +51,8 @@
 
         <div class="acciones">
             <!-- Botón de búsqueda -->
-        <button class="btn-icon" id="buscar-btn" title="Buscar">
-            <img src="imagenes/lupa.png" alt="Buscar">
+        <button class="btn-icon" id="buscar-btn" title="Buscar" data-i18n-title="search.open">
+            <img src="imagenes/lupa.png" alt="Buscar" data-i18n-alt="search.search">
         </button>
 
 
@@ -61,13 +61,13 @@
         <!-- Panel de búsqueda -->
         <div id="panel-busqueda" class="panel-busqueda">
             <div class="busqueda-header">
-                <span>¿Qué estás buscando?</span>
-                <button id="cerrar-busqueda" class="cerrar-btn" aria-label="Cerrar">✖</button>
+                <span data-i18n="search.prompt">¿Qué estás buscando?</span>
+                <button id="cerrar-busqueda" class="cerrar-btn" aria-label="Cerrar" data-i18n-aria-label="common.close">✖</button>
             </div>
 
             <div class="contenedor-input">
-                <img src="imagenes/lupa.png" alt="Buscar" class="icono-lupa">
-                <input type="text" placeholder="Escribe aquí tu búsqueda..." id="input-busqueda">
+                <img src="imagenes/lupa.png" alt="Buscar" class="icono-lupa" data-i18n-alt="search.search">
+                <input type="text" placeholder="Escribe aquí tu búsqueda..." id="input-busqueda" data-i18n-placeholder="search.placeholder">
             </div>
 
         </div>
@@ -79,16 +79,16 @@
 
                 <!-- Botón de idioma -->
         <div class="idioma-container">
-            <button class="btn-icon" id="idioma-btn" title="Idioma">
-                <img src="imagenes/idioma.png" alt="Idioma">
+            <button class="btn-icon" id="idioma-btn" title="Idioma" data-i18n-title="mode.language">
+                <img src="imagenes/idioma.png" alt="Idioma" data-i18n-alt="mode.language">
             </button>
 
             <!-- Menú desplegable -->
             <div class="idioma-menu">
                 <ul>
-                    <li><a href="#">Español</a></li>
-                    <li><a href="#">Inglés</a></li>
-                    <li><a href="#">Francés</a></li>
+                    <li><a href="#" data-lang="es">Español</a></li>
+                    <li><a href="#" data-lang="en">Inglés</a></li>
+                    <li><a href="#" data-lang="fr">Francés</a></li>
                 </ul>
             </div>
         </div>
@@ -97,13 +97,13 @@
 
 
 
-        <button class="btn-icon" id="modo-btn" title="Modo claro/oscuro">
-            <img id="modo-icon" src="imagenes/luna.png" alt="Modo claro/oscuro">
+        <button class="btn-icon" id="modo-btn" title="Modo claro/oscuro" data-i18n-title="mode.toggle">
+            <img id="modo-icon" src="imagenes/luna.png" alt="Modo claro/oscuro" data-i18n-alt="mode.toggle">
         </button>
 
 
 
-            <a href="login.html" class="login">Inicio sesión /Registrarse</a>
+            <a href="login.html" class="login" data-i18n="nav.login">Inicio sesión /Registrarse</a>
             
             <div class="perfil-container">
                 <img src="imagenes/imagen_perfil.png" alt="icono perfil" class="perfil-icon">
@@ -128,7 +128,7 @@
 	<!-- Contenido principal: basado en crear_publicacion, pero sólo con lo de la imagen -->
 	<main class="crear-page crear-categorias">
 		<div class="container">
-            <h1 class="page-title">Categorías</h1>
+            <h1 class="page-title" data-i18n="categories.title">Categorías</h1>
 
 			<!-- Dos columnas: Crear (izq) y Editar (der) -->
 			<section class="crear-form form-categorias">
@@ -136,61 +136,61 @@
 					<!-- Columna izquierda: Crear -->
 					<form class="form-column left-column" id="formCrearCategoria" novalidate>
 						<div class="form-banner" id="banner-crear" role="status" aria-live="polite"></div>
-                        <h2 class="section-title">Crear</h2>
+                        <h2 class="section-title" data-i18n="categories.create">Crear</h2>
 						<hr class="section-sep" aria-hidden="true">
 
 						<div class="form-group campo">
-                            <label for="nombreCategoria">Nombre de la Categoría</label>
+                            <label for="nombreCategoria" data-i18n="categories.categoryName">Nombre de la Categoría</label>
 							<input type="text" id="nombreCategoria" placeholder="" required />
-                            <p class="field-msg error" id="msg-nombre-crear">El nombre es obligatorio.</p>
+                            <p class="field-msg error" id="msg-nombre-crear" data-i18n="categories.nameRequired">El nombre es obligatorio.</p>
 						</div>
 
 
 
 						<div class="form-actions">
-                            <button type="submit" class="btn btn-primary" id="btnAceptarCrear">Aceptar</button>
-                            <button type="button" class="btn btn-secondary" id="btnCancelarCrear">Cancelar</button>
+                            <button type="submit" class="btn btn-primary" id="btnAceptarCrear" data-i18n="categories.accept">Aceptar</button>
+                            <button type="button" class="btn btn-secondary" id="btnCancelarCrear" data-i18n="categories.cancel">Cancelar</button>
 						</div>
 					</form>
 
 					<!-- Columna derecha: Editar -->
 					<form class="form-column right-column" id="formEditarCategoria" novalidate>
-                        <h2 class="section-title">Editar</h2>
+                        <h2 class="section-title" data-i18n="categories.edit">Editar</h2>
 						<hr class="section-sep" aria-hidden="true">
 
 						<!-- Selector de categoría a editar y botón Editar -->
 						<div class="form-group campo inline-group">
-                            <label for="categoriaEditar">Categorías</label>
+                            <label for="categoriaEditar" data-i18n="categories.toEditLabel">Categorías</label>
 							<div class="inline-controls">
 								<select id="categoriaEditar" class="w-100">
-                                    <option value="" selected>Seleccionar</option>
-									<option value="Gol">Gol</option>
-									<option value="Atajada">Atajada</option>
-									<option value="Momento">Momento</option>
-									<option value="Hinchada">Hinchada</option>
-									<option value="Ganador">Ganador</option>
-									<option value="Foto">Foto</option>
-									<option value="Sin categoria">Sin categoria</option>
+                                    <option value="" selected data-i18n="categories.select">Seleccionar</option>
+                                    <option value="Gol" data-i18n="cat.Gol">Gol</option>
+                                    <option value="Atajada" data-i18n="cat.Atajada">Atajada</option>
+                                    <option value="Momento" data-i18n="cat.Momento">Momento</option>
+                                    <option value="Hinchada" data-i18n="cat.Hinchada">Hinchada</option>
+                                    <option value="Ganador" data-i18n="cat.Ganador">Ganador</option>
+                                    <option value="Foto" data-i18n="cat.Foto">Foto</option>
+                                    <option value="Sin categoria" data-i18n="cat.Sin categoria">Sin categoria</option>
 								</select>
-                                <button type="button" class="btn btn-secondary small" id="btnIniciarEditar">Editar</button>
+                                <button type="button" class="btn btn-secondary small" id="btnIniciarEditar" data-i18n="categories.startEdit">Editar</button>
 							</div>
-                            <p class="field-msg error" id="msg-categoria-editar">Selecciona una categoría para editar.</p>
+                            <p class="field-msg error" id="msg-categoria-editar" data-i18n="categories.nameRequired">Selecciona una categoría para editar.</p>
 						</div>
 
 						<div class="form-group campo">
-                            <label for="nombreAnterior">Nombre anterior</label>
+                            <label for="nombreAnterior" data-i18n="categories.nameOld">Nombre anterior</label>
 							<input type="text" id="nombreAnterior" readonly placeholder="" />
 						</div>
 
 						<div class="form-group campo">
-                            <label for="nombreNuevo">Nombre Nuevo</label>
+                            <label for="nombreNuevo" data-i18n="categories.nameNew">Nombre Nuevo</label>
 							<input type="text" id="nombreNuevo" placeholder="" required />
-                            <p class="field-msg error" id="msg-nombre-nuevo">El nombre nuevo es obligatorio.</p>
+                            <p class="field-msg error" id="msg-nombre-nuevo" data-i18n="categories.nameNewRequired">El nombre nuevo es obligatorio.</p>
 						</div>
 
 						<div class="form-actions">
-                            <button type="submit" class="btn btn-primary" id="btnAceptarEditar">Aceptar</button>
-                            <button type="button" class="btn btn-secondary" id="btnCancelarEditar">Cancelar</button>
+                            <button type="submit" class="btn btn-primary" id="btnAceptarEditar" data-i18n="categories.accept">Aceptar</button>
+                            <button type="button" class="btn btn-secondary" id="btnCancelarEditar" data-i18n="categories.cancel">Cancelar</button>
 						</div>
 					</form>
 				</div>
@@ -203,6 +203,7 @@
 	</footer>
 
     <!-- Scripts comunes del proyecto -->
+    <script src="javascript/i18n.js"></script>
     <script src="javascript/script.js"></script>
 	<script src="javascript/script_barra.js"></script>
 	<script src="javascript/crear_categoria.js"></script>
