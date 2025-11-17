@@ -1,0 +1,323 @@
+/* ===== ONBOARDING STYLES ===== */
+
+/* Overlay oscuro de fondo */
+.onboarding-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 9998;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.onboarding-overlay.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* Spotlight - resalta el elemento actual */
+.onboarding-spotlight {
+  position: absolute;
+  border: 3px solid var(--primary-color, #ff6b35);
+  border-radius: 8px;
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.7),
+              0 0 20px rgba(255, 107, 53, 0.5);
+  pointer-events: none;
+  z-index: 9999;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Tooltip con el contenido del paso */
+.onboarding-tooltip {
+  position: absolute;
+  background: var(--card-bg, #fff);
+  color: var(--text-color, #333);
+  padding: 20px 24px;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  max-width: 380px;
+  min-width: 280px;
+  max-height: calc(100vh - 40px); /* Nunca más alto que la pantalla */
+  overflow-y: auto; /* Scroll si el contenido es muy largo */
+  z-index: 10000;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.onboarding-tooltip.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.onboarding-tooltip::before {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-style: solid;
+}
+
+/* Flecha arriba */
+.onboarding-tooltip.arrow-top::before {
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 0 10px 10px 10px;
+  border-color: transparent transparent var(--card-bg, #fff) transparent;
+}
+
+/* Flecha abajo */
+.onboarding-tooltip.arrow-bottom::before {
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 10px 10px 0 10px;
+  border-color: var(--card-bg, #fff) transparent transparent transparent;
+}
+
+/* Flecha izquierda */
+.onboarding-tooltip.arrow-left::before {
+  right: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  border-width: 10px 10px 10px 0;
+  border-color: transparent var(--card-bg, #fff) transparent transparent;
+}
+
+/* Flecha derecha */
+.onboarding-tooltip.arrow-right::before {
+  left: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  border-width: 10px 0 10px 10px;
+  border-color: transparent transparent transparent var(--card-bg, #fff);
+}
+
+.onboarding-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.onboarding-step-count {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--primary-color, #ff6b35);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.onboarding-close {
+  background: transparent;
+  border: none;
+  font-size: 24px;
+  color: var(--text-secondary, #666);
+  cursor: pointer;
+  padding: 0;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.onboarding-close:hover {
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--text-color, #333);
+}
+
+.onboarding-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--text-color, #333);
+}
+
+.onboarding-description {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-secondary, #666);
+  margin-bottom: 16px;
+}
+
+.onboarding-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.onboarding-progress {
+  display: flex;
+  gap: 6px;
+  flex: 1;
+}
+
+.onboarding-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+}
+
+.onboarding-dot.active {
+  background: var(--primary-color, #ff6b35);
+  width: 24px;
+  border-radius: 4px;
+}
+
+.onboarding-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.onboarding-btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.onboarding-btn-secondary {
+  background: transparent;
+  color: var(--text-secondary, #666);
+  border: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+.onboarding-btn-secondary:hover {
+  background: rgba(0, 0, 0, 0.05);
+  border-color: rgba(0, 0, 0, 0.25);
+}
+
+.onboarding-btn-primary {
+  background: var(--primary-color, #ff6b35);
+  color: white;
+}
+
+.onboarding-btn-primary:hover {
+  background: var(--primary-hover, #e55a2b);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+}
+
+.onboarding-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Animación de pulso para llamar la atención */
+@keyframes onboarding-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(255, 107, 53, 0.7);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(255, 107, 53, 0);
+  }
+}
+
+.onboarding-spotlight.pulse {
+  animation: onboarding-pulse 2s infinite;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .onboarding-tooltip {
+    max-width: calc(100vw - 30px);
+    min-width: 260px;
+    padding: 16px 20px;
+    left: 15px !important; /* Forzar margen en móviles */
+    right: 15px;
+    width: calc(100vw - 30px);
+    max-height: calc(100vh - 100px); /* Más espacio en móviles */
+  }
+
+  .onboarding-title {
+    font-size: 16px;
+  }
+
+  .onboarding-description {
+    font-size: 13px;
+  }
+
+  .onboarding-btn {
+    padding: 7px 12px;
+    font-size: 13px;
+  }
+
+  .onboarding-actions {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .onboarding-buttons {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .onboarding-progress {
+    justify-content: center;
+  }
+  
+  /* Asegurar que el tooltip esté siempre centrado en móvil */
+  .onboarding-tooltip::before {
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+  }
+}
+
+/* Tema oscuro */
+body.dark-mode .onboarding-tooltip {
+  background: var(--card-bg-dark, #2a2a2a);
+  color: var(--text-color-dark, #e0e0e0);
+}
+
+body.dark-mode .onboarding-tooltip::before {
+  border-color: transparent transparent var(--card-bg-dark, #2a2a2a) transparent;
+}
+
+body.dark-mode .onboarding-tooltip.arrow-bottom::before {
+  border-color: var(--card-bg-dark, #2a2a2a) transparent transparent transparent;
+}
+
+body.dark-mode .onboarding-tooltip.arrow-left::before {
+  border-color: transparent var(--card-bg-dark, #2a2a2a) transparent transparent;
+}
+
+body.dark-mode .onboarding-tooltip.arrow-right::before {
+  border-color: transparent transparent transparent var(--card-bg-dark, #2a2a2a);
+}
+
+body.dark-mode .onboarding-title {
+  color: var(--text-color-dark, #e0e0e0);
+}
+
+body.dark-mode .onboarding-description {
+  color: var(--text-secondary-dark, #a0a0a0);
+}
+
+body.dark-mode .onboarding-close:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+body.dark-mode .onboarding-btn-secondary {
+  border-color: rgba(255, 255, 255, 0.2);
+  color: var(--text-secondary-dark, #a0a0a0);
+}
+
+body.dark-mode .onboarding-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.3);
+}

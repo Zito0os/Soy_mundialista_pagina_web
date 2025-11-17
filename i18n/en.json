@@ -365,5 +365,60 @@
     "redCards": "Red cards",
     "offsides": "Offsides",
     "corners": "Corners"
+  },
+  "onboarding": {
+    "prev": "Previous",
+    "next": "Next",
+    "skip": "Skip",
+    "done": "Done",
+    "stepCount": "Step {current} of {total}",
+    "pagina": {
+      "step1": { "title": "Your Profile", "desc": "Here you can access your profile, view your posts and configure your account." },
+      "step2": { "title": "World Cups", "desc": "Explore all available World Cups. Click any card to see details." },
+      "step3": { "title": "Search", "desc": "Search for World Cups, posts or players using this tool." },
+      "step4": { "title": "Latest News", "desc": "Stay up to date with the latest news from the world of football." }
+    },
+    "mundial": {
+      "step1": { "title": "Historical Winners", "desc": "Discover all the countries that have won the World Cup." },
+      "step2": { "title": "Navigation Menu", "desc": "Use the menu to explore different sections: World Cups, Posts and Legends." }
+    },
+    "mundialSolo": {
+      "step1": { "title": "World Cup Information", "desc": "Here you'll find all the details of this World Cup: host, champion, top scorers and more." },
+      "step2": { "title": "Groups and Matches", "desc": "Explore the World Cup groups, standings and match results." },
+      "step3": { "title": "Create Post", "desc": "Share your thoughts about this World Cup by creating a post." }
+    },
+    "publicaciones": {
+      "step1": { "title": "Filter Posts", "desc": "Filter posts by category to find what interests you." },
+      "step2": { "title": "Create Post", "desc": "Click here to share your analysis, opinions or curiosities about world football." },
+      "step3": { "title": "Post Feed", "desc": "Interact with posts: like, comment or save your favorites." }
+    },
+    "perfil": {
+      "step1": { "title": "Your Information", "desc": "Update your profile picture and edit your personal information here." },
+      "step2": { "title": "Your Posts", "desc": "All your posts appear here. You can edit or delete them anytime." }
+    },
+    "leyendas": {
+      "step1": { "title": "Search Legends", "desc": "Search legendary players by name or national team." },
+      "step2": { "title": "Top Scorers", "desc": "Meet the top scorers and assist leaders in World Cup history." }
+    },
+    "crearPubli": {
+      "step1": { "title": "Design Page", "desc": "Use this form to design and customize site pages." }
+    },
+    "crearPost": {
+      "step1": { "title": "Create Post", "desc": "Fill the form with title, description, category and image to create your post." }
+    },
+    "crearCat": {
+      "step1": { "title": "Manage Categories", "desc": "Create new categories or edit existing ones to better organize content." }
+    },
+    "admin": {
+      "step1": { "title": "Admin Filters", "desc": "Filter posts by venue or category for better management." },
+      "step2": { "title": "Pending Posts", "desc": "Review and approve or reject posts that require verification." }
+    },
+    "faseFinal": {
+      "step1": { "title": "Knockout Stage", "desc": "Explore the round of 16, quarter-finals, semi-finals and the grand final." }
+    },
+    "jugador": {
+      "step1": { "title": "Player Profile", "desc": "Biographical information and career of the featured player." },
+      "step2": { "title": "Statistics", "desc": "Review the complete career statistics of the player." }
+    }
   }
 }

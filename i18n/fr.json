@@ -365,5 +365,60 @@
     "redCards": "Cartons rouges",
     "offsides": "Hors-jeu",
     "corners": "Corners"
+  },
+  "onboarding": {
+    "prev": "Précédent",
+    "next": "Suivant",
+    "skip": "Passer",
+    "done": "Terminer",
+    "stepCount": "Étape {current} sur {total}",
+    "pagina": {
+      "step1": { "title": "Votre Profil", "desc": "Ici vous pouvez accéder à votre profil, voir vos publications et configurer votre compte." },
+      "step2": { "title": "Coupes du Monde", "desc": "Explorez toutes les Coupes du Monde disponibles. Cliquez sur n'importe quelle carte pour voir les détails." },
+      "step3": { "title": "Recherche", "desc": "Recherchez des Coupes du Monde, des publications ou des joueurs avec cet outil." },
+      "step4": { "title": "Dernières Nouvelles", "desc": "Restez à jour avec les dernières nouvelles du monde du football." }
+    },
+    "mundial": {
+      "step1": { "title": "Vainqueurs Historiques", "desc": "Découvrez tous les pays qui ont remporté la Coupe du Monde." },
+      "step2": { "title": "Menu de Navigation", "desc": "Utilisez le menu pour explorer différentes sections : Coupes du Monde, Publications et Légendes." }
+    },
+    "mundialSolo": {
+      "step1": { "title": "Informations sur la Coupe du Monde", "desc": "Ici vous trouverez tous les détails de cette Coupe du Monde : hôte, champion, meilleurs buteurs et plus." },
+      "step2": { "title": "Groupes et Matchs", "desc": "Explorez les groupes de la Coupe du Monde, les classements et les résultats des matchs." },
+      "step3": { "title": "Créer une Publication", "desc": "Partagez vos pensées sur cette Coupe du Monde en créant une publication." }
+    },
+    "publicaciones": {
+      "step1": { "title": "Filtrer les Publications", "desc": "Filtrez les publications par catégorie pour trouver ce qui vous intéresse." },
+      "step2": { "title": "Créer une Publication", "desc": "Cliquez ici pour partager vos analyses, opinions ou curiosités sur le football mondial." },
+      "step3": { "title": "Fil de Publications", "desc": "Interagissez avec les publications : aimez, commentez ou enregistrez vos favoris." }
+    },
+    "perfil": {
+      "step1": { "title": "Vos Informations", "desc": "Mettez à jour votre photo de profil et modifiez vos informations personnelles ici." },
+      "step2": { "title": "Vos Publications", "desc": "Toutes vos publications apparaissent ici. Vous pouvez les modifier ou les supprimer à tout moment." }
+    },
+    "leyendas": {
+      "step1": { "title": "Rechercher des Légendes", "desc": "Recherchez des joueurs légendaires par nom ou équipe nationale." },
+      "step2": { "title": "Meilleurs Buteurs", "desc": "Rencontrez les meilleurs buteurs et passeurs de l'histoire de la Coupe du Monde." }
+    },
+    "crearPubli": {
+      "step1": { "title": "Concevoir une Page", "desc": "Utilisez ce formulaire pour concevoir et personnaliser les pages du site." }
+    },
+    "crearPost": {
+      "step1": { "title": "Créer une Publication", "desc": "Remplissez le formulaire avec le titre, la description, la catégorie et l'image pour créer votre publication." }
+    },
+    "crearCat": {
+      "step1": { "title": "Gérer les Catégories", "desc": "Créez de nouvelles catégories ou modifiez celles existantes pour mieux organiser le contenu." }
+    },
+    "admin": {
+      "step1": { "title": "Filtres d'Administration", "desc": "Filtrez les publications par lieu ou catégorie pour une meilleure gestion." },
+      "step2": { "title": "Publications en Attente", "desc": "Examinez et approuvez ou rejetez les publications qui nécessitent une vérification." }
+    },
+    "faseFinal": {
+      "step1": { "title": "Phase à Élimination Directe", "desc": "Explorez les huitièmes de finale, quarts de finale, demi-finales et la grande finale." }
+    },
+    "jugador": {
+      "step1": { "title": "Profil du Joueur", "desc": "Informations biographiques et carrière du joueur vedette." },
+      "step2": { "title": "Statistiques", "desc": "Consultez les statistiques complètes de la carrière du joueur." }
+    }
   }
 }
