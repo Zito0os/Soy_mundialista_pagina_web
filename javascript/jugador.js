@@ -43,12 +43,7 @@ function animateNumbers() {
     });
 }
 
-/* ===== DYNAMIC PLAYER DATA POPULATION =====
-   This section reads a selected player key from either the URL (player=...) or
-   from localStorage.selectedPlayer and populates the jugador page with the
-   corresponding data. It then triggers the number/bars animations so they play
-   for the selected player's values.
-*/
+
 /*
  * playersData
  * ------------
@@ -56,10 +51,6 @@ function animateNumbers() {
  * usa una clave canónica (ej: `miroslav_klose`) y contiene toda la información
  * que se inyectará en `jugador.html` (nombre completo, país, rutas de imágenes,
  * estadísticas y un array `awards` con objetos { title, description }).
- *
- * Nota: si añades jugadores, respeta la convención de claves y agrega los
- * campos que el código de `populatePlayerFromSelection` espera (por ejemplo
- * `heroImage`, `heroPos`, `worldGoals`, `worldAssists`, etc.).
  */
 const playersData = {
     miroslav_klose: {
@@ -84,7 +75,7 @@ const playersData = {
         fullName: 'Ronaldo Luís Nazário de Lima',
         country: 'Brasil',
         flag: 'imagenes/brasil_bandera.png',
-        heroImage: 'imagenes/Ronaldo_Brasil.png',
+        heroImage: 'imagenes/ronaldo.jpg',
         heroPos: 'center',
         position: 'Delantero',
         age: '',
@@ -122,7 +113,7 @@ const playersData = {
         fullName: 'Edson Arantes do Nascimento (Pelé)',
         country: 'Brasil',
         flag: 'imagenes/brasil_bandera.png',
-        heroImage: 'imagenes/pele.jpg',
+        heroImage: 'imagenes/images.jpeg',
         heroPos: 'center',
         position: 'Delantero / Mediocampista ofensivo',
         age: '',
@@ -161,7 +152,7 @@ const playersData = {
         fullName: 'Diego Maradona',
         country: 'Argentina',
         flag: 'imagenes/argentina.webp',
-        heroImage: 'imagenes/maradona.jpg',
+        heroImage: 'imagenes/maradona.webp',
         heroPos: 'center',
         position: 'Mediocampista ofensivo',
         age: '',

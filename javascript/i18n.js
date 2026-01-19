@@ -106,7 +106,7 @@
       }
     });
   }
-
+  //cambia el idioma de las cosas
   async function changeLanguage(lang){
     if(!lang) return;
     saveLang(lang);
